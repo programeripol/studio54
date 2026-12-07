@@ -453,6 +453,104 @@ body.menu-open{overflow:hidden}
   background:var(--ink);color:var(--cream);box-shadow:0 10px 34px rgba(25,20,17,.28)}
 .mcta a.call{flex:none;width:52px;background:var(--gold);display:grid;place-items:center;padding:0}
 .mcta a.call svg{width:19px;height:19px}
+/* ===== 8.12.2026 uljepsavanje po uputama ===== */
+.eyebrow::before{display:none}
+.eyebrow{font-size:13px;letter-spacing:.22em;font-weight:500}
+.num{font-size:14px;letter-spacing:.2em;color:var(--gold);font-weight:500;margin:0}
+.btn,.tab,.tags span,.burger,.soc a,.mcta a,.kz-top,.cnav button{border-radius:8px}
+.hero-in{text-align:center}
+.hero .eyebrow{justify-content:center}
+.hero h1 .dot,.band h2 .dot{color:var(--gold-lt);font-style:normal}
+.hero-sub{max-width:none;margin-inline:auto}
+@media(min-width:1000px){.hero-sub{white-space:nowrap}}
+.hero-act{justify-content:center}
+.frame::after{display:none}
+.about-body .lead{margin:0 0 20px}.about-body .lead:last-child{margin-bottom:0}
+@media(min-width:940px){
+  .about-grid.wide .about-head{display:contents}
+  .about-grid.wide .about-head .num{grid-column:1;grid-row:1;margin-bottom:-14px}
+  .about-grid.wide .about-head h2{grid-column:1;grid-row:2;margin:0}
+  .about-grid.wide .about-body{grid-column:2;grid-row:2;align-self:start}
+  .about-grid.wide .stats{grid-row:3}
+}
+.stats{text-align:center}.stats div{text-align:center}
+.svc{background:transparent;border:0;gap:clamp(14px,2vw,26px)}
+.svc-c{background:var(--sand);border-radius:12px;min-height:0;padding:clamp(26px,3vw,44px)}
+.svc-c:hover{background:var(--sand-2)}
+.svc-c .price{border-top:0;padding-top:8px}
+.tab{font-weight:400}
+.tab[aria-selected="true"]{background:var(--gold-lt);color:var(--ink);border-color:var(--gold-lt)}
+.pnote{max-width:none;font-size:14.5px}
+.mem-img{border-radius:12px;cursor:pointer}
+.mem-ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2vw,26px);
+  color:var(--cream);background:linear-gradient(180deg,rgba(20,16,13,.62) 0%,rgba(20,16,13,.92) 100%);opacity:0;transition:opacity .5s var(--ease)}
+.mem:hover .mem-ov,.mem.on .mem-ov{opacity:1}
+.mem-ov p{color:rgba(251,248,243,.94);font-size:15px;line-height:1.6;margin:0}
+.mem-ov .tags span{border-color:rgba(251,248,243,.42);color:var(--cream)}
+/* rezervacija: svijetla, deblja, pregledna */
+.book{background:var(--sand);color:var(--ink)}
+.book h2,.book h3{color:var(--ink)}
+.book .lead{color:var(--ink-2)}
+.book .num{color:var(--gold)}
+.bk{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(25,20,17,.08);font-weight:400;padding:clamp(22px,3.4vw,48px)}
+.bk h3{font-size:clamp(26px,3vw,34px);font-weight:400}
+.steps{gap:8px;margin-bottom:32px}
+.step{font-size:12px;min-width:0;letter-spacing:.08em;font-weight:500;color:var(--ink-3);border-top:4px solid var(--line);padding-top:10px;border-radius:2px}
+.step.on{color:var(--ink);border-top-color:var(--gold)}
+.step.done{color:var(--ink-2);border-top-color:var(--ink)}
+.opts{grid-template-columns:1fr;gap:10px}
+.opt{background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;min-height:72px;color:var(--ink)}
+.opt:hover{border-color:var(--ink-3)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:#F7EEDD}
+.opt .tick{width:24px;height:24px;border:1.5px solid var(--ink-3);border-radius:6px;background:#fff}
+.opt[aria-pressed="true"] .tick{background:var(--ink);border-color:var(--ink)}
+.opt .t{font-size:17px;font-weight:500}
+.opt .m{font-size:14px;color:var(--ink-3);letter-spacing:0}
+.opt .p{font-size:23px;font-weight:500;color:var(--ink)}
+.optgrp{color:var(--gold);font-size:13px;font-weight:500;border-bottom:0;margin:28px 0 2px;padding-bottom:0}
+.opt-hint{color:var(--ink-3);font-size:15px}
+.svc-total{background:#F7EEDD;border:1px solid var(--gold-lt);border-radius:12px;box-shadow:0 -10px 24px rgba(255,255,255,.9)}
+.svc-total .meta{color:var(--ink-2);font-size:15px}.svc-total .meta b{color:var(--ink);font-weight:500}.svc-total .sum{color:var(--ink);font-size:26px}
+.cnav button{border-color:var(--line);color:var(--ink)}
+.cnav button:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
+.dow span{color:var(--ink-3);font-size:11px;font-weight:500}
+.day{background:var(--cream);color:var(--ink);border-radius:10px;font-size:15px}
+.day:hover:not(:disabled){background:var(--sand)}
+.day.today{border-color:var(--gold)}
+.days .day.sel,.days .day.sel:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.slot{border:1.5px solid var(--line);color:var(--ink);background:#fff;border-radius:10px;font-size:15px;min-height:48px}
+.slot:hover:not(:disabled){border-color:var(--ink)}
+.slots .slot[aria-pressed="true"],.slots .slot[aria-pressed="true"]:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.bk p[style],#slotWrap p{color:var(--ink-3)!important}
+.f label{color:var(--ink-2);font-size:12px;font-weight:500}
+.f input,.f textarea{background:#fff;border:1.5px solid var(--line);color:var(--ink);border-radius:10px;font-size:16px;padding:14px 16px}
+.f input:focus,.f textarea:focus{border-color:var(--ink);background:#fff}
+.f input::placeholder,.f textarea::placeholder{color:var(--ink-3);opacity:.7}
+#f-gdpr label{color:var(--ink-2)!important;font-size:14.5px!important}
+.summary{border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+.summary div,.summary .svc-line{color:var(--ink-2)}.summary div b,.summary .svc-line b{color:var(--ink);font-weight:500}
+.summary .tot{border-top-color:var(--line)}.summary .tot b{color:var(--ink)}
+.bk-nav .btn{background:var(--ink);border-color:var(--ink);color:#fff;min-height:52px}
+.bk-nav .btn::after{background:var(--gold)}
+.bk-nav .btn.back{background:transparent;border-color:var(--line);color:var(--ink-2)}
+.checkline{color:var(--ink-3)}
+.done .tick{border-color:var(--gold);color:var(--gold)}
+#againBtn{color:var(--ink)!important;border-color:var(--line)!important}
+/* recenzije */
+.tst{align-items:center}
+@media(min-width:960px){.tst{grid-template-columns:.55fr 1fr}}
+.tst-side{text-align:center;justify-items:center;gap:14px}
+.tst-side .stars{margin-bottom:0}
+.tst-side p{max-width:none!important}
+@media(min-width:1200px){.tst-side p{white-space:nowrap}}
+.tst-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,24px)}
+.tst-main .tst-track{margin:0}
+.tst-arrow{width:48px;height:48px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;transition:.4s var(--ease)}
+.tst-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.tst-main .tst-count{grid-column:2;text-align:center;margin:0}
+.stats b,.tst-score,.pr b,.opt .p,.svc-c .price,.svc-total .sum,.summary b{font-variant-numeric:lining-nums}
+.tst-i{text-align:center}.tst-i blockquote{margin-inline:auto}
+@media(max-width:600px){.tst-arrow{width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -497,7 +595,7 @@ body.menu-open{overflow:hidden}
   <div class="hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Interijer frizerskog salona Studio 54" width="1600" height="1066" fetchpriority="high"></div>
   <div class="hero-in">
     <p class="eyebrow" data-e="info.0.hero_eyebrow">Frizerski salon za žene i muškarce, Savica, Zagreb</p>
-    <h1><span data-e="info.0.hero_h1a">Da volite svoju kosu,</span><br><em data-e="info.0.hero_h1b">svaki dan</em>.</h1>
+    <h1><span data-e="info.0.hero_h1a">Da volite svoju kosu,</span><br><em data-e="info.0.hero_h1b">svaki dan</em><span class="dot">.</span></h1>
     <p class="hero-sub" data-e="info.0.hero_sub">Slušamo što želite, kažemo što stvarno mislimo i zajedno biramo ono što vam najbolje pristaje.</p>
     <div class="hero-act">
       <a href="#rezervacija" class="btn"><span>Rezerviraj termin</span></a>
@@ -522,11 +620,10 @@ body.menu-open{overflow:hidden}
     <div class="about-grid wide">
       <div class="frame rv">
         <img data-eimg="info.0.frame_img" src="img/interijer.webp" alt="Tim frizerskog salona Studio 54" width="900" height="600" loading="lazy">
-        <div class="badge"><b data-e="info.0.badge_big" data-fmt="18-38-2" data-max="14">od 2010.</b><i data-e="info.0.badge_small" data-fmt="9-14-1" data-max="22">na Savici</i></div>
       </div>
       <div class="about-txt">
         <div class="about-head rv">
-          <p class="num">01 - O nama</p>
+          <p class="num">O nama</p>
           <h2><span data-e="info.0.about_h1">Kvartovski salon s</span> <span class="serif-i" data-e="info.0.about_em">visokim</span> <span data-e="info.0.about_h2">standardima.</span></h2>
         </div>
         <div class="about-body rv" data-d="1">
@@ -548,15 +645,15 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">02 - Usluge</p>
+        <p class="num rv">Usluge</p>
         <h2 class="rv" data-d="1" style="margin-top:18px">Ono što <span class="serif-i">najbolje</span> radimo.</h2>
       </div>
       <p class="lead rv" data-d="2">Svaki termin počinje kratkom konzultacijom. Dogovorimo što je izvedivo na vašoj kosi i koliko će trajati - pa tek onda krećemo.</p>
     </div>
   </div>
-  <div class="svc rv" data-d="1">
+  <div class="wrap"><div class="svc rv" data-d="1">
     <!--SVC-->
-  </div>
+  </div></div>
 </section>
 
 <!-- PRICING -->
@@ -564,7 +661,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">03 - Cjenik</p>
+        <p class="num rv">Cjenik</p>
         <h2 class="rv" data-d="1" style="margin-top:18px">Cijenu znate<br><span class="serif-i">unaprijed</span>.</h2>
       </div>
       <p class="lead rv" data-d="2">Kod bojanja cijena ovisi o duljini i gustoći vaše kose, pa točan iznos dogovaramo prije nego krenemo. Nikad ne plaćate više nego što smo se dogovorili.</p>
@@ -580,7 +677,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">04 - Tim</p>
+        <p class="num rv">Tim</p>
         <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.team_h1">Iste ruke,</span><br><span data-e="info.0.team_h2">svaki put.</span></h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.team_p">Ako imate svoju frizerku, odaberite je pri rezervaciji. Ako nemate, naručit ćemo vas kod prve slobodne - sve četiri rade bojanje, šišanje i njegu kose.</p>
@@ -594,7 +691,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">05 - Rezervacija</p>
+        <p class="num rv">Rezervacija</p>
         <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.book_h1">Naručite se u</span><br><span class="serif-i" data-e="info.0.book_em">bilo koje</span> <span data-e="info.0.book_h2">vrijeme.</span></h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.book_p">Odaberite uslugu, frizerku i termin. Potvrdu dobivate na e-mail.</p>
@@ -602,11 +699,11 @@ body.menu-open{overflow:hidden}
 
     <div class="bk rv" data-d="1">
       <div class="steps" id="steps">
-        <div class="step on">01 - Usluga</div>
-        <div class="step">02 - Frizerka</div>
-        <div class="step">03 - Termin</div>
-        <div class="step">04 - Podaci</div>
-        <div class="step">05 - Potvrda</div>
+        <div class="step on">Usluga</div>
+        <div class="step">Frizerka</div>
+        <div class="step">Termin</div>
+        <div class="step">Podaci</div>
+        <div class="step">Potvrda</div>
       </div>
 
       <!-- 1 -->
@@ -692,19 +789,19 @@ body.menu-open{overflow:hidden}
 <!-- TESTIMONIALS -->
 <section class="sec" id="recenzije">
   <div class="wrap">
-    <p class="num rv">06 - Recenzije</p>
+    <p class="num rv">Recenzije</p>
     <div class="tst rv" data-d="1" style="margin-top:34px">
       <div class="tst-side">
         <div class="stars">★★★★★</div>
         <div class="tst-score"><span data-e="info.0.score">4,8</span><small data-e="info.0.score_l">Ocjena na Googleu</small></div>
-        <p style="color:var(--ink-2);font-size:15px;margin:0;max-width:30ch">Recenzije su preuzete s Google profila salona.</p>
-        <div class="tst-nav">
-          <button id="tPrev" aria-label="Prethodna"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button id="tNext" aria-label="Sljedeća"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 18l6-6-6-6"/></svg></button>
-          <span class="tst-count" id="tCount"></span>
-        </div>
+        <p style="color:var(--ink-2);font-size:15px;margin:0">Recenzije su preuzete s Google profila salona.</p>
       </div>
-      <div style="overflow:hidden;min-width:0"><div class="tst-track" id="tstTrack"></div></div>
+      <div class="tst-main">
+        <button class="tst-arrow" id="tPrev" aria-label="Prethodna"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div style="overflow:hidden;min-width:0"><div class="tst-track" id="tstTrack"></div></div>
+        <button class="tst-arrow" id="tNext" aria-label="Sljedeća"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18l6-6-6-6"/></svg></button>
+        <span class="tst-count" id="tCount"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -714,7 +811,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">07 - Galerija</p>
+        <p class="num rv">Galerija</p>
         <h2 class="rv" data-d="1" style="margin-top:18px" data-e="info.0.gal_h">Rad iz salona.</h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.gal_p">Na Instagramu vas čeka još frizura i transformacija iz našeg salona. Možda baš tamo pronađete ideju za svoj sljedeći look.</p>
@@ -729,7 +826,7 @@ body.menu-open{overflow:hidden}
   <img src="img/tim.webp" alt="" width="900" height="500" loading="lazy">
   <div class="wrap">
     <p class="eyebrow center" style="color:var(--gold-lt)">Provjerite prvi slobodan termin</p>
-    <h2>Vidimo se <span class="serif-i">u salonu</span>.</h2>
+    <h2>Vidimo se <span class="serif-i">u salonu</span><span class="dot">.</span></h2>
     <p class="lead">Provjerite slobodne termine i naručite se online.</p>
     <a href="#rezervacija" class="btn"><span>Rezerviraj termin</span></a>
   </div>
@@ -740,7 +837,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">08 - Kontakt</p>
+        <p class="num rv">Kontakt</p>
         <h2 class="rv" data-d="1" style="margin-top:18px">Posjetite nas.</h2>
       </div>
       <p class="lead rv" data-d="2">Savica, dvije minute od tramvajske stanice. Parkiranje ispred salona.</p>
@@ -940,10 +1037,11 @@ document.getElementById('ptabs').addEventListener('click',e=>{
 // team
 document.querySelector('.team').innerHTML = STAFF.map((s,i)=>!s.img||i===0?'':`
   <article class="mem rv" data-d="${i}">
-    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img}" alt="${s.name}" ${wh(s.img)} loading="lazy"></div>
-    <h3 data-e="staff.${i-1}.name">${s.name}</h3><div class="role" data-e="staff.${i-1}.role">${s.role}</div><p data-e="staff.${i-1}.bio">${s.bio}</p>
-    <div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img}" alt="${s.name}" ${wh(s.img)} loading="lazy">
+      <div class="mem-ov"><p data-e="staff.${i-1}.bio">${s.bio}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
+    <h3 data-e="staff.${i-1}.name">${s.name}</h3><div class="role" data-e="staff.${i-1}.role">${s.role}</div>
   </article>`).join('');
+document.querySelectorAll('.mem').forEach(m=>m.addEventListener('click',()=>m.classList.toggle('on')));
 
 // gallery
 document.querySelector('.gal').innerHTML = GALLERY.map((g,i)=>

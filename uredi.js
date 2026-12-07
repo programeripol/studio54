@@ -40,6 +40,9 @@ css.textContent=`
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
 body{padding-bottom:130px}
+.mem-img>.ed-ov{bottom:auto;top:8px;z-index:6}
+body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px}
+body.ed-on .mem-img{overflow:visible;cursor:default}
 .frame>.ed-ov{bottom:auto;top:8px;left:auto;right:8px;width:170px}
 .ed-fmt{position:fixed;left:0;right:0;z-index:99998;background:#FBF7F1;border-top:1px solid #E3D8C9;box-shadow:0 -6px 18px rgba(27,21,17,.12);padding:10px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-fmt .t{flex:1 1 100%;font-weight:500}.ed-fmt .ed-b{flex:0 0 auto;min-width:44px}
@@ -59,7 +62,7 @@ body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,b
 .ed-dim{opacity:.6}
 body.ed-on .hero-bg img{opacity:.95!important}body.ed-on .hero::after,body.ed-on .hero::before{opacity:.3}
 .ed-lb{position:absolute;z-index:9990;pointer-events:none;background:#B8935A;color:#fff;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
-.ed-tg span[data-tag]{color:#1B1511!important;opacity:1!important;outline:1.5px dashed rgba(184,147,90,.9);outline-offset:2px;cursor:text;min-width:28px;display:inline-block}
+.ed-tg span[data-tag]{color:#FBF7F1!important;opacity:1!important;outline:1.5px dashed rgba(184,147,90,.9);outline-offset:2px;cursor:text;min-width:28px;display:inline-block}
 .ed-tg .ed-b{min-height:44px;font-size:14px;border-radius:100px}
 body.ed-on:has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input),
 body.ed-on :has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input){opacity:.6}`;
@@ -135,7 +138,7 @@ function decorate(){
     const s=document.createElement('div');s.className='tst-i';s.innerHTML=`<blockquote>“<span data-e="testimonials.${idx}.q"></span>”</blockquote><cite data-e="testimonials.${idx}.a"></cite>`;
     s.querySelector('span').textContent=obj.q;s.querySelector('cite').textContent=obj.a;track.appendChild(s);bindAll(s);hookT(s,obj);touch();pushU(()=>{const a=E.testimonials.data.items;a.splice(a.indexOf(obj),1);s.remove()});
     const n=track.children.length;track.style.transform=`translateX(-${(n-1)*100}%)`};
-  track.parentElement.insertAdjacentElement('afterend',addT);
+  track.closest('.tst').insertAdjacentElement('afterend',addT);
   /* galerija */
   const gal=document.querySelector('.gal');
   const addG=document.createElement('button');addG.type='button';addG.className='ed-b alt ed-add';addG.textContent='Dodaj fotografiju';
