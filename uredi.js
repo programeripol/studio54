@@ -50,6 +50,7 @@ body.ed-on .hero-bg img{animation:none!important;transform:none!important}
 .mem-img>.ed-ov{bottom:auto;aspect-ratio:4/5;z-index:6}
 body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px}
 body.ed-on .mem-img{overflow:visible;cursor:default}
+body.ed-on .mem-img img{margin:0}
 body.ed-on:not(.ed-nodim) img[data-eimg]{filter:brightness(.62)}
 .ed-eye{flex:0 0 44px!important;padding:0!important;display:grid;place-items:center}.ed-eye svg{width:20px;height:20px}
 .ed-fmt{position:fixed;left:0;right:0;z-index:99998;background:#FBF7F1;border-top:1px solid #E3D8C9;box-shadow:0 -6px 18px rgba(27,21,17,.12);padding:10px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
