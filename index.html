@@ -461,6 +461,11 @@ body.menu-open{overflow:hidden}
 .hero-in{text-align:center}
 .hero .eyebrow{justify-content:center}
 .band h2 .serif-i{color:var(--gold-lt)}
+.hero-bg img{position:relative;top:-20px;height:calc(100% + 20px)}
+.btn,.hdr-cta{width:230px;max-width:100%;padding:12px 16px;min-height:46px}
+.bk-nav .btn{min-height:46px}
+@media(max-width:640px){.hero-act .btn{width:auto;padding:12px 10px}.bk-nav .btn{width:auto;padding:12px 14px}}
+.hero h1{margin-top:0}
 .hero-sub{max-width:none;margin-inline:auto}
 @media(min-width:1000px){.hero-sub{white-space:nowrap}}
 .hero-act{justify-content:center}
@@ -530,7 +535,7 @@ body.menu-open{overflow:hidden}
 .summary{border:1px solid var(--line);border-radius:12px;background:var(--cream)}
 .summary div,.summary .svc-line{color:var(--ink-2)}.summary div b,.summary .svc-line b{color:var(--ink);font-weight:500}
 .summary .tot{border-top-color:var(--line)}.summary .tot b{color:var(--ink)}
-.bk-nav .btn{background:var(--ink);border-color:var(--ink);color:#fff;min-height:52px}
+.bk-nav .btn{background:var(--ink);border-color:var(--ink);color:#fff;min-height:46px}
 .bk-nav .btn::after{background:var(--gold)}
 .bk-nav .btn.back{background:transparent;border-color:var(--line);color:var(--ink-2)}
 .checkline{color:var(--ink-3)}
@@ -594,7 +599,6 @@ body.menu-open{overflow:hidden}
 <section class="hero">
   <div class="hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Interijer frizerskog salona Studio 54" width="1600" height="1066" fetchpriority="high"></div>
   <div class="hero-in">
-    <p class="eyebrow" data-e="info.0.hero_eyebrow">Frizerski salon za žene i muškarce, Savica, Zagreb</p>
     <h1><span data-e="info.0.hero_h1a">Da volite svoju kosu,</span><br><em data-e="info.0.hero_h1b">svaki dan.</em></h1>
     <p class="hero-sub" data-e="info.0.hero_sub">Slušamo što želite, kažemo što stvarno mislimo i zajedno biramo ono što vam najbolje pristaje.</p>
     <div class="hero-act">
