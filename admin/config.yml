@@ -87,3 +87,16 @@ collections:
             label_singular: sliku
             fields:
               - { label: Slika, name: img, widget: image }
+      - name: info
+        label: Osnovni podaci (ocjena, adresa, radno vrijeme)
+        file: data/info.json
+        format: json
+        fields:
+          - label: Podaci
+            name: items
+            widget: list
+            max: 1
+            fields:
+              - { label: Ocjena na Googleu, name: rating, widget: string }
+              - { label: Adresa, name: address, widget: string }
+              - { label: Radno vrijeme (tekst na stranici), name: hours, widget: string }

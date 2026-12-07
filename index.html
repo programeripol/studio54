@@ -500,9 +500,9 @@ body.menu-open{overflow:hidden}
       <a href="#cjenik" class="btn lt"><span>Pogledaj cjenik</span></a>
     </div>
     <div class="hero-meta">
-      <div>Ocjena na Googleu<strong>★★★★★ &nbsp;4,8 / 5</strong></div>
-      <div>Adresa<strong>Zvonimira Rogoza 3</strong></div>
-      <div>Radno vrijeme<strong>Pon-Pet 8-20, Sub 7-14</strong></div>
+      <div>Ocjena na Googleu<strong>★★★★★ &nbsp;<span data-e="info.0.rating">4,8 / 5</span></strong></div>
+      <div>Adresa<strong data-e="info.0.address">Zvonimira Rogoza 3</strong></div>
+      <div>Radno vrijeme<strong data-e="info.0.hours">Pon-Pet 8-20, Sub 7-14</strong></div>
     </div>
   </div>
 </section>
@@ -804,7 +804,7 @@ body.menu-open{overflow:hidden}
           <li>Zvonimira Rogoza 3<br>10000 Zagreb</li>
           <li><a href="tel:+38518890790">+385 1 8890 790</a></li>
           <li><a href="mailto:info@studio54.hr">info@studio54.hr</a></li>
-          <li style="margin-top:6px;color:rgba(251,248,243,.45)">Pon-Pet 8-20, Sub 7-14</li>
+          <li style="margin-top:6px;color:rgba(251,248,243,.45)" data-e="info.0.hours">Pon-Pet 8-20, Sub 7-14</li>
         </ul>
       </div>
     </div>
@@ -895,6 +895,8 @@ try{
   if(st.items&&st.items.length)STAFF=[STAFF[0]].concat(st.items.map(s=>({id:s.id||slug(s.name),name:s.name,role:s.role||'',img:s.img||null,bio:s.bio||'',tags:s.tags||[]})));
   if(te.items&&te.items.length)TESTIMONIALS=te.items;
   if(ga.items&&ga.items.length)GALLERY=ga.items.map(g=>g.img);
+  try{const ij=await fetch('data/info.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());const I=ij.items&&ij.items[0];
+  if(I)document.querySelectorAll('[data-e^="info."]').forEach(el=>{const v=I[el.dataset.e.split('.')[2]];if(v)el.textContent=v})}catch(e){}
   const mn=a=>Math.min(...a),mx=a=>Math.max(...a);
   SVC_CARDS=SVC_CARDS.map((c,i)=>{const cat=CATS[i];const l=cat?SERVICES.filter(s=>s.cat===cat.id):[];
     return l.length?Object.assign({},c,{p:'od '+mn(l.map(s=>s.price||0).filter(x=>x>0).concat([999]))+' €',m:mn(l.map(s=>s.dur))+'-'+mx(l.map(s=>s.dur))+' min'}):c});

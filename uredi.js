@@ -1,7 +1,7 @@
 /* Uređivanje izravno na stranici. Učitava se samo uz ?uredi u adresi. */
 (function(){
 const REPO='programeripol/studio54',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
-const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json'};
+const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',info:'data/info.json'};
 let TOKEN='';try{TOKEN=localStorage.getItem('s54tok')||''}catch(e){}
 const E={};let saving=false;
 const hdr=()=>({Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'});
@@ -37,7 +37,7 @@ css.textContent=`
 .ed-login{position:fixed;inset:0;z-index:100000;background:rgba(27,21,17,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
-body{padding-bottom:80px}`;
+body{padding-bottom:80px}.ed-dim{opacity:.36}`;
 document.head.appendChild(css);
 let bar,msgEl,saveBtn,fileIn,pick=null;
 const dirty=()=>Object.keys(E).some(k=>JSON.stringify(E[k].data)!==E[k].orig);
@@ -48,7 +48,8 @@ function bind(el,k,obj,f){
   el.contentEditable=(function(){el.contentEditable='plaintext-only';return el.contentEditable==='plaintext-only'?'plaintext-only':'true'})();
   el.spellcheck=false;
   el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}});
-  el.addEventListener('input',()=>{obj[f]='n' in el.dataset?num(el.textContent):el.textContent.trim();touch()});
+  el.addEventListener('input',()=>{obj[f]='n' in el.dataset?num(el.textContent):el.textContent.trim();
+    document.querySelectorAll('[data-e="'+el.dataset.e+'"]').forEach(o=>{if(o!==el)o.textContent=el.textContent});touch()});
   if('num' in el.dataset)el.addEventListener('blur',()=>{const n=num(el.textContent);obj[f]=n;el.textContent=f==='price'?(n===0?'Besplatno':n+' €'):n+' min'});
 }
 function bindAll(root){
@@ -129,16 +130,25 @@ function ui(){
   document.addEventListener('click',e=>{if(e.target.closest('.gal a'))e.preventDefault()},true);
   window.onbeforeunload=e=>{if(dirty()){e.preventDefault();e.returnValue=''}};
 }
+function dim(){
+  /* sve što se ne može mijenjati postaje blijedo */
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+    if(p.closest('[data-e],script,style,noscript,svg,.ed-bar,.ed-login,.ed-b,.ed-ov,.ed-dim,iframe,textarea,input,select,option'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT}});
+  const list=[];let n;while(n=w.nextNode())list.push(n);
+  list.forEach(t=>{const s=document.createElement('span');s.className='ed-dim';t.parentNode.insertBefore(s,t);s.appendChild(t)});
+}
 async function start(){
   try{await Promise.all(Object.keys(FILES).map(load))}catch(e){TOKEN='';try{localStorage.removeItem('s54tok')}catch(x){}return login()}
-  ui();bindAll(document);decorate();
+  ui();bindAll(document);decorate();dim();
 }
 function login(err){
   const o=document.createElement('div');o.className='ed-login';
   o.innerHTML='<div><b style="font-size:20px">Uređivanje stranice</b><p>Unesite pristupni ključ.</p><input type="password" id="edt" autocomplete="off" placeholder="github_pat_..."><p id="ede" style="color:#a33a2c;margin:0 0 10px;min-height:20px"></p><button class="ed-b" style="width:100%" type="button">Prijava</button></div>';
   document.body.appendChild(o);
   o.querySelector('button').onclick=async()=>{TOKEN=o.querySelector('#edt').value.trim();if(!TOKEN)return;
-    try{await Promise.all(Object.keys(FILES).map(load));try{localStorage.setItem('s54tok',TOKEN)}catch(x){}o.remove();ui();bindAll(document);decorate()}
+    try{await Promise.all(Object.keys(FILES).map(load));try{localStorage.setItem('s54tok',TOKEN)}catch(x){}o.remove();ui();bindAll(document);decorate();dim()}
     catch(e){TOKEN='';o.querySelector('#ede').textContent='Ključ nije ispravan ili nema pristup.'}};
 }
 function go(){if(!TOKEN)login();else start()}
