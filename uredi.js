@@ -40,7 +40,7 @@ css.textContent=`
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
 body{padding-bottom:130px}
-.frame>.ed-ov{bottom:auto;top:46px}
+.frame>.ed-ov{bottom:auto;top:8px;left:auto;right:8px;width:170px}
 .ed-fmt{position:fixed;left:0;right:0;z-index:99998;background:#FBF7F1;border-top:1px solid #E3D8C9;box-shadow:0 -6px 18px rgba(27,21,17,.12);padding:10px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-fmt .t{flex:1 1 100%;font-weight:500}.ed-fmt .ed-b{flex:0 0 auto;min-width:44px}
 .ed-fmt .sz{min-width:64px;text-align:center}
