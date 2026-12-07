@@ -4,6 +4,7 @@ const REPO='programeripol/studio54',BR='main',API='https://api.github.com/repos/
 const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',info:'data/info.json'};
 let TOKEN='';try{TOKEN=localStorage.getItem('s54tok')||''}catch(e){}
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+const MOVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>';
 const E={};let saving=false;
 const hdr=()=>({Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'});
 const b64u=s=>btoa(unescape(encodeURIComponent(s)));
@@ -41,6 +42,11 @@ css.textContent=`
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
 body{padding-bottom:130px}
+body.ed-on .hero{min-height:calc(100svh - 150px)}
+body.ed-on .hero-bg img{animation:none!important;transform:none!important}
+.ed-mvo{position:absolute;z-index:4;cursor:grab;touch-action:none;outline:3px dashed #fff;outline-offset:-6px;background:rgba(184,147,90,.12);display:flex;align-items:flex-start;justify-content:center;pointer-events:auto!important}
+.ed-mvo span{margin-top:90px;background:#1B1511;color:#fff;font:500 14px Jost,system-ui,sans-serif;padding:8px 12px;border-radius:8px;pointer-events:none}
+.ed-mvo:active{cursor:grabbing}
 .mem-img>.ed-ov{bottom:auto;top:8px;z-index:6}
 body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px}
 body.ed-on .mem-img{overflow:visible;cursor:default}
@@ -108,11 +114,31 @@ function bindAll(root){
     const host=img.parentElement,ov=document.createElement('div');ov.className='ed-ov';
     const ch=document.createElement('button');ch.className='ed-b alt';ch.innerHTML=CAM;ch.title=ch.ariaLabel='Zamijeni fotografiju';ch.type='button';
     ch.onclick=ev=>{ev.preventDefault();ev.stopPropagation();pick={img,obj,f};fileIn.click()};ov.appendChild(ch);
+    const mv=document.createElement('button');mv.className='ed-b alt';mv.type='button';mv.innerHTML=MOVE;mv.title=mv.ariaLabel='Namjesti položaj fotografije';
+    mv.onclick=ev=>{ev.preventDefault();ev.stopPropagation();moveMode(img,obj,f+'_pos',mv)};if(k!=='gallery')ov.insertBefore(mv,ch);
     if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.innerHTML=BIN;rm.title=rm.ariaLabel='Ukloni fotografiju';rm.type='button';
       rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(!confirm('Ukloniti ovu fotografiju? Primjenjuje se tek kad kliknete Spremi.'))return;
         const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})};ov.appendChild(rm)}
-    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='position:absolute;bottom:150px;right:12px;z-index:7';hs.appendChild(ov)}
+    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='position:absolute;bottom:14px;right:12px;z-index:7';hs.appendChild(ov)}
     else host.appendChild(ov)});
+}
+let mvOn=null;
+function moveMode(img,obj,key,btn){
+  if(mvOn){const was=mvOn.img;mvOn.stop();if(was===img)return}
+  const hero=!!img.closest('.hero-bg'),host=hero?document.querySelector('.hero'):img.parentElement;
+  const o=document.createElement('div');o.className='ed-mvo';
+  if(hero)o.style.cssText='inset:0';else o.style.cssText='left:'+img.offsetLeft+'px;top:'+img.offsetTop+'px;width:'+img.offsetWidth+'px;height:'+img.offsetHeight+'px';
+  o.innerHTML='<span>Povucite sliku. Dodirnite ikonu da završite.</span>';host.appendChild(o);btn.style.background='#B8935A';btn.style.color='#fff';
+  const parse=()=>{const m=(img.style.objectPosition||getComputedStyle(img).objectPosition).match(/([\d.]+)%\s+([\d.]+)%/);return m?[+m[1],+m[2]]:[50,50]};
+  let st=null;const old=obj[key];
+  o.addEventListener('pointerdown',e=>{o.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,p:parse()};e.preventDefault()});
+  o.addEventListener('pointermove',e=>{if(!st)return;const r=img.getBoundingClientRect(),cw=hero?img.parentElement.clientWidth:img.clientWidth,ch=hero?img.parentElement.clientHeight:img.clientHeight,
+      nw=img.naturalWidth||cw,nh=img.naturalHeight||ch,sc=Math.max(cw/nw,ch/nh),ox=nw*sc-cw,oy=nh*sc-ch,cl=v=>Math.max(0,Math.min(100,v));
+    const x=ox>1?cl(st.p[0]-(e.clientX-st.x)/ox*100):st.p[0],y=oy>1?cl(st.p[1]-(e.clientY-st.y)/oy*100):st.p[1];
+    img.style.objectPosition=x.toFixed(1)+'% '+y.toFixed(1)+'%'});
+  const end=()=>{if(!st)return;st=null;const v=img.style.objectPosition;if(v&&v!==old){const prev=old;obj[key]=v;pushU(()=>{if(prev){obj[key]=prev;img.style.objectPosition=prev}else{delete obj[key];img.style.objectPosition=''}});touch()}};
+  o.addEventListener('pointerup',end);o.addEventListener('pointercancel',end);
+  mvOn={img,stop(){o.remove();btn.style.background='';btn.style.color='';mvOn=null}};
 }
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
 function decorate(){

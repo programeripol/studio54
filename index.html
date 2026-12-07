@@ -595,7 +595,7 @@ body.menu-open{overflow:hidden}
   <div class="hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Interijer frizerskog salona Studio 54" width="1600" height="1066" fetchpriority="high"></div>
   <div class="hero-in">
     <p class="eyebrow" data-e="info.0.hero_eyebrow">Frizerski salon za žene i muškarce, Savica, Zagreb</p>
-    <h1><span data-e="info.0.hero_h1a">Da volite svoju kosu,</span><br><em data-e="info.0.hero_h1b">svaki dan</em><span class="dot">.</span></h1>
+    <h1><span data-e="info.0.hero_h1a">Da volite svoju kosu,</span><br><em data-e="info.0.hero_h1b">svaki dan.</em></h1>
     <p class="hero-sub" data-e="info.0.hero_sub">Slušamo što želite, kažemo što stvarno mislimo i zajedno biramo ono što vam najbolje pristaje.</p>
     <div class="hero-act">
       <a href="#rezervacija" class="btn"><span>Rezerviraj termin</span></a>
@@ -994,7 +994,7 @@ try{
   const [sv,st,te,ga,ca]=await Promise.all(['services','staff','testimonials','gallery','categories'].map(L));
   if(sv.items&&sv.items.length)SERVICES=sv.items.map(s=>({id:s.id||slug(s.name),name:s.name,dur:+s.dur||30,price:+s.price||0,cat:s.cat}));
   if(ca.items&&ca.items.length)CATS=ca.items;
-  if(st.items&&st.items.length)STAFF=[STAFF[0]].concat(st.items.map(s=>({id:s.id||slug(s.name),name:s.name,role:s.role||'',img:s.img||null,bio:s.bio||'',tags:s.tags||[]})));
+  if(st.items&&st.items.length)STAFF=[STAFF[0]].concat(st.items.map(s=>({id:s.id||slug(s.name),name:s.name,role:s.role||'',img:s.img||null,bio:s.bio||'',tags:s.tags||[],img_pos:s.img_pos||''})));
   if(te.items&&te.items.length)TESTIMONIALS=te.items;
   if(ga.items&&ga.items.length)GALLERY=ga.items.map(g=>g.img);
   try{const ij=await fetch('data/info.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());INFO=ij.items&&ij.items[0]}catch(e){}
@@ -1037,7 +1037,7 @@ document.getElementById('ptabs').addEventListener('click',e=>{
 // team
 document.querySelector('.team').innerHTML = STAFF.map((s,i)=>!s.img||i===0?'':`
   <article class="mem rv" data-d="${i}">
-    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img}" alt="${s.name}" ${wh(s.img)} loading="lazy">
+    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img}"${s.img_pos?` style="object-position:${s.img_pos}"`:''} alt="${s.name}" ${wh(s.img)} loading="lazy">
       <div class="mem-ov"><p data-e="staff.${i-1}.bio">${s.bio}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
     <h3 data-e="staff.${i-1}.name">${s.name}</h3><div class="role" data-e="staff.${i-1}.role">${s.role}</div>
   </article>`).join('');
@@ -1241,7 +1241,7 @@ document.getElementById('againBtn').addEventListener('click',()=>{
 renderTotal(); sync();
 window.s54fit=function(el,size){const box=el.parentElement,cs=getComputedStyle(box);if(size)el.style.fontSize=size+'px';
   const av=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>av+1&&fs>9&&n++<40){fs-=1;el.style.fontSize=fs+'px'}};
-if(INFO){document.querySelectorAll('img[data-eimg^="info."]').forEach(im=>{const v=INFO[im.dataset.eimg.split('.')[2]];if(v)im.src=v});
+if(INFO){document.querySelectorAll('img[data-eimg^="info."]').forEach(im=>{const v=INFO[im.dataset.eimg.split('.')[2]];if(v)im.src=v;const pp=INFO[im.dataset.eimg.split('.')[2]+'_pos'];if(pp)im.style.objectPosition=pp});
   document.querySelectorAll('[data-fmt]').forEach(el=>{const k=el.dataset.e.split('.')[2],sz=INFO[k+'_size'],co=INFO[k+'_color'];if(co)el.style.color=co;if(INFO[k])el.textContent=INFO[k];if(sz)s54fit(el,+sz);else s54fit(el)})}
 if(INFO)document.querySelectorAll('[data-e^="info."]').forEach(el=>{const v=INFO[el.dataset.e.split('.')[2]];if(v){el.textContent=v;if('tel' in el.dataset)el.href='tel:'+v.replace(/[^+\d]/g,'');if('mail' in el.dataset)el.href='mailto:'+v}});
 window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
