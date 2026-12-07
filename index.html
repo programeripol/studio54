@@ -611,6 +611,14 @@ body.menu-open{overflow:hidden}
 .gal img{object-position:center 30%}
 @media(min-width:820px){.gal{grid-template-columns:repeat(3,1fr)}.gal a:nth-child(1){grid-column:auto;grid-row:auto}}
 .gal img{aspect-ratio:4/5}
+/* Rezerviraj u zaglavlju: boje kao gumb Pogledaj cjenik */
+@media(min-width:1000px){
+.hdr:not(.stuck) .hdr-cta{background:transparent;border-color:rgba(251,248,243,.35);color:var(--cream)}
+.hdr.stuck .hdr-cta{background:transparent;border-color:rgba(25,20,17,.35);color:var(--ink)}
+.hdr .hdr-cta:hover,.hdr:not(.stuck) .hdr-cta:hover,.hdr.stuck .hdr-cta:hover{border-color:var(--gold);color:#fff}}
+/* ikone u traci tocno na sredini izmedju dvije usluge */
+.marq-t span{padding:0!important}
+.mq-i{margin:0 30px!important}
 </style>
 </head>
 <body>
@@ -1074,7 +1082,7 @@ document.getElementById('marq').innerHTML = [...mWords,...mWords,...mWords,...mW
   .map((w,i)=>`<span>${w}<img class="mq-i" src="img/ic/m-${['sisanje','sisanje-cesalj','fen'][i%3]}.webp" alt="" width="20" height="20"></span>`).join('');
 
 // services cards
-const SVC_IMG=['usluga-sisanje','usluga-boja','usluga-njega',null];
+const SVC_IMG=['usluga-sisanje','usluga-boja','usluga-njega','usluga-svecano'];
 document.querySelector('.svc').innerHTML = SVC_CARDS.map((s,i)=>`
   <article class="svc-c">
     ${SVC_IMG[i]?`<img class="ico ico-img" src="img/ic/${SVC_IMG[i]}.webp" alt="" width="56" height="56">`:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${s.i}</svg>`}
