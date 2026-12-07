@@ -88,15 +88,58 @@ collections:
             fields:
               - { label: Slika, name: img, widget: image }
       - name: info
-        label: Osnovni podaci (ocjena, adresa, radno vrijeme)
+        label: Tekstovi na stranici (ocjena, adresa, kontakt, naslovi)
         file: data/info.json
         format: json
         fields:
-          - label: Podaci
+          - label: Tekstovi
             name: items
             widget: list
             max: 1
             fields:
-              - { label: Ocjena na Googleu, name: rating, widget: string }
-              - { label: Adresa, name: address, widget: string }
-              - { label: Radno vrijeme (tekst na stranici), name: hours, widget: string }
+              - { label: rating, name: rating, widget: string, required: false }
+              - { label: hours, name: hours, widget: string, required: false }
+              - { label: addr1, name: addr1, widget: string, required: false }
+              - { label: badge_big, name: badge_big, widget: string, required: false }
+              - { label: badge_small, name: badge_small, widget: string, required: false }
+              - { label: about_h1, name: about_h1, widget: string, required: false }
+              - { label: about_em, name: about_em, widget: string, required: false }
+              - { label: about_h2, name: about_h2, widget: string, required: false }
+              - { label: about_p1, name: about_p1, widget: text, required: false }
+              - { label: about_p2, name: about_p2, widget: text, required: false }
+              - { label: stat1_n, name: stat1_n, widget: string, required: false }
+              - { label: stat1_l, name: stat1_l, widget: string, required: false }
+              - { label: stat2_n, name: stat2_n, widget: string, required: false }
+              - { label: stat2_l, name: stat2_l, widget: string, required: false }
+              - { label: stat3_n, name: stat3_n, widget: string, required: false }
+              - { label: stat3_l, name: stat3_l, widget: string, required: false }
+              - { label: team_h1, name: team_h1, widget: string, required: false }
+              - { label: team_h2, name: team_h2, widget: string, required: false }
+              - { label: team_p, name: team_p, widget: text, required: false }
+              - { label: book_h1, name: book_h1, widget: string, required: false }
+              - { label: book_h2, name: book_h2, widget: string, required: false }
+              - { label: book_em, name: book_em, widget: string, required: false }
+              - { label: book_p, name: book_p, widget: string, required: false }
+              - { label: opt_h, name: opt_h, widget: string, required: false }
+              - { label: opt_hint, name: opt_hint, widget: string, required: false }
+              - { label: score, name: score, widget: string, required: false }
+              - { label: score_l, name: score_l, widget: string, required: false }
+              - { label: gal_h, name: gal_h, widget: string, required: false }
+              - { label: gal_p, name: gal_p, widget: text, required: false }
+              - { label: addr2, name: addr2, widget: string, required: false }
+              - { label: phone, name: phone, widget: string, required: false }
+              - { label: email, name: email, widget: string, required: false }
+              - { label: h1d, name: h1d, widget: string, required: false }
+              - { label: h1t, name: h1t, widget: string, required: false }
+              - { label: h2d, name: h2d, widget: string, required: false }
+              - { label: h2t, name: h2t, widget: string, required: false }
+              - { label: h3d, name: h3d, widget: string, required: false }
+              - { label: h3t, name: h3t, widget: string, required: false }
+              - { label: svc0_t, name: svc0_t, widget: string, required: false }
+              - { label: svc0_d, name: svc0_d, widget: text, required: false }
+              - { label: svc1_t, name: svc1_t, widget: string, required: false }
+              - { label: svc1_d, name: svc1_d, widget: text, required: false }
+              - { label: svc2_t, name: svc2_t, widget: string, required: false }
+              - { label: svc2_d, name: svc2_d, widget: text, required: false }
+              - { label: svc3_t, name: svc3_t, widget: string, required: false }
+              - { label: svc3_d, name: svc3_d, widget: text, required: false }

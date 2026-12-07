@@ -49,7 +49,8 @@ function bind(el,k,obj,f){
   el.spellcheck=false;
   el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}});
   el.addEventListener('input',()=>{obj[f]='n' in el.dataset?num(el.textContent):el.textContent.trim();
-    document.querySelectorAll('[data-e="'+el.dataset.e+'"]').forEach(o=>{if(o!==el)o.textContent=el.textContent});touch()});
+    document.querySelectorAll('[data-e]').forEach(o=>{if(o.dataset.e!==el.dataset.e)return;if(o!==el)o.textContent=el.textContent;
+      if('tel' in o.dataset)o.href='tel:'+el.textContent.replace(/[^+\d]/g,'');if('mail' in o.dataset)o.href='mailto:'+el.textContent.trim()});touch()});
   if('num' in el.dataset)el.addEventListener('blur',()=>{const n=num(el.textContent);obj[f]=n;el.textContent=f==='price'?(n===0?'Besplatno':n+' €'):n+' min'});
 }
 function bindAll(root){
@@ -127,7 +128,7 @@ function ui(){
   const ex=document.createElement('button');ex.className='ed-b alt';ex.textContent='Izađi';
   ex.onclick=()=>{if(dirty()&&!confirm('Imate nespremljene promjene. Ipak izaći?'))return;window.onbeforeunload=null;location.href=location.pathname};
   bar.appendChild(saveBtn);bar.appendChild(ex);document.body.appendChild(bar);
-  document.addEventListener('click',e=>{if(e.target.closest('.gal a'))e.preventDefault()},true);
+  document.addEventListener('click',e=>{if(e.target.closest('.gal a')||(e.target.closest('[data-e]')&&e.target.closest('a')))e.preventDefault()},true);
   window.onbeforeunload=e=>{if(dirty()){e.preventDefault();e.returnValue=''}};
 }
 function dim(){
