@@ -40,7 +40,7 @@ css.textContent=`
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
 body{padding-bottom:130px}
-.frame>.ed-ov{bottom:auto;top:8px}
+.frame>.ed-ov{bottom:auto;top:46px}
 .ed-fmt{position:fixed;left:0;right:0;z-index:99998;background:#FBF7F1;border-top:1px solid #E3D8C9;box-shadow:0 -6px 18px rgba(27,21,17,.12);padding:10px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-fmt .t{flex:1 1 100%;font-weight:500}.ed-fmt .ed-b{flex:0 0 auto;min-width:44px}
 .ed-fmt .sz{min-width:64px;text-align:center}
@@ -55,10 +55,14 @@ body{padding-bottom:130px}
 .ed-hist input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px;box-sizing:border-box}body.ed-on *,body.ed-on *::before,body.ed-on *::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 body.ed-on .rv{opacity:1!important;transform:none!important}
 body.ed-on *{pointer-events:none}
-body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
-.ed-dim{opacity:.22}
-body.ed-on:has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(script):not(style):not(input),
-body.ed-on :has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(script):not(style):not(input){opacity:.22}`;
+body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
+.ed-dim{opacity:.6}
+body.ed-on .hero-bg img{opacity:.95!important}body.ed-on .hero::after,body.ed-on .hero::before{opacity:.3}
+.ed-lb{position:absolute;z-index:9990;pointer-events:none;background:#B8935A;color:#fff;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
+.ed-tg span[data-tag]{color:#1B1511!important;opacity:1!important;outline:1.5px dashed rgba(184,147,90,.9);outline-offset:2px;cursor:text;min-width:28px;display:inline-block}
+.ed-tg .ed-b{min-height:44px;font-size:14px;border-radius:100px}
+body.ed-on:has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input),
+body.ed-on :has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input){opacity:.6}`;
 document.head.appendChild(css);
 let bar,msgEl,saveBtn,undoBtn,fileIn,pick=null;
 const UND=[];
@@ -103,7 +107,8 @@ function bindAll(root){
     if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.textContent='Ukloni';rm.type='button';
       rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(!confirm('Ukloniti ovu fotografiju? Primjenjuje se tek kad kliknete Spremi.'))return;
         const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})};ov.appendChild(rm)}
-    host.appendChild(ov)});
+    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='position:absolute;top:84px;right:12px;left:auto;bottom:auto;width:230px;z-index:7';ch.textContent='Zamijeni pozadinsku fotku';hs.appendChild(ov)}
+    else host.appendChild(ov)});
 }
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
 function decorate(){
@@ -251,6 +256,43 @@ async function restore(g,o){
     let n=95;const iv=setInterval(()=>{n--;w.querySelector('#edc').textContent='Stranica se osvježava za '+n+' s, pričekajte. Ne uređujte dok se ne osvježi.';if(n<=0){clearInterval(iv);location.reload()}},1000);
   }catch(e){m.style.color='#a33a2c';m.textContent='Vraćanje nije uspjelo ('+e.message+').'}
 }
+function tagsUi(){
+  document.querySelectorAll('.team .mem').forEach(card=>{
+    const h=card.querySelector('h3[data-e]');if(!h)return;const i=+h.dataset.e.split('.')[1],obj=E.staff.data.items[i],box=card.querySelector('.tags');if(!obj||!box)return;
+    box.classList.add('ed-tg');
+    const render=()=>{box.innerHTML='';(obj.tags||[]).forEach((t,j)=>{const sp=document.createElement('span');sp.dataset.tag=j;sp.textContent=t;sp.contentEditable='plaintext-only';sp.spellcheck=false;
+        sp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sp.blur()}});
+        sp.addEventListener('focus',()=>{sp._s=sp.textContent});
+        sp.addEventListener('blur',()=>{const v=sp.textContent.trim().slice(0,24),snap=JSON.stringify(obj.tags);if(v===sp._s&&v)return;
+          const arr=obj.tags.slice();if(v)arr[j]=v;else arr.splice(j,1);obj.tags=arr;pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch()});box.appendChild(sp)});
+      const add=document.createElement('button');add.type='button';add.className='ed-b alt';add.textContent='Dodaj oznaku';
+      add.onclick=()=>{const snap=JSON.stringify(obj.tags||[]);obj.tags=(obj.tags||[]).concat('Nova oznaka');pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch();const sp=box.querySelectorAll('span[data-tag]');const l=sp[sp.length-1];l.focus();const r=document.createRange();r.selectNodeContents(l);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)};
+      box.appendChild(add)};
+    render()});
+}
+const LBL={rating:'Ocjena',hours:'Radno vrijeme',addr1:'Adresa (ulica)',addr2:'Poštanski broj i grad',badge_big:'Okvir na fotki: veliki tekst',badge_small:'Okvir na fotki: mali tekst',
+ about_h1:'Naslov O nama: početak',about_em:'Naslov O nama: kurziv',about_h2:'Naslov O nama: kraj',about_p1:'O nama: prvi odlomak',about_p2:'O nama: drugi odlomak',
+ stat1_n:'Brojka 1',stat1_l:'Opis brojke 1',stat2_n:'Brojka 2',stat2_l:'Opis brojke 2',stat3_n:'Brojka 3',stat3_l:'Opis brojke 3',
+ team_h1:'Naslov Tim: prvi red',team_h2:'Naslov Tim: drugi red',team_p:'Tim: uvodni tekst',book_h1:'Naslov Rezervacije: početak',book_em:'Naslov Rezervacije: kurziv',book_h2:'Naslov Rezervacije: kraj',book_p:'Rezervacija: uvodni tekst',
+ opt_h:'Naslov odabira usluga',opt_hint:'Napomena uz odabir usluga',score:'Ocjena (broj)',score_l:'Opis ocjene',gal_h:'Naslov Galerije',gal_p:'Galerija: tekst',phone:'Telefon',email:'E-mail',
+ h1d:'Radno vrijeme: dani (red 1)',h1t:'Radno vrijeme: sati (red 1)',h2d:'Radno vrijeme: dan (red 2)',h2t:'Radno vrijeme: sati (red 2)',h3d:'Radno vrijeme: dan (red 3)',h3t:'Radno vrijeme: sati (red 3)',
+ hero_eyebrow:'Naslovnica: mali natpis',hero_h1a:'Naslovnica: naslov, prvi red',hero_h1b:'Naslovnica: naslov, kurziv',hero_sub:'Naslovnica: podnaslov',
+ dur:'Trajanje (minute)',price:'Cijena (eura)',q:'Tekst recenzije',a:'Potpis uz recenziju'};
+function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';
+  if(k==='services'&&f==='name')return 'Naziv usluge';if(k==='staff'&&f==='name')return 'Ime frizerke';if(k==='staff'&&f==='role')return 'Uloga frizerke';if(k==='staff'&&f==='bio')return 'Opis frizerke';return LBL[f]||f}
+function ilbl(el){const [k,i,f]=el.dataset.eimg.split('.');if(k==='staff')return 'Fotografija frizerke';if(k==='gallery')return 'Fotografija rada';if(f==='hero_img')return 'Pozadinska fotka (ostaje zatamnjena)';return 'Fotografija na stranici'}
+function labels(){
+  const LB=document.createElement('div');LB.style.cssText='position:absolute;left:0;top:0;width:0;height:0;pointer-events:none';document.body.appendChild(LB);
+  const upd=()=>{const items=[...document.querySelectorAll('[data-e],[data-eimg],.ed-tg')];while(LB.children.length<items.length){const c=document.createElement('div');c.className='ed-lb';LB.appendChild(c)}
+    const sx=scrollX,sy=scrollY;items.forEach((el,n)=>{const c=LB.children[n],r=el.getBoundingClientRect();
+      if(!r.width||!r.height||r.right<1||r.left>innerWidth||getComputedStyle(el).visibility==='hidden'||el.closest('.kz-top,.mcta')){c.style.display='none';return}
+      const t=el.dataset.e?lbl(el):el.dataset.eimg?ilbl(el):'Oznake frizerke (prazno polje ih briše)';
+      if(c.textContent!==t)c.textContent=t;c.style.display='block';
+      const isI=!!el.dataset.eimg;c.style.left=Math.max(2,r.left+sx+(isI?6:0))+'px';c.style.top=Math.max(2,r.top+sy+(isI?6:-8))+'px'});
+    for(let n=items.length;n<LB.children.length;n++)LB.children[n].style.display='none'};
+  upd();setInterval(upd,500);addEventListener('resize',upd);
+}
+
 function dim(){
   /* sve što se ne može mijenjati postaje blijedo */
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
@@ -263,14 +305,14 @@ function dim(){
 }
 async function start(){
   try{await Promise.all(Object.keys(FILES).map(load))}catch(e){TOKEN='';try{localStorage.removeItem('s54tok')}catch(x){}return login()}
-  ui();bindAll(document);decorate();dim();
+  ui();bindAll(document);decorate();tagsUi();dim();labels();
 }
 function login(err){
   const o=document.createElement('div');o.className='ed-login';
   o.innerHTML='<div><b style="font-size:20px">Uređivanje stranice</b><p>Unesite pristupni ključ.</p><input type="password" id="edt" autocomplete="off" placeholder="github_pat_..."><p id="ede" style="color:#a33a2c;margin:0 0 10px;min-height:20px"></p><button class="ed-b" style="width:100%" type="button">Prijava</button></div>';
   document.body.appendChild(o);
   o.querySelector('button').onclick=async()=>{TOKEN=o.querySelector('#edt').value.trim();if(!TOKEN)return;
-    try{await Promise.all(Object.keys(FILES).map(load));try{localStorage.setItem('s54tok',TOKEN)}catch(x){}o.remove();ui();bindAll(document);decorate();dim()}
+    try{await Promise.all(Object.keys(FILES).map(load));try{localStorage.setItem('s54tok',TOKEN)}catch(x){}o.remove();ui();bindAll(document);decorate();tagsUi();dim();labels()}
     catch(e){TOKEN='';o.querySelector('#ede').textContent='Ključ nije ispravan ili nema pristup.'}};
 }
 function go(){if(!TOKEN)login();else start()}
