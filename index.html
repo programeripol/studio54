@@ -921,9 +921,9 @@ document.getElementById('ptabs').innerHTML = CATS.map((c,i)=>
   `<button class="tab" role="tab" aria-selected="${i===0}" data-cat="${c.id}">${c.label}</button>`).join('');
 document.getElementById('ppanels').innerHTML = CATS.map((c,i)=>`
   <div class="plist" data-cat="${c.id}" style="display:${i===0?'grid':'none'}">
-  ${SERVICES.filter(s=>s.cat===c.id).map(s=>`
-    <div class="pr"><div><h4>${s.name}</h4><small>${s.dur} min</small></div>
-    <b>${s.price===0?'Besplatno':s.price+' €'}</b></div>`).join('')}
+  ${SERVICES.map((s,si)=>s.cat!==c.id?'':`
+    <div class="pr"><div><h4 data-e="services.${si}.name">${s.name}</h4><small data-e="services.${si}.dur" data-num>${s.dur} min</small></div>
+    <b data-e="services.${si}.price" data-num>${s.price===0?'Besplatno':s.price+' €'}</b></div>`).join('')}
   </div>`).join('');
 document.getElementById('ptabs').addEventListener('click',e=>{
   const b=e.target.closest('.tab'); if(!b)return;
@@ -932,16 +932,16 @@ document.getElementById('ptabs').addEventListener('click',e=>{
 });
 
 // team
-document.querySelector('.team').innerHTML = STAFF.filter(s=>s.img).map((s,i)=>`
-  <article class="mem rv" data-d="${i+1}">
-    <div class="mem-img" data-ini=""><img src="${s.img}" alt="${s.name}" ${wh(s.img)} loading="lazy"></div>
-    <h3>${s.name}</h3><div class="role">${s.role}</div><p>${s.bio}</p>
+document.querySelector('.team').innerHTML = STAFF.map((s,i)=>!s.img||i===0?'':`
+  <article class="mem rv" data-d="${i}">
+    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img}" alt="${s.name}" ${wh(s.img)} loading="lazy"></div>
+    <h3 data-e="staff.${i-1}.name">${s.name}</h3><div class="role" data-e="staff.${i-1}.role">${s.role}</div><p data-e="staff.${i-1}.bio">${s.bio}</p>
     <div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div>
   </article>`).join('');
 
 // gallery
 document.querySelector('.gal').innerHTML = GALLERY.map((g,i)=>
-  `<a href="https://www.instagram.com/frizerskisalonstudio54/" target="_blank" rel="noopener"><img src="${g}" alt="Rad iz salona ${i+1}" ${wh(g)} loading="lazy"></a>`).join('');
+  `<a href="https://www.instagram.com/frizerskisalonstudio54/" target="_blank" rel="noopener"><img data-eimg="gallery.${i}.img" src="${g}" alt="Rad iz salona ${i+1}" ${wh(g)} loading="lazy"></a>`).join('');
 
 /* ---------- HEADER / MENU ---------- */
 const hdr=document.getElementById('hdr'), mcta=document.getElementById('mcta');
@@ -958,7 +958,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 /* ---------- TESTIMONIALS ---------- */
 let ti=0;
 const track=document.getElementById('tstTrack');
-track.innerHTML=TESTIMONIALS.map(t=>`<div class="tst-i"><blockquote>“${t.q}”</blockquote><cite>${t.a}</cite></div>`).join('');
+track.innerHTML=TESTIMONIALS.map((t,i)=>`<div class="tst-i"><blockquote>“<span data-e="testimonials.${i}.q">${t.q}</span>”</blockquote><cite data-e="testimonials.${i}.a">${t.a}</cite></div>`).join('');
 const setT=n=>{ti=(n+TESTIMONIALS.length)%TESTIMONIALS.length;track.style.transform=`translateX(-${ti*100}%)`;
   document.getElementById('tCount').textContent=`${String(ti+1).padStart(2,'0')} / ${String(TESTIMONIALS.length).padStart(2,'0')}`};
 document.getElementById('tPrev').onclick=()=>setT(ti-1);
@@ -1135,8 +1135,10 @@ document.getElementById('againBtn').addEventListener('click',()=>{
   renderTotal(); sync();
 });
 renderTotal(); sync();
+window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 })();
 </script>
+<script>if(/[?&]uredi\b/.test(location.search)){var s_=document.createElement('script');s_.src='uredi.js';document.body.appendChild(s_)}</script>
 
 <button type="button" class="kz-top" id="kzTop" aria-label="Natrag na vrh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
