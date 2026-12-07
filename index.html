@@ -460,7 +460,7 @@ body.menu-open{overflow:hidden}
 .btn,.tab,.tags span,.burger,.soc a,.mcta a,.kz-top,.cnav button{border-radius:8px}
 .hero-in{text-align:center}
 .hero .eyebrow{justify-content:center}
-.hero h1 .dot,.band h2 .dot{color:var(--gold-lt);font-style:normal}
+.band h2 .serif-i{color:var(--gold-lt)}
 .hero-sub{max-width:none;margin-inline:auto}
 @media(min-width:1000px){.hero-sub{white-space:nowrap}}
 .hero-act{justify-content:center}
@@ -623,7 +623,7 @@ body.menu-open{overflow:hidden}
       </div>
       <div class="about-txt">
         <div class="about-head rv">
-          <p class="num">O nama</p>
+          <p class="num" data-e="info.0.sec_o">O nama</p>
           <h2><span data-e="info.0.about_h1">Kvartovski salon s</span> <span class="serif-i" data-e="info.0.about_em">visokim</span> <span data-e="info.0.about_h2">standardima.</span></h2>
         </div>
         <div class="about-body rv" data-d="1">
@@ -645,10 +645,10 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">Usluge</p>
-        <h2 class="rv" data-d="1" style="margin-top:18px">Ono što <span class="serif-i">najbolje</span> radimo.</h2>
+        <p class="num rv" data-e="info.0.sec_u">Usluge</p>
+        <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.usl_h1">Ono što</span> <span class="serif-i" data-e="info.0.usl_h2">najbolje</span> <span data-e="info.0.usl_h3">radimo.</span></h2>
       </div>
-      <p class="lead rv" data-d="2">Svaki termin počinje kratkom konzultacijom. Dogovorimo što je izvedivo na vašoj kosi i koliko će trajati - pa tek onda krećemo.</p>
+      <p class="lead rv" data-d="2" data-e="info.0.usl_p">Svaki termin počinje kratkom konzultacijom. Dogovorimo što je izvedivo na vašoj kosi i koliko će trajati - pa tek onda krećemo.</p>
     </div>
   </div>
   <div class="wrap"><div class="svc rv" data-d="1">
@@ -661,14 +661,14 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">Cjenik</p>
-        <h2 class="rv" data-d="1" style="margin-top:18px">Cijenu znate<br><span class="serif-i">unaprijed</span>.</h2>
+        <p class="num rv" data-e="info.0.sec_c">Cjenik</p>
+        <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.cj_h1">Cijenu znate</span><br><span class="serif-i" data-e="info.0.cj_h2">unaprijed.</span></h2>
       </div>
-      <p class="lead rv" data-d="2">Kod bojanja cijena ovisi o duljini i gustoći vaše kose, pa točan iznos dogovaramo prije nego krenemo. Nikad ne plaćate više nego što smo se dogovorili.</p>
+      <p class="lead rv" data-d="2" data-e="info.0.cj_p">Kod bojanja cijena ovisi o duljini i gustoći vaše kose, pa točan iznos dogovaramo prije nego krenemo. Nikad ne plaćate više nego što smo se dogovorili.</p>
     </div>
     <div class="tabs rv" role="tablist" id="ptabs"><!--PTABS--></div>
     <div id="ppanels" class="rv" data-d="1"><!--PPANELS--></div>
-    <p class="pnote rv">Cijene su orijentacijske i iskazane u eurima s uključenim PDV-om. Za kolorističke usluge preporučujemo besplatnu konzultaciju.</p>
+    <p class="pnote rv" data-e="info.0.pnote">Cijene su orijentacijske i iskazane u eurima s uključenim PDV-om. Za kolorističke usluge preporučujemo besplatnu konzultaciju.</p>
   </div>
 </section>
 
@@ -677,7 +677,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">Tim</p>
+        <p class="num rv" data-e="info.0.sec_t">Tim</p>
         <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.team_h1">Iste ruke,</span><br><span data-e="info.0.team_h2">svaki put.</span></h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.team_p">Ako imate svoju frizerku, odaberite je pri rezervaciji. Ako nemate, naručit ćemo vas kod prve slobodne - sve četiri rade bojanje, šišanje i njegu kose.</p>
@@ -691,7 +691,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">Rezervacija</p>
+        <p class="num rv" data-e="info.0.sec_r">Rezervacija</p>
         <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.book_h1">Naručite se u</span><br><span class="serif-i" data-e="info.0.book_em">bilo koje</span> <span data-e="info.0.book_h2">vrijeme.</span></h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.book_p">Odaberite uslugu, frizerku i termin. Potvrdu dobivate na e-mail.</p>
@@ -789,7 +789,7 @@ body.menu-open{overflow:hidden}
 <!-- TESTIMONIALS -->
 <section class="sec" id="recenzije">
   <div class="wrap">
-    <p class="num rv">Recenzije</p>
+    <p class="num rv" data-e="info.0.sec_rec">Recenzije</p>
     <div class="tst rv" data-d="1" style="margin-top:34px">
       <div class="tst-side">
         <div class="stars">★★★★★</div>
@@ -811,7 +811,7 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">Galerija</p>
+        <p class="num rv" data-e="info.0.sec_g">Galerija</p>
         <h2 class="rv" data-d="1" style="margin-top:18px" data-e="info.0.gal_h">Rad iz salona.</h2>
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.gal_p">Na Instagramu vas čeka još frizura i transformacija iz našeg salona. Možda baš tamo pronađete ideju za svoj sljedeći look.</p>
@@ -825,9 +825,9 @@ body.menu-open{overflow:hidden}
 <section class="sec band">
   <img src="img/tim.webp" alt="" width="900" height="500" loading="lazy">
   <div class="wrap">
-    <p class="eyebrow center" style="color:var(--gold-lt)">Provjerite prvi slobodan termin</p>
-    <h2>Vidimo se <span class="serif-i">u salonu</span><span class="dot">.</span></h2>
-    <p class="lead">Provjerite slobodne termine i naručite se online.</p>
+    <p class="eyebrow center" style="color:var(--gold-lt)" data-e="info.0.band_e">Provjerite prvi slobodan termin</p>
+    <h2><span data-e="info.0.band_h1">Vidimo se</span> <span class="serif-i" data-e="info.0.band_h2">u salonu.</span></h2>
+    <p class="lead" data-e="info.0.band_p">Provjerite slobodne termine i naručite se online.</p>
     <a href="#rezervacija" class="btn"><span>Rezerviraj termin</span></a>
   </div>
 </section>
@@ -837,10 +837,10 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <p class="num rv">Kontakt</p>
-        <h2 class="rv" data-d="1" style="margin-top:18px">Posjetite nas.</h2>
+        <p class="num rv" data-e="info.0.sec_k">Kontakt</p>
+        <h2 class="rv" data-d="1" style="margin-top:18px" data-e="info.0.kon_h">Posjetite nas.</h2>
       </div>
-      <p class="lead rv" data-d="2">Savica, dvije minute od tramvajske stanice. Parkiranje ispred salona.</p>
+      <p class="lead rv" data-d="2" data-e="info.0.kon_p">Savica, dvije minute od tramvajske stanice. Parkiranje ispred salona.</p>
     </div>
     <div class="ct-grid">
       <div class="ct-list rv">

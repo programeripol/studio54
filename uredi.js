@@ -33,11 +33,11 @@ css.textContent=`
 .kz-top,.mcta{display:none!important}
 .ed-b{font:500 15px Jost,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid #1B1511;background:#1B1511;color:#FBF7F1;border-radius:2px;cursor:pointer;line-height:1}
 .ed-b.alt{background:#FBF7F1;color:#1B1511}.ed-b.x{background:#FBF7F1;color:#a33a2c;border-color:#E3D8C9}
-.ed-ov{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:5}.ed-ov .ed-b{flex:0 0 44px;width:44px;padding:0;display:grid;place-items:center;border-radius:8px;box-shadow:0 2px 10px rgba(27,21,17,.25)}.ed-ov svg{width:20px;height:20px}
+.ed-ov{position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:center;z-index:5;pointer-events:none!important}.ed-ov .ed-b{pointer-events:auto!important}.ed-ov .ed-b{flex:0 0 44px;width:44px;padding:0;display:grid;place-items:center;border-radius:8px;box-shadow:0 2px 10px rgba(27,21,17,.25)}.ed-ov svg{width:20px;height:20px}
 .gal a,.mem-img{position:relative}.pr h4[data-e]{margin-bottom:8px}.pr small[data-e]{display:inline-block;padding:2px 4px}
 .ed-add{display:flex;margin:14px auto 0;width:min(92%,420px);align-items:center;justify-content:center;border-style:dashed}
 .ed-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#FBF7F1;border-top:1px solid #E3D8C9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
-.ed-bar .m{flex:1 1 100%;line-height:1.25}.ed-bar .ed-b{flex:1}.ed-bar .m.ok{color:#2f6b3f}.ed-bar .m.bad{color:#a33a2c}.ed-bar .ed-b[disabled]{opacity:.35}
+.ed-bar .m{flex:1 1 calc(100% - 60px);line-height:1.25}.ed-bar .ed-b{flex:1}.ed-bar .m.ok{color:#2f6b3f}.ed-bar .m.bad{color:#a33a2c}.ed-bar .ed-b[disabled]{opacity:.35}
 .ed-login{position:fixed;inset:0;z-index:100000;background:rgba(27,21,17,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
@@ -47,10 +47,11 @@ body.ed-on .hero-bg img{animation:none!important;transform:none!important}
 .ed-mvo{position:absolute;z-index:4;cursor:grab;touch-action:none;outline:3px dashed #fff;outline-offset:-6px;background:rgba(184,147,90,.12);display:flex;align-items:flex-start;justify-content:center;pointer-events:auto!important}
 .ed-mvo span{margin-top:90px;background:#1B1511;color:#fff;font:500 14px Jost,system-ui,sans-serif;padding:8px 12px;border-radius:8px;pointer-events:none}
 .ed-mvo:active{cursor:grabbing}
-.mem-img>.ed-ov{bottom:auto;top:8px;z-index:6}
+.mem-img>.ed-ov{bottom:auto;aspect-ratio:4/5;z-index:6}
 body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px}
 body.ed-on .mem-img{overflow:visible;cursor:default}
-.frame>.ed-ov{bottom:8px}
+body.ed-on:not(.ed-nodim) img[data-eimg]{filter:brightness(.62)}
+.ed-eye{flex:0 0 44px!important;padding:0!important;display:grid;place-items:center}.ed-eye svg{width:20px;height:20px}
 .ed-fmt{position:fixed;left:0;right:0;z-index:99998;background:#FBF7F1;border-top:1px solid #E3D8C9;box-shadow:0 -6px 18px rgba(27,21,17,.12);padding:10px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-fmt .t{flex:1 1 100%;font-weight:500}.ed-fmt .ed-b{flex:0 0 auto;min-width:44px}
 .ed-fmt .sz{min-width:64px;text-align:center}
@@ -66,13 +67,13 @@ body.ed-on .mem-img{overflow:visible;cursor:default}
 body.ed-on .rv{opacity:1!important;transform:none!important}
 body.ed-on *{pointer-events:none}
 body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
-.ed-dim{opacity:.6}
+body:not(.ed-nodim) .ed-dim{opacity:.6}
 body.ed-on .hero-bg img{opacity:.95!important}body.ed-on .hero::after,body.ed-on .hero::before{opacity:.3}
 .ed-lb{position:absolute;z-index:9990;pointer-events:none;background:#B8935A;color:#fff;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
 .ed-tg span[data-tag]{color:#FBF7F1!important;opacity:1!important;outline:1.5px dashed rgba(184,147,90,.9);outline-offset:2px;cursor:text;min-width:28px;display:inline-block}
 .ed-tg .ed-b{min-height:44px;font-size:14px;border-radius:100px}
-body.ed-on:has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input),
-body.ed-on :has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input){opacity:.6}`;
+body.ed-on:not(.ed-nodim):has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input),
+body.ed-on:not(.ed-nodim) :has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input){opacity:.6}`;
 document.head.appendChild(css);
 let bar,msgEl,saveBtn,undoBtn,fileIn,pick=null;
 const UND=[];
@@ -119,7 +120,7 @@ function bindAll(root){
     if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.innerHTML=BIN;rm.title=rm.ariaLabel='Ukloni fotografiju';rm.type='button';
       rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(!confirm('Ukloniti ovu fotografiju? Primjenjuje se tek kad kliknete Spremi.'))return;
         const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})};ov.appendChild(rm)}
-    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='position:absolute;bottom:14px;right:12px;z-index:7';hs.appendChild(ov)}
+    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='z-index:7;align-items:flex-start;padding-top:22%';hs.appendChild(ov)}
     else host.appendChild(ov)});
 }
 let mvOn=null;
@@ -211,6 +212,10 @@ function ui(){
   ex.onclick=()=>{if(dirty()&&!confirm('Imate nespremljene promjene. Ipak izaći?'))return;window.onbeforeunload=null;location.href=location.pathname};
   undoBtn=document.createElement('button');undoBtn.className='ed-b alt';undoBtn.textContent='Natrag';undoBtn.disabled=true;undoBtn.onclick=undo;
   const hb=document.createElement('button');hb.className='ed-b alt';hb.textContent='Povijest';hb.onclick=history;
+  const eye=document.createElement('button');eye.type='button';eye.className='ed-b alt ed-eye';eye.title=eye.ariaLabel='Prikaži sve bez blijeđenja';
+  eye.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  eye.onclick=()=>{const on=document.body.classList.toggle('ed-nodim');eye.style.background=on?'#B8935A':'';eye.style.color=on?'#fff':'';setTimeout(()=>fmtEl&&0,0)};
+  bar.insertBefore(eye,msgEl.nextSibling);
   bar.appendChild(undoBtn);bar.appendChild(hb);bar.appendChild(saveBtn);bar.appendChild(ex);document.body.appendChild(bar);
   fmtUi();if(!WHO)askName();
   document.addEventListener('click',e=>{if(e.target.closest('.gal a')||(e.target.closest('[data-e]')&&e.target.closest('a')))e.preventDefault()},true);
@@ -306,6 +311,9 @@ const LBL={rating:'Ocjena',hours:'Radno vrijeme',addr1:'Adresa (ulica)',addr2:'P
  team_h1:'Naslov Tim: prvi red',team_h2:'Naslov Tim: drugi red',team_p:'Tim: uvodni tekst',book_h1:'Naslov Rezervacije: početak',book_em:'Naslov Rezervacije: kurziv',book_h2:'Naslov Rezervacije: kraj',book_p:'Rezervacija: uvodni tekst',
  opt_h:'Naslov odabira usluga',opt_hint:'Napomena uz odabir usluga',score:'Ocjena (broj)',score_l:'Opis ocjene',gal_h:'Naslov Galerije',gal_p:'Galerija: tekst',phone:'Telefon',email:'E-mail',
  h1d:'Radno vrijeme: dani (red 1)',h1t:'Radno vrijeme: sati (red 1)',h2d:'Radno vrijeme: dan (red 2)',h2t:'Radno vrijeme: sati (red 2)',h3d:'Radno vrijeme: dan (red 3)',h3t:'Radno vrijeme: sati (red 3)',
+ sec_o:'Mali natpis sekcije',sec_u:'Mali natpis sekcije',sec_c:'Mali natpis sekcije',sec_t:'Mali natpis sekcije',sec_r:'Mali natpis sekcije',sec_rec:'Mali natpis sekcije',sec_g:'Mali natpis sekcije',sec_k:'Mali natpis sekcije',
+ usl_h1:'Naslov Usluge: početak',usl_h2:'Naslov Usluge: kurziv',usl_h3:'Naslov Usluge: kraj',usl_p:'Usluge: uvodni tekst',cj_h1:'Naslov Cjenik: prvi red',cj_h2:'Naslov Cjenik: kurziv',cj_p:'Cjenik: uvodni tekst',pnote:'Napomena ispod cjenika',
+ kon_h:'Naslov Kontakt',kon_p:'Kontakt: uvodni tekst',band_e:'Traka: mali natpis',band_h1:'Traka: naslov, početak',band_h2:'Traka: naslov, kurziv',band_p:'Traka: tekst',
  hero_eyebrow:'Naslovnica: mali natpis',hero_h1a:'Naslovnica: naslov, prvi red',hero_h1b:'Naslovnica: naslov, kurziv',hero_sub:'Naslovnica: podnaslov',
  dur:'Trajanje (minute)',price:'Cijena (eura)',q:'Tekst recenzije',a:'Potpis uz recenziju'};
 function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';
