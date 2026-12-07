@@ -206,6 +206,9 @@ body.menu-open{overflow:hidden}
 .frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(251,248,243,.4);pointer-events:none}
 .badge{position:absolute;right:-16px;bottom:-20px;background:var(--cream);border:1px solid var(--line);
   padding:20px 24px;text-align:center;max-width:180px}
+.badge{width:176px;box-sizing:border-box;text-align:center;overflow:hidden}
+@media(max-width:860px){.badge{width:150px}}
+.badge i{white-space:nowrap}
 .badge b{display:block;font-family:var(--ff-d);font-size:clamp(26px,2.4vw,34px);line-height:1.05;font-weight:400;color:var(--gold);white-space:nowrap}
 .badge i{font-style:normal;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:7px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px;padding-top:34px;border-top:1px solid var(--line)}
@@ -226,6 +229,7 @@ body.menu-open{overflow:hidden}
     gap:12px;padding:13px 16px;border-top:0;background:var(--sand);backdrop-filter:none}
   .about-grid.wide .badge b{font-size:24px}
   .about-grid.wide .badge i{margin-top:0}
+  .about-grid.wide .badge{width:auto;flex-wrap:wrap;row-gap:4px}
 }
 .stats b{display:block;font-family:var(--ff-d);font-size:clamp(30px,3.4vw,42px);font-weight:400;line-height:1}
 .stats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:8px}
@@ -517,8 +521,8 @@ body.menu-open{overflow:hidden}
   <div class="wrap">
     <div class="about-grid wide">
       <div class="frame rv">
-        <img src="img/interijer.webp" alt="Tim frizerskog salona Studio 54" width="900" height="600" loading="lazy">
-        <div class="badge"><b data-e="info.0.badge_big">od 2010.</b><i data-e="info.0.badge_small">na Savici</i></div>
+        <img data-eimg="info.0.frame_img" src="img/interijer.webp" alt="Tim frizerskog salona Studio 54" width="900" height="600" loading="lazy">
+        <div class="badge"><b data-e="info.0.badge_big" data-fmt="18-38-2" data-max="14">od 2010.</b><i data-e="info.0.badge_small" data-fmt="9-14-1" data-max="22">na Savici</i></div>
       </div>
       <div class="about-txt">
         <div class="about-head rv">
@@ -1137,6 +1141,10 @@ document.getElementById('againBtn').addEventListener('click',()=>{
   renderTotal(); sync();
 });
 renderTotal(); sync();
+window.s54fit=function(el,size){const box=el.parentElement,cs=getComputedStyle(box);if(size)el.style.fontSize=size+'px';
+  const av=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>av+1&&fs>9&&n++<40){fs-=1;el.style.fontSize=fs+'px'}};
+if(INFO){document.querySelectorAll('img[data-eimg^="info."]').forEach(im=>{const v=INFO[im.dataset.eimg.split('.')[2]];if(v)im.src=v});
+  document.querySelectorAll('[data-fmt]').forEach(el=>{const k=el.dataset.e.split('.')[2],sz=INFO[k+'_size'],co=INFO[k+'_color'];if(co)el.style.color=co;if(INFO[k])el.textContent=INFO[k];if(sz)s54fit(el,+sz);else s54fit(el)})}
 if(INFO)document.querySelectorAll('[data-e^="info."]').forEach(el=>{const v=INFO[el.dataset.e.split('.')[2]];if(v){el.textContent=v;if('tel' in el.dataset)el.href='tel:'+v.replace(/[^+\d]/g,'');if('mail' in el.dataset)el.href='mailto:'+v}});
 window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 })();
