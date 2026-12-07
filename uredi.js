@@ -3,6 +3,7 @@
 const REPO='programeripol/studio54',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
 const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',info:'data/info.json'};
 let TOKEN='';try{TOKEN=localStorage.getItem('s54tok')||''}catch(e){}
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 const E={};let saving=false;
 const hdr=()=>({Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'});
 const b64u=s=>btoa(unescape(encodeURIComponent(s)));
@@ -31,7 +32,7 @@ css.textContent=`
 .kz-top,.mcta{display:none!important}
 .ed-b{font:500 15px Jost,system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid #1B1511;background:#1B1511;color:#FBF7F1;border-radius:2px;cursor:pointer;line-height:1}
 .ed-b.alt{background:#FBF7F1;color:#1B1511}.ed-b.x{background:#FBF7F1;color:#a33a2c;border-color:#E3D8C9}
-.ed-ov{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;z-index:5}.ed-ov .ed-b{flex:1;padding:0 6px;font-size:14px}
+.ed-ov{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:5}.ed-ov .ed-b{flex:0 0 44px;width:44px;padding:0;display:grid;place-items:center;border-radius:8px;box-shadow:0 2px 10px rgba(27,21,17,.25)}.ed-ov svg{width:20px;height:20px}
 .gal a,.mem-img{position:relative}.pr h4[data-e]{margin-bottom:8px}.pr small[data-e]{display:inline-block;padding:2px 4px}
 .ed-add{display:flex;margin:14px auto 0;width:min(92%,420px);align-items:center;justify-content:center;border-style:dashed}
 .ed-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#FBF7F1;border-top:1px solid #E3D8C9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
@@ -43,7 +44,7 @@ body{padding-bottom:130px}
 .mem-img>.ed-ov{bottom:auto;top:8px;z-index:6}
 body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px}
 body.ed-on .mem-img{overflow:visible;cursor:default}
-.frame>.ed-ov{bottom:auto;top:8px;left:auto;right:8px;width:170px}
+.frame>.ed-ov{bottom:8px}
 .ed-fmt{position:fixed;left:0;right:0;z-index:99998;background:#FBF7F1;border-top:1px solid #E3D8C9;box-shadow:0 -6px 18px rgba(27,21,17,.12);padding:10px 14px;display:none;flex-wrap:wrap;gap:8px;align-items:center;font:400 15px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-fmt .t{flex:1 1 100%;font-weight:500}.ed-fmt .ed-b{flex:0 0 auto;min-width:44px}
 .ed-fmt .sz{min-width:64px;text-align:center}
@@ -105,12 +106,12 @@ function bindAll(root){
   root.querySelectorAll('[data-eimg]').forEach(img=>{
     if(img._b)return;img._b=1;const [k,i,f0]=img.dataset.eimg.split('.');const f=f0||'img';const obj=E[k]&&E[k].data.items[+i];if(!obj)return;
     const host=img.parentElement,ov=document.createElement('div');ov.className='ed-ov';
-    const ch=document.createElement('button');ch.className='ed-b alt';ch.textContent='Zamijeni';ch.type='button';
+    const ch=document.createElement('button');ch.className='ed-b alt';ch.innerHTML=CAM;ch.title=ch.ariaLabel='Zamijeni fotografiju';ch.type='button';
     ch.onclick=ev=>{ev.preventDefault();ev.stopPropagation();pick={img,obj,f};fileIn.click()};ov.appendChild(ch);
-    if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.textContent='Ukloni';rm.type='button';
+    if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.innerHTML=BIN;rm.title=rm.ariaLabel='Ukloni fotografiju';rm.type='button';
       rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(!confirm('Ukloniti ovu fotografiju? Primjenjuje se tek kad kliknete Spremi.'))return;
         const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})};ov.appendChild(rm)}
-    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='position:absolute;top:84px;right:12px;left:auto;bottom:auto;width:230px;z-index:7';ch.textContent='Zamijeni pozadinsku fotku';hs.appendChild(ov)}
+    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='position:absolute;bottom:150px;right:12px;z-index:7';hs.appendChild(ov)}
     else host.appendChild(ov)});
 }
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
@@ -286,7 +287,7 @@ function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))re
 function ilbl(el){const [k,i,f]=el.dataset.eimg.split('.');if(k==='staff')return 'Fotografija frizerke';if(k==='gallery')return 'Fotografija rada';if(f==='hero_img')return 'Pozadinska fotka (ostaje zatamnjena)';return 'Fotografija na stranici'}
 function labels(){
   const LB=document.createElement('div');LB.style.cssText='position:absolute;left:0;top:0;width:0;height:0;pointer-events:none';document.body.appendChild(LB);
-  const upd=()=>{const items=[...document.querySelectorAll('[data-e],[data-eimg],.ed-tg')];while(LB.children.length<items.length){const c=document.createElement('div');c.className='ed-lb';LB.appendChild(c)}
+  const upd=()=>{const items=[...document.querySelectorAll('[data-e],.ed-tg')];while(LB.children.length<items.length){const c=document.createElement('div');c.className='ed-lb';LB.appendChild(c)}
     const sx=scrollX,sy=scrollY;items.forEach((el,n)=>{const c=LB.children[n],r=el.getBoundingClientRect();
       if(!r.width||!r.height||r.right<1||r.left>innerWidth||getComputedStyle(el).visibility==='hidden'||el.closest('.kz-top,.mcta')){c.style.display='none';return}
       const t=el.dataset.e?lbl(el):el.dataset.eimg?ilbl(el):'Oznake frizerke (prazno polje ih briše)';
