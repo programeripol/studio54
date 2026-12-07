@@ -2,12 +2,213 @@
 <html lang="hr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBF7F1">
 <title>Studio 54 - uređivanje stranice</title>
-<link rel="cms-config-url" type="text/yaml" href="config.yml">
+<style>
+@font-face{font-family:Jost;font-weight:400;src:url(../fonts/jost-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:Jost;font-weight:400;src:url(../fonts/jost-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+@font-face{font-family:Jost;font-weight:500;src:url(../fonts/jost-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:Jost;font-weight:500;src:url(../fonts/jost-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+@font-face{font-family:Cormorant Garamond;font-weight:400;src:url(../fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122;font-display:swap}
+@font-face{font-family:Cormorant Garamond;font-weight:400;src:url(../fonts/cormorant-garamond-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+:root{--cream:#FBF7F1;--sand:#F1E7DA;--ink:#1B1511;--mut:#6f655b;--gold:#B8935A;--line:#E3D8C9;--ok:#2f6b3f;--bad:#a33a2c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overscroll-behavior-y:none;background:var(--cream)}
+body{margin:0;font:400 16px/1.5 Jost,system-ui,sans-serif;color:var(--ink);background:var(--cream);padding-bottom:110px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;margin:0}
+h1{font-size:34px;line-height:1.1}h2{font-size:28px;line-height:1.15}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--cream);position:sticky;top:0;z-index:5}
+.brand{font-family:'Cormorant Garamond',serif;font-size:24px}
+.top a,.top button{display:inline-flex;align-items:center;font:500 15px Jost;color:var(--ink);background:none;border:0;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px}
+.lead{color:var(--mut);margin:8px 0 24px}
+.tiles{display:grid;gap:14px}
+.tile{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px;cursor:pointer;font:inherit;color:inherit;min-height:88px}
+.tile b{display:block;font:400 26px 'Cormorant Garamond',serif;margin-bottom:2px}
+.tile span{color:var(--mut)}
+.back{background:none;border:0;font:500 16px Jost;color:var(--ink);min-height:44px;padding:0;margin-bottom:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:12px}
+.grp{font:500 13px Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:28px 0 10px}
+label{display:block;font:500 14px Jost;color:var(--mut);margin:12px 0 4px}
+label:first-child{margin-top:0}
+input[type=text],input[type=number],input[type=password],textarea{width:100%;font:400 16px Jost;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:2px;padding:0 12px;min-height:48px}
+textarea{padding:10px 12px;min-height:110px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--gold)}
+.row label{margin-top:12px}.wrap h2{margin-bottom:8px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{font:500 16px Jost;min-height:48px;padding:0 22px;border-radius:2px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.del{background:transparent;color:var(--bad);border-color:var(--line);min-height:44px;padding:0 14px;font-size:15px}
+.btn[disabled]{opacity:.35;cursor:default}
+.add{width:100%;border-style:dashed;margin-top:4px}
+.save{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:6}
+.save .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.save .btn{flex:0 0 auto;min-width:170px}
+.msg{font-size:15px;color:var(--mut);flex:1}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.thumb{display:block;width:100%;max-width:220px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line);background:var(--sand);margin-bottom:10px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gal .card{padding:8px;margin:0}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:8px;background:var(--sand)}
+.file{display:block;position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:0}
+.login{max-width:420px;margin:12vh auto 0;padding:0 20px}
+.note{font-size:15px;color:var(--mut);margin-top:14px}
+.err{color:var(--bad);margin:10px 0 0;min-height:22px}
+.ghost{color:var(--mut);font-size:15px}
+</style>
 </head>
 <body>
-<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<div id="app"></div>
+<script>
+const REPO='programeripol/studio54',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
+const SITE='../';
+let TOKEN='';try{TOKEN=localStorage.getItem('s54tok')||''}catch(e){}
+const F={}; /* data fajlovi: {data,sha,dirty} */
+const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',categories:'data/categories.json'};
+let view='home',msg='',msgCls='',saving=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'slika';
+const hdr=()=>({Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json'});
+const b64u=s=>btoa(unescape(encodeURIComponent(s)));
+const u8=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function load(k){
+  const r=await fetch(API+FILES[k]+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  const j=await r.json();F[k]={data:JSON.parse(u8(j.content)),sha:j.sha,dirty:false};
+}
+async function putFile(path,content,sha,message){
+  const body={message,content,branch:BR};if(sha)body.sha=sha;
+  const r=await fetch(API+path,{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);return (await r.json()).content.sha;
+}
+async function saveSection(k,label){
+  saving=true;msg='Spremam...';msgCls='';render();
+  try{
+    const d=F[k].data;
+    for(const it of d.items){
+      if(it.img&&it.img.startsWith('data:')){
+        const path='img/'+slug(it.name||'slika')+'-'+Date.now().toString(36)+'.webp';
+        await putFile(path,it.img.split(',')[1],null,'Admin: nova slika');
+        it.img=path;
+      }
+    }
+    F[k].sha=await putFile(FILES[k],b64u(JSON.stringify(d,null,2)+'\n'),F[k].sha,'Admin: '+label);
+    F[k].dirty=false;msg='Spremljeno. Na stranici će se vidjeti za oko minutu i pol.';msgCls='ok';
+  }catch(e){msg='Spremanje nije uspjelo ('+e.message+'). Pokušajte ponovno ili provjerite pristup.';msgCls='bad'}
+  saving=false;render();
+}
+function resize(file){return new Promise((res,rej)=>{
+  const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+    const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    res(c.toDataURL('image/webp',.85))};im.src=fr.result};fr.readAsDataURL(file)})}
+const imgSrc=p=>p&&p.startsWith('data:')?p:SITE+p;
+const dirty=k=>F[k]&&F[k].dirty;
+const mark=k=>{F[k].dirty=true;msg='';};
+
+/* ---------- prikazi ---------- */
+function render(){
+  const app=$('#app');
+  if(!TOKEN){app.innerHTML=loginHtml();return}
+  if(!F.services){app.innerHTML=topHtml()+'<div class="wrap"><p class="lead">Učitavam...</p></div>';return}
+  const t=topHtml();
+  let body='',key=null,label='';
+  if(view==='home')body=homeHtml();
+  else if(view==='usluge'){key='services';label='cjenik';body=uslugeHtml()}
+  else if(view==='tim'){key='staff';label='tim';body=timHtml()}
+  else if(view==='recenzije'){key='testimonials';label='recenzije';body=recHtml()}
+  else if(view==='galerija'){key='gallery';label='galerija';body=galHtml()}
+  const bar=key?`<div class="save"><div class="in"><div class="msg ${msgCls}">${esc(msg)||(dirty(key)?'Imate nespremljene promjene.':'')}</div><button class="btn" data-act="save" ${dirty(key)&&!saving?'':'disabled'}>Spremi promjene</button></div></div>`:'';
+  const y=window.scrollY;app.innerHTML=t+'<div class="wrap">'+body+'</div>'+bar;window.scrollTo(0,y);
+}
+const topHtml=()=>`<div class="top"><span class="brand">Studio 54</span><span><a href="${SITE}" target="_blank" rel="noopener">Pogledaj stranicu</a> <button data-act="logout">Odjava</button></span></div>`;
+const loginHtml=()=>`<div class="login"><h1>Uređivanje stranice</h1><p class="lead">Studio 54. Unesite pristupni ključ koji ste dobili od Kužiša.</p>
+<label for="tok">Pristupni ključ</label><input type="password" id="tok" autocomplete="off" placeholder="github_pat_...">
+<p class="err" id="err"></p><button class="btn" data-act="login" style="width:100%">Prijava</button>
+<p class="note">Ključ se sprema samo u ovom pregledniku.</p></div>`;
+const homeHtml=()=>`<h1>Što želite urediti?</h1><p class="lead">Odaberite dio stranice. Promjene se vide na stranici za oko minutu i pol nakon spremanja.</p><div class="tiles">
+<button class="tile" data-view="usluge"><b>Cjenik i usluge</b><span>Cijene, trajanje, nove usluge</span></button>
+<button class="tile" data-view="tim"><b>Tim</b><span>Fotografije, opisi i specijalnosti</span></button>
+<button class="tile" data-view="recenzije"><b>Recenzije</b><span>Što kažu klijenti</span></button>
+<button class="tile" data-view="galerija"><b>Galerija radova</b><span>Fotografije vaših frizura</span></button></div>`;
+const backHtml=t=>`<button class="back" data-view="home">Natrag na izbor</button><h2>${t}</h2>`;
+function uslugeHtml(){
+  const d=F.services.data.items,cats=F.categories.data.items;
+  let h=backHtml('Cjenik i usluge')+'<p class="lead">Promijenite naziv, cijenu ili trajanje. Cijena 0 se na stranici prikazuje kao besplatno.</p>';
+  cats.forEach(c=>{
+    h+=`<div class="grp">${esc(c.label)}</div>`;
+    d.forEach((s,i)=>{if(s.cat!==c.id)return;
+      h+=`<div class="card"><label>Naziv</label><input type="text" data-f="name" data-i="${i}" value="${esc(s.name)}">
+      <div class="row"><div><label>Cijena (€)</label><input type="number" inputmode="numeric" min="0" data-f="price" data-n data-i="${i}" value="${esc(s.price)}"></div>
+      <div><label>Trajanje (minute)</label><input type="number" inputmode="numeric" min="5" step="5" data-f="dur" data-n data-i="${i}" value="${esc(s.dur)}"></div></div>
+      <div style="margin-top:12px"><button class="btn del" data-act="del" data-i="${i}">Obriši uslugu</button></div></div>`});
+    h+=`<button class="btn alt add" data-act="addsvc" data-cat="${c.id}">Dodaj uslugu u ovu skupinu</button>`;
+  });return h;
+}
+function timHtml(){
+  const d=F.staff.data.items;let h=backHtml('Tim');
+  d.forEach((s,i)=>{h+=`<div class="card">${s.img?`<img class="thumb" src="${esc(imgSrc(s.img))}" alt="">`:''}
+    <label class="btn alt file" style="display:inline-flex;align-items:center;margin-bottom:12px">Promijeni fotografiju<input type="file" accept="image/*" data-photo="${i}"></label>
+    <label>Ime</label><input type="text" data-f="name" data-i="${i}" value="${esc(s.name)}">
+    <label>Uloga</label><input type="text" data-f="role" data-i="${i}" value="${esc(s.role)}">
+    <label>Kratak opis</label><textarea data-f="bio" data-i="${i}">${esc(s.bio)}</textarea>
+    <label>Specijalnosti (odvojite zarezom)</label><input type="text" data-f="tags" data-list data-i="${i}" value="${esc((s.tags||[]).join(', '))}">
+    <div style="margin-top:12px"><button class="btn del" data-act="del" data-i="${i}">Ukloni osobu</button></div></div>`});
+  return h+'<button class="btn alt add" data-act="addstaff">Dodaj osobu</button>';
+}
+function recHtml(){
+  const d=F.testimonials.data.items;let h=backHtml('Recenzije')+'<p class="lead">Ovdje stavljajte samo stvarne recenzije klijenata.</p>';
+  d.forEach((s,i)=>{h+=`<div class="card"><label>Tekst recenzije</label><textarea data-f="q" data-i="${i}">${esc(s.q)}</textarea>
+    <label>Izvor</label><input type="text" data-f="a" data-i="${i}" value="${esc(s.a)}">
+    <div style="margin-top:12px"><button class="btn del" data-act="del" data-i="${i}">Obriši recenziju</button></div></div>`});
+  return h+'<button class="btn alt add" data-act="addrec">Dodaj recenziju</button>';
+}
+function galHtml(){
+  const d=F.gallery.data.items;let h=backHtml('Galerija radova')+'<p class="lead">Dodajte fotografije vaših radova. Slike se same smanje i pripreme za brzu stranicu.</p><div class="gal">';
+  d.forEach((s,i)=>{h+=`<div class="card"><img src="${esc(imgSrc(s.img))}" alt=""><button class="btn del" style="width:100%" data-act="del" data-i="${i}">Ukloni</button></div>`});
+  return h+`</div><label class="btn alt add file" style="display:flex;align-items:center;justify-content:center;margin-top:14px">Dodaj fotografiju<input type="file" accept="image/*" multiple data-gal></label>`;
+}
+
+/* ---------- dogadjaji ---------- */
+const KEY={usluge:'services',tim:'staff',recenzije:'testimonials',galerija:'gallery'};
+document.addEventListener('input',e=>{
+  const el=e.target;if(el.dataset.f===undefined||!KEY[view])return;
+  const k=KEY[view],it=F[k].data.items[+el.dataset.i];let v=el.value;
+  if('n' in el.dataset)v=v===''?0:Number(v);
+  if('list' in el.dataset)v=v.split(',').map(x=>x.trim()).filter(Boolean);
+  it[el.dataset.f]=v;mark(k);
+  const m=document.querySelector('.msg'),b=document.querySelector('[data-act=save]');
+  if(m){m.textContent='Imate nespremljene promjene.';m.className='msg'}if(b)b.disabled=false;
+});
+document.addEventListener('change',async e=>{
+  const el=e.target;
+  try{
+    if(el.dataset.photo!==undefined){const f=el.files[0];if(!f)return;const k='staff';F[k].data.items[+el.dataset.photo].img=await resize(f);mark(k);render()}
+    if(el.dataset.gal!==undefined){const k='gallery';for(const f of el.files){F[k].data.items.push({img:await resize(f),name:'rad'})}mark(k);render()}
+  }catch(err){msg='Slika se nije mogla učitati.';msgCls='bad';render()}
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-view],[data-act]');if(!b)return;
+  if(b.dataset.view){const k=KEY[b.dataset.view];view=b.dataset.view;msg='';msgCls='';render();window.scrollTo(0,0);return}
+  const a=b.dataset.act,k=KEY[view];
+  if(a==='login'){
+    const t=$('#tok').value.trim();if(!t)return;TOKEN=t;$('#err').textContent='Provjeravam...';
+    try{await Promise.all(Object.keys(FILES).map(load));try{localStorage.setItem('s54tok',TOKEN)}catch(e){}render()}
+    catch(err){TOKEN='';render();$('#err').textContent='Ključ nije ispravan ili nema pristup.'}return}
+  if(a==='logout'){try{localStorage.removeItem('s54tok')}catch(e){}TOKEN='';Object.keys(F).forEach(x=>delete F[x]);view='home';render();return}
+  if(a==='save'&&k&&!saving){saveSection(k,{usluge:'cjenik',tim:'tim',recenzije:'recenzije',galerija:'galerija'}[view]);return}
+  if(!k)return;const d=F[k].data.items;
+  if(a==='del'){if(confirm('Sigurno želite obrisati? Brisanje se primjenjuje tek kad kliknete Spremi.')){d.splice(+b.dataset.i,1);mark(k);render()}}
+  if(a==='addsvc'){d.push({name:'Nova usluga',price:0,dur:30,cat:b.dataset.cat});mark(k);render()}
+  if(a==='addstaff'){d.push({name:'Ime i prezime',role:'',img:'',bio:'',tags:[]});mark(k);render()}
+  if(a==='addrec'){d.push({q:'',a:'Recenzija klijenta'});mark(k);render()}
+});
+window.addEventListener('beforeunload',e=>{if(Object.keys(F).some(k=>F[k].dirty)){e.preventDefault();e.returnValue=''}});
+(async()=>{render();if(TOKEN){try{await Promise.all(Object.keys(FILES).map(load))}catch(e){TOKEN='';try{localStorage.removeItem('s54tok')}catch(x){}}render()}})();
+</script>
 </body>
 </html>
