@@ -37,7 +37,13 @@ css.textContent=`
 .ed-login{position:fixed;inset:0;z-index:100000;background:rgba(27,21,17,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .ed-login div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:4px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511}
 .ed-login input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px}
-body{padding-bottom:80px}.ed-dim{opacity:.36}`;
+body{padding-bottom:80px}body.ed-on *,body.ed-on *::before,body.ed-on *::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+body.ed-on .rv{opacity:1!important;transform:none!important}
+body.ed-on *{pointer-events:none}
+body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add{pointer-events:auto}
+.ed-dim{opacity:.22}
+body.ed-on:has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(script):not(style):not(input),
+body.ed-on :has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(script):not(style):not(input){opacity:.22}`;
 document.head.appendChild(css);
 let bar,msgEl,saveBtn,fileIn,pick=null;
 const dirty=()=>Object.keys(E).some(k=>JSON.stringify(E[k].data)!==E[k].orig);
@@ -119,7 +125,14 @@ async function save(){
     saving=false;touch();status('Spremljeno. Svi posjetitelji vide promjenu za oko minutu i pol.','ok');
   }catch(e){saving=false;touch();status('Spremanje nije uspjelo ('+e.message+'). Pokušajte ponovno.','bad')}
 }
+function killHover(){
+  const walk=(rules,parent)=>{for(let i=rules.length-1;i>=0;i--){const x=rules[i];
+    if(x.cssRules&&!x.selectorText){walk(x.cssRules,x);continue}
+    if(x.selectorText&&x.selectorText.indexOf(':hover')>-1){try{(parent||x.parentStyleSheet).deleteRule(i)}catch(e){}}}};
+  Array.from(document.styleSheets).forEach(s=>{try{walk(s.cssRules,s)}catch(e){}});
+}
 function ui(){
+  document.body.classList.add('ed-on');killHover();
   fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='image/*';fileIn.style.display='none';fileIn.onchange=onFile;document.body.appendChild(fileIn);
   bar=document.createElement('div');bar.className='ed-bar';
   bar.innerHTML='<div class="m">Način uređivanja: dodirnite tekst ili fotografiju.</div>';
@@ -135,6 +148,7 @@ function dim(){
   /* sve što se ne može mijenjati postaje blijedo */
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
     if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;const p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+    if(!p.matches(':has([data-e],[data-eimg])'))return NodeFilter.FILTER_REJECT;
     if(p.closest('[data-e],script,style,noscript,svg,.ed-bar,.ed-login,.ed-b,.ed-ov,.ed-dim,iframe,textarea,input,select,option'))return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT}});
   const list=[];let n;while(n=w.nextNode())list.push(n);
