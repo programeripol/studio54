@@ -602,6 +602,10 @@ body.menu-open{overflow:hidden}
 /* gumb Rezerviraj u zaglavlju: manji, u skladu s navigacijom */
 @media(min-width:1000px){.hdr .hdr-cta,.hdr:not(.stuck) .hdr-cta{width:auto;min-height:38px;padding:8px 22px;font-size:12.5px;letter-spacing:.13em;font-weight:500;background:var(--gold-lt);border-color:var(--gold-lt);color:var(--ink);backdrop-filter:none}
 .hdr .hdr-cta:hover{background:var(--gold);border-color:var(--gold);color:#fff}}
+.kz-top{background:transparent!important;padding:0!important;overflow:hidden}
+.kz-top img{width:100%;height:100%;display:block}
+.marq-t span{display:inline-flex;align-items:center}
+.mq-i{width:20px;height:20px;margin-left:26px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -1062,7 +1066,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // marquee
 const mWords = ['Bojanje','Balayage','Šišanje','Keratin','Svečane frizure','Njega kose','Airtouch','Pramenovi'];
 document.getElementById('marq').innerHTML = [...mWords,...mWords,...mWords,...mWords]
-  .map(w=>`<span>${w}<b> ✦ </b></span>`).join('');
+  .map((w,i)=>`<span>${w}<img class="mq-i" src="img/ic/m-${['sisanje','sisanje-cesalj','fen'][i%3]}.webp" alt="" width="20" height="20"></span>`).join('');
 
 // services cards
 const SVC_IMG=['usluga-sisanje','usluga-boja','usluga-njega',null];
@@ -1336,7 +1340,7 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 </script>
 <script>if(/[?&]uredi\b/.test(location.search)){var s_=document.createElement('script');s_.src='uredi.js';document.body.appendChild(s_)}</script>
 
-<button type="button" class="kz-top" id="kzTop" aria-label="Natrag na vrh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<button type="button" class="kz-top" id="kzTop" aria-label="Natrag na vrh"><img src="img/ic/strelica-gore.webp" alt="" width="48" height="48"></button>
 <script>
 (function(){
   var top=document.getElementById('kzTop'),ft=document.querySelector('footer.ftr');
