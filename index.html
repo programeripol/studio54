@@ -557,6 +557,35 @@ body.menu-open{overflow:hidden}
 .stats b,.tst-score,.pr b,.opt .p,.svc-c .price,.svc-total .sum,.summary b{font-variant-numeric:lining-nums}
 .tst-i{text-align:center}.tst-i blockquote{margin-inline:auto}
 @media(max-width:600px){.tst-arrow{width:40px;height:40px}}
+/* 7.12.2026 strelice recenzija + rezervacija A */
+.tst-arrow{width:56px;height:56px;border:0!important;background:transparent!important;border-radius:8px;color:var(--gold-lt);outline:none}
+.tst-arrow svg{width:30px;height:30px;stroke-width:1.6}
+.tst-arrow:hover{color:var(--gold)}
+.tst-arrow:focus{outline:none}.tst-arrow:focus-visible{outline:2px solid var(--gold-lt);outline-offset:-4px}
+@media(max-width:600px){.tst-arrow{width:44px;height:44px}.tst-arrow svg{width:26px;height:26px}}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.cat-h{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;background:var(--cream);border:0;cursor:pointer;font:inherit;font-size:17px;font-weight:500;color:var(--ink);text-align:left}
+.cat-h .cn{margin-left:auto;font-size:14px;font-weight:400;color:var(--gold)}
+.cat-h svg{width:18px;height:18px;flex:none;transition:transform .3s var(--ease)}
+.cat.open .cat-h svg{transform:rotate(180deg)}
+.cat-b{display:none;padding:10px;gap:8px;grid-template-columns:1fr}
+.cat.open .cat-b{display:grid}
+.cat .opt{min-height:64px;padding:12px 16px}
+.bk-side{display:none}
+.bk-side h4{margin:0 0 14px;font-size:20px;font-weight:500;font-family:var(--ff-d)}
+.bk-side .sl{font-size:13px;color:var(--ink-3);margin:14px 0 4px}
+.bk-side .sv{font-size:15px;color:var(--ink)}
+.bk-side .sv.none{color:var(--ink-3)}
+.bk-side .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:4px}
+.bk-side .tt{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.bk-side .tt b{font-family:var(--ff-d);font-size:26px;font-weight:500;font-variant-numeric:lining-nums}
+@media(min-width:900px){
+  .bk{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:40px;align-items:start}
+  .bk.nosd{grid-template-columns:1fr}
+  .bk-side{display:block;position:sticky;top:96px;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .bk.nosd .bk-side{display:none}
+  .svc-total{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -702,7 +731,8 @@ body.menu-open{overflow:hidden}
       <p class="lead rv" data-d="2" data-e="info.0.book_p">Odaberite uslugu, frizerku i termin. Potvrdu dobivate na e-mail.</p>
     </div>
 
-    <div class="bk rv" data-d="1">
+    <div class="bk rv" data-d="1" id="bkBox">
+     <div class="bk-main">
       <div class="steps" id="steps">
         <div class="step on">Usluga</div>
         <div class="step">Frizerka</div>
@@ -787,6 +817,8 @@ body.menu-open{overflow:hidden}
         <button class="btn back" id="backBtn" style="visibility:hidden"><span>Natrag</span></button>
         <button class="btn" id="nextBtn" disabled><span>Dalje</span></button>
       </div>
+     </div>
+     <aside class="bk-side" id="bkSide" aria-label="Vaš termin"></aside>
     </div>
   </div>
 </section>
@@ -1087,12 +1119,15 @@ const eur=v=>v>0?String(v).replace('.',',')+' €':'Besplatno';
 const fmtDur=m=>m<60?m+' min':(m%60===0?(m/60)+' h':Math.floor(m/60)+' h '+(m%60)+' min');
 const plural=n=>n===1?'1 usluga':(n<5?n+' usluge':n+' usluga');
 
-document.getElementById('svcOpts').innerHTML=CATS.map(c=>
-  `<div class="optgrp">${c.label}</div>`+SERVICES.filter(s=>s.cat===c.id).map(s=>`
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"/></svg>';
+document.getElementById('svcOpts').innerHTML=CATS.map((c,i)=>`
+  <div class="cat${i===0?' open':''}" data-c="${c.id}">
+   <button type="button" class="cat-h" aria-expanded="${i===0}"><span>${c.label}</span><span class="cn"></span>${CHEV}</button>
+   <div class="cat-b">`+SERVICES.filter(s=>s.cat===c.id).map(s=>`
   <button type="button" class="opt opt-multi" data-id="${s.id}" aria-pressed="false">
     <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="lbl"><span class="t">${s.name}</span><span class="m">${s.dur} min</span></span>
-    <span class="p">${s.price===0?'gratis':s.price+' €'}</span></button>`).join('')).join('');
+    <span class="p">${s.price===0?'gratis':s.price+' €'}</span></button>`).join('')+'</div></div>').join('');
 
 document.getElementById('staffOpts').innerHTML=STAFF.map(s=>`
   <button type="button" class="opt" data-id="${s.id}" aria-pressed="${s.id==='bilo'}">
@@ -1100,6 +1135,8 @@ document.getElementById('staffOpts').innerHTML=STAFF.map(s=>`
   </button>`).join('');
 
 document.getElementById('svcOpts').addEventListener('click',e=>{
+  const h=e.target.closest('.cat-h');
+  if(h){const c=h.parentNode;const o=c.classList.toggle('open');h.setAttribute('aria-expanded',o);return}
   const b=e.target.closest('.opt'); if(!b)return;
   const svc=SERVICES.find(s=>s.id===b.dataset.id);
   const i=B.svcs.findIndex(s=>s.id===svc.id);
@@ -1110,7 +1147,23 @@ document.getElementById('svcOpts').addEventListener('click',e=>{
   }
   B.time=null; renderTotal(); sync();
 });
+function renderSide(){
+  const side=document.getElementById('bkSide'); if(!side)return;
+  document.getElementById('bkBox').classList.toggle('nosd',B.step===5);
+  document.querySelectorAll('.cat').forEach(c=>{
+    const n=B.svcs.filter(s=>s.cat===c.dataset.c).length;
+    c.querySelector('.cn').textContent=n?'Odabrano: '+n:'';
+  });
+  const st=STAFF.find(x=>x.id===B.staff);
+  const sv=B.svcs.length?B.svcs.map(s=>`<div class="ln"><span>${s.name}</span><b style="font-weight:500">${s.price===0?'gratis':s.price+' €'}</b></div>`).join(''):'<div class="sv none">Još nije odabrano</div>';
+  side.innerHTML=`<h4>Vaš termin</h4>
+    <div class="sl" style="margin-top:0">Usluge</div>${sv}
+    <div class="sl">Frizerka</div><div class="sv${B.step>1&&st?'':' none'}">${B.step>1&&st?st.name:'Još nije odabrano'}</div>
+    <div class="sl">Datum i vrijeme</div><div class="sv${B.date&&B.time?'':' none'}">${B.date&&B.time?fmtDate(B.date)+', '+B.time:'Još nije odabrano'}</div>
+    <div class="tt"><span>Ukupno${B.svcs.length?', '+fmtDur(totalDur()):''}</span><b>${B.svcs.length?eur(totalPrice()):'0 €'}</b></div>`;
+}
 function renderTotal(){
+  renderSide();
   const n=B.svcs.length, bar=document.getElementById('svcTotal');
   bar.classList.toggle('on',n>0);
   if(!n)return;
@@ -1209,6 +1262,7 @@ function sync(){
   nextBtn.disabled=!canAdvance();
   nextBtn.querySelector('span').textContent = B.step===4?'Potvrdi rezervaciju':'Dalje';
   if(B.step===2){drawCal();drawSlots()}
+  renderSide();
 }
 function fmtDate(s){const d=new Date(s+'T00:00:00');
   return `${['Nedjelja','Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'][d.getDay()]}, ${d.getDate()}. ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}.`}
