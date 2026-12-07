@@ -591,6 +591,8 @@ body.menu-open{overflow:hidden}
 .soc a:hover,footer .soc a:hover{background:transparent!important;color:var(--gold-lt)!important}
 .soc svg{width:26px;height:26px}
 .hdr.stuck .hdr-cta,.hdr-cta:hover{background:var(--gold-lt);border-color:var(--gold-lt);color:var(--ink)}
+/* O nama: tekst iznad fotografije */
+.about-grid.wide .about-txt{order:1}.about-grid.wide .frame{order:2}
 </style>
 </head>
 <body>
@@ -1088,6 +1090,17 @@ document.querySelectorAll('.mem').forEach(m=>m.addEventListener('click',()=>m.cl
 // gallery
 document.querySelector('.gal').innerHTML = GALLERY.map((g,i)=>
   `<a href="https://www.instagram.com/frizerskisalonstudio54/" target="_blank" rel="noopener"><img data-eimg="gallery.${i}.img" src="${g}" alt="Rad iz salona ${i+1}" ${wh(g)} loading="lazy"></a>`).join('');
+
+// Instagram feed (Behold): ako je u data/info.json upisan "ig_feed", povuci zadnjih 6 objava
+(async()=>{
+  const u=INFO&&INFO.ig_feed; if(!u||!/^https:\/\/feeds\.behold\.so\//.test(u)||/uredi/.test(location.search))return;
+  try{
+    const j=await fetch(u).then(r=>r.json()); const ps=(j.posts||[]).slice(0,6); if(ps.length<3)return;
+    document.querySelector('.gal').innerHTML=ps.map((p,i)=>{
+      const m=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;
+      return `<a href="${p.permalink}" target="_blank" rel="noopener"><img src="${m}" alt="Objava sa Instagrama ${i+1}" width="640" height="640" loading="lazy"></a>`}).join('');
+  }catch(e){}
+})();
 
 /* ---------- HEADER / MENU ---------- */
 const hdr=document.getElementById('hdr'), mcta=document.getElementById('mcta');
