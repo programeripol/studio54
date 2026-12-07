@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "name": "Ana Marija",
+      "role": "Vlasnica, kolorist",
+      "img": "img/ana-marija.webp",
+      "bio": "Vodi salon od 2010. i radi najzahtjevnije kolorističke transformacije. Specijalnost: popravak neuspjelih boja i prirodni blond.",
+      "tags": [
+        "Balayage",
+        "Korekcija boje",
+        "Blond"
+      ]
+    },
+    {
+      "name": "Ivana",
+      "role": "Kolorist",
+      "img": "img/ivana.webp",
+      "bio": "Tople i bakrene nijanse, pramenovi i airtouch. Ako želite boju koja lijepo izrasta, kod nje ste na pravom mjestu.",
+      "tags": [
+        "Bakrene nijanse",
+        "Airtouch",
+        "Pramenovi"
+      ]
+    },
+    {
+      "name": "Petra",
+      "role": "Senior frizerka",
+      "img": "img/petra.webp",
+      "bio": "Precizni rezovi i duga kosa. Radi frizure koje stoje i bez fena - i muške i ženske.",
+      "tags": [
+        "Šišanje",
+        "Duga kosa",
+        "Feniranje"
+      ]
+    },
+    {
+      "name": "Marta",
+      "role": "Frizerka, njega kose",
+      "img": "img/marta.webp",
+      "bio": "Keratinske njege i tretmani obnove. Radi sa svakom teksturom, od fine ravne do guste kovrčave kose.",
+      "tags": [
+        "Keratin",
+        "Njega",
+        "Bob & pixie"
+      ]
+    }
+  ]
+}

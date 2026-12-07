@@ -1,0 +1,89 @@
+backend:
+  name: github
+  repo: programeripol/studio54
+  branch: main
+
+site_url: https://programeripol.github.io/studio54/
+display_url: https://programeripol.github.io/studio54/
+locale: hr
+
+media_folder: img
+public_folder: img
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 5000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+
+collections:
+  - name: stranica
+    label: Stranica salona
+    files:
+      - name: usluge
+        label: Cjenik i usluge
+        file: data/services.json
+        format: json
+        fields:
+          - label: Usluge
+            name: items
+            widget: list
+            label_singular: uslugu
+            summary: "{{fields.name}} - {{fields.price}} €"
+            fields:
+              - { label: Naziv, name: name, widget: string }
+              - { label: Cijena (€), name: price, widget: number, value_type: int, min: 0 }
+              - { label: Trajanje (minute), name: dur, widget: number, value_type: int, min: 5 }
+              - label: Skupina
+                name: cat
+                widget: select
+                options:
+                  - { label: Šišanje i feniranje, value: sisanje }
+                  - { label: Boja i pramenovi, value: boja }
+                  - { label: Njega i tretmani, value: njega }
+                  - { label: Svečane frizure, value: svecano }
+      - name: tim
+        label: Tim
+        file: data/staff.json
+        format: json
+        fields:
+          - label: Frizeri
+            name: items
+            widget: list
+            label_singular: osobu
+            summary: "{{fields.name}}, {{fields.role}}"
+            fields:
+              - { label: Ime, name: name, widget: string }
+              - { label: Uloga, name: role, widget: string }
+              - { label: Fotografija, name: img, widget: image }
+              - { label: Opis, name: bio, widget: text }
+              - { label: Specijalnosti, name: tags, widget: list, required: false }
+      - name: recenzije
+        label: Recenzije
+        file: data/testimonials.json
+        format: json
+        fields:
+          - label: Recenzije
+            name: items
+            widget: list
+            label_singular: recenziju
+            summary: "{{fields.q}}"
+            fields:
+              - { label: Tekst recenzije, name: q, widget: text }
+              - { label: Izvor, name: a, widget: string, default: Google recenzija }
+      - name: galerija
+        label: Galerija radova
+        file: data/gallery.json
+        format: json
+        fields:
+          - label: Slike
+            name: items
+            widget: list
+            label_singular: sliku
+            fields:
+              - { label: Slika, name: img, widget: image }

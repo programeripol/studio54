@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "sisanje",
+      "label": "Šišanje i feniranje"
+    },
+    {
+      "id": "boja",
+      "label": "Boja i pramenovi"
+    },
+    {
+      "id": "njega",
+      "label": "Njega i tretmani"
+    },
+    {
+      "id": "svecano",
+      "label": "Svečane frizure"
+    }
+  ]
+}

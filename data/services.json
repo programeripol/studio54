@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "name": "Šišanje - žensko",
+      "dur": 45,
+      "price": 22,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Šišanje - muško",
+      "dur": 30,
+      "price": 14,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Šišanje - djeca do 12 g.",
+      "dur": 30,
+      "price": 11,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Pranje i feniranje",
+      "dur": 40,
+      "price": 18,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Bojanje - cijela dužina",
+      "dur": 120,
+      "price": 55,
+      "cat": "boja"
+    },
+    {
+      "name": "Bojanje izrasta",
+      "dur": 75,
+      "price": 35,
+      "cat": "boja"
+    },
+    {
+      "name": "Balayage / Airtouch",
+      "dur": 180,
+      "price": 95,
+      "cat": "boja"
+    },
+    {
+      "name": "Pramenovi (folije)",
+      "dur": 150,
+      "price": 75,
+      "cat": "boja"
+    },
+    {
+      "name": "Toniranje / gloss",
+      "dur": 45,
+      "price": 28,
+      "cat": "boja"
+    },
+    {
+      "name": "Keratinska njega",
+      "dur": 120,
+      "price": 85,
+      "cat": "njega"
+    },
+    {
+      "name": "Tretman obnove (Olaplex tip)",
+      "dur": 45,
+      "price": 32,
+      "cat": "njega"
+    },
+    {
+      "name": "Ampula + masaža vlasišta",
+      "dur": 25,
+      "price": 15,
+      "cat": "njega"
+    },
+    {
+      "name": "Svečana frizura",
+      "dur": 75,
+      "price": 45,
+      "cat": "svecano"
+    },
+    {
+      "name": "Frizura za mladenku + proba",
+      "dur": 150,
+      "price": 130,
+      "cat": "svecano"
+    },
+    {
+      "name": "Konzultacija za boju",
+      "dur": 20,
+      "price": 0,
+      "cat": "njega"
+    }
+  ]
+}
