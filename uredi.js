@@ -71,6 +71,7 @@ body.ed-on .tst-i{min-width:0!important;border:1px solid #E3D8C9;border-radius:1
 body.ed-on .tst-i blockquote{font-size:clamp(19px,2.2vw,28px);max-width:none}
 body.ed-on .tst-i cite{margin-top:14px}
 body.ed-on .team{align-items:stretch}
+.mem>.ed-del.lb{margin:14px 0 0}
 body.ed-on .mem{display:flex;flex-direction:column}
 body.ed-on .mem-img{overflow:visible;display:flex;flex-direction:column;flex:1 1 auto;background:transparent;cursor:default}
 body.ed-on .mem-img img{margin:0!important;border-radius:12px 12px 0 0;flex:0 0 auto}
@@ -188,6 +189,34 @@ function ask(msg,fn,ok){
   r.append(no,yes);o.addEventListener('click',e=>{if(e.target===o)close()});document.body.appendChild(o);no.focus()}
 function delb(label,fn,lb,msg){const b=document.createElement('button');b.type='button';b.className='ed-del'+(lb?' lb':'');b.innerHTML=lb?BIN+'<span>'+label+'</span>':BIN;b.title=b.ariaLabel=label;b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();ask(msg||'Obrisati?',fn)};return b}
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
+const STAFF_PH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23E7DACA'/%3E%3Ccircle cx='200' cy='190' r='72' fill='%23CBB89F'/%3E%3Cpath d='M60 500c0-92 62-150 140-150s140 58 140 150z' fill='%23CBB89F'/%3E%3C/svg%3E";
+function staffUi(){
+  const team=document.querySelector('.team');if(!team||!E.staff)return;
+  const SA=()=>E.staff.data.items,so=document.getElementById('staffOpts');let uidN=0;
+  const sync=()=>{if(!so)return;[...so.children].slice(1).forEach(x=>x.remove());
+    SA().forEach(s=>{const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.id=s.id||slug(s.name);b.setAttribute('aria-pressed','false');
+      b.innerHTML='<span class="lbl"><span class="t"></span><span class="m"></span></span>';b.querySelector('.t').textContent=s.name||'';b.querySelector('.m').textContent=s.role||'';so.appendChild(b)})};
+  let st=0;const soon=()=>{clearTimeout(st);st=setTimeout(sync,150)};
+  document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('[data-e^="staff."]'))soon()});
+  const del=(obj,card)=>ask('Ukloniti frizerku "'+(obj.name||'')+'" iz tima i rezervacije?',()=>{
+    const a=SA(),ix=a.indexOf(obj);if(ix<0)return;const par=card.parentNode,nx=card.nextSibling;
+    a.splice(ix,1);card.remove();sync();touch();
+    pushU(()=>{a.splice(ix,0,obj);par.insertBefore(card,nx&&nx.parentNode===par?nx:null);sync()})},'Ukloni');
+  const addDel=(card,obj)=>{const b=delb('Ukloni frizerku',()=>{},true);b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();del(obj,card)};card.appendChild(b)};
+  team.querySelectorAll('.mem').forEach(card=>{const h=card.querySelector('h3[data-e]');if(!h)return;const obj=SA()[+h.dataset.e.split('.')[1]];if(obj)addDel(card,obj)});
+  const add=document.createElement('button');add.type='button';add.className='ed-b alt ed-add';add.textContent='+ Dodaj frizerku';
+  add.onclick=()=>{
+    const obj={name:'Nova frizerka',role:'Frizerka',img:'',bio:'Kratki opis frizerke.',tags:[]},key='n'+Date.now().toString(36)+(uidN++);SA().push(obj);const idx=SA().length-1;
+    const card=document.createElement('article');card.className='mem';
+    card.innerHTML='<div class="mem-img" data-ini=""><img data-eimg="staff.'+idx+'.img" alt="Frizerka" loading="lazy"><div class="mem-ov"><p></p><div class="tags"></div></div></div><h3></h3><div class="role"></div>';
+    card.querySelector('img').src=STAFF_PH;
+    const f=[['p','bio'],['h3','name'],['.role','role']];
+    f.forEach(([sel,fk])=>{const el=card.querySelector(sel);el.textContent=obj[fk];el.dataset.e='staff.'+key+'.'+fk;bind(el,'staff',obj,fk);el._b=1});
+    team.appendChild(card);bindAll(card);tagsCard(card,obj);addDel(card,obj);sync();touch();
+    pushU(()=>{const a=SA();a.splice(a.indexOf(obj),1);card.remove();sync()});
+    card.scrollIntoView({block:'center',behavior:'smooth'})};
+  team.insertAdjacentElement('afterend',add);
+}
 function faqUi(){
   document.querySelectorAll('.faq-i').forEach(d=>{d.open=true;const sm=d.querySelector('summary');
     sm.addEventListener('click',e=>{if(e.target.closest('[data-e]'))e.preventDefault()});
@@ -281,6 +310,7 @@ function listsUi(){
 function decorate(){
   listsUi();
   faqUi();
+  staffUi();
   /* recenzije */
   const track=document.getElementById('tstTrack');
   const hookT=(slide,obj)=>slide.appendChild(delb('Obriši recenziju',()=>{
@@ -418,7 +448,10 @@ async function restore(g,o){
 }
 function tagsUi(){
   document.querySelectorAll('.team .mem').forEach(card=>{
-    const h=card.querySelector('h3[data-e]');if(!h)return;const i=+h.dataset.e.split('.')[1],obj=E.staff.data.items[i],box=card.querySelector('.tags');if(!obj||!box)return;
+    const h=card.querySelector('h3[data-e]');if(!h)return;const i=+h.dataset.e.split('.')[1];tagsCard(card,E.staff.data.items[i])})}
+function tagsCard(card,obj){
+  {
+    const box=card.querySelector('.tags');if(!obj||!box)return;
     box.classList.add('ed-tg');
     const render=()=>{box.innerHTML='';(obj.tags||[]).forEach((t,j)=>{const sp=document.createElement('span');sp.dataset.tag=j;sp.textContent=t;sp.contentEditable='plaintext-only';sp.spellcheck=false;
         sp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sp.blur()}});
@@ -431,7 +464,7 @@ function tagsUi(){
       const add=document.createElement('button');add.type='button';add.className='ed-b ed-tagadd';add.textContent='+ Oznaka';
       add.onclick=()=>{const snap=JSON.stringify(obj.tags||[]);obj.tags=(obj.tags||[]).concat('Nova oznaka');pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch();const sp=box.querySelectorAll('span[data-tag]');const l=sp[sp.length-1];l.focus();const r=document.createRange();r.selectNodeContents(l);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)};
       box.appendChild(add)};
-    render()});
+    render()}
 }
 const LBL={sec_f:'Mali natpis sekcije',faq_h:'Naslov Pitanja',faq_p:'Pitanja: uvodni tekst',ftr_p:'Podnožje: opis salona',ftr_nh:'Podnožje: naslov napomene',ftr_nt:'Podnožje: tekst napomene',rating:'Ocjena',hours:'Radno vrijeme',addr1:'Adresa (ulica)',addr2:'Poštanski broj i grad',badge_big:'Okvir na fotki: veliki tekst',badge_small:'Okvir na fotki: mali tekst',
  about_h1:'Naslov O nama: početak',about_em:'Naslov O nama: kurziv',about_h2:'Naslov O nama: kraj',about_p1:'O nama: prvi odlomak',about_p2:'O nama: drugi odlomak',

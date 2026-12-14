@@ -1450,9 +1450,10 @@ document.getElementById('ptabs').addEventListener('click',e=>{
 });
 
 // team
-document.querySelector('.team').innerHTML = STAFF.map((s,i)=>!s.img||i===0?'':`
+const STAFF_PH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23E7DACA'/%3E%3Ccircle cx='200' cy='190' r='72' fill='%23CBB89F'/%3E%3Cpath d='M60 500c0-92 62-150 140-150s140 58 140 150z' fill='%23CBB89F'/%3E%3C/svg%3E";
+document.querySelector('.team').innerHTML = STAFF.map((s,i)=>i===0?'':`
   <article class="mem rv" data-d="${i}">
-    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img}"${s.img_pos?` style="object-position:${s.img_pos}"`:''} alt="${s.name}, ${(s.role||'frizerka').toLowerCase()} u frizerskom salonu Studio 54 u Zagrebu" ${wh(s.img)} loading="lazy">
+    <div class="mem-img" data-ini=""><img data-eimg="staff.${i-1}.img" src="${s.img||STAFF_PH}"${s.img_pos?` style="object-position:${s.img_pos}"`:''} alt="${s.name}, ${(s.role||'frizerka').toLowerCase()} u frizerskom salonu Studio 54 u Zagrebu" ${wh(s.img)} loading="lazy">
       <div class="mem-ov"><p data-e="staff.${i-1}.bio">${s.bio}</p><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
     <h3 data-e="staff.${i-1}.name">${s.name}</h3><div class="role" data-e="staff.${i-1}.role">${s.role}</div>
   </article>`).join('');
@@ -1699,7 +1700,7 @@ if(INFO)document.querySelectorAll('[data-e^="info."]').forEach(el=>{const v=INFO
   const salon=JSON.parse(document.getElementById('ld-salon').textContent);
   const cat=CATS.map(c=>({"@type":"OfferCatalog","name":c.label,"itemListElement":SERVICES.filter(x=>x.cat===c.id).map(x=>({"@type":"Offer","priceCurrency":"EUR","price":String(x.price),"itemOffered":{"@type":"Service","name":x.name}}))})).filter(c=>c.itemListElement.length);
   salon.hasOfferCatalog={"@type":"OfferCatalog","name":"Cjenik usluga","itemListElement":cat};
-  salon.employee=STAFF.filter((x,i)=>i>0&&x.img).map(x=>({"@type":"Person","name":x.name,"jobTitle":x.role}));
+  salon.employee=STAFF.filter((x,i)=>i>0).map(x=>({"@type":"Person","name":x.name,"jobTitle":x.role}));
   const hr=INFO&&INFO.hours&&String(INFO.hours).match(/Pon\D*Pet\D*(\d+)\D+(\d+)\D+Sub\D*(\d+)\D+(\d+)/i),z=n=>('0'+n).slice(-2)+':00';
   if(hr)salon.openingHoursSpecification=[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":z(hr[1]),"closes":z(hr[2])},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":z(hr[3]),"closes":z(hr[4])}];
   const ph=document.querySelector('[data-e="info.0.phone"]'),em=document.querySelector('[data-e="info.0.email"]'),a1=document.querySelector('[data-e="info.0.addr1"]'),a2=document.querySelector('[data-e="info.0.addr2"]');
