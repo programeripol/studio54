@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "name": "Goga",
+      "role": "Frizerka",
+      "img": "img/goga.webp",
+      "bio": "Šišanje, bojanje i styling za žene i muškarce. (Opis zamijeniti pravim kad ga salon pošalje.)",
+      "tags": [
+        "Šišanje",
+        "Bojanje",
+        "Styling"
+      ]
+    },
+    {
+      "name": "Keti",
+      "role": "Frizerka",
+      "img": "img/keti.webp",
+      "bio": "Pramenovi, tretmani i frizure za posebne prilike. (Opis zamijeniti pravim kad ga salon pošalje.)",
+      "tags": [
+        "Pramenovi",
+        "Tretmani",
+        "Svečane frizure"
+      ]
+    }
+  ]
+}

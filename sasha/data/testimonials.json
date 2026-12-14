@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "q": "Ovdje ide Google recenzija gosta salona.",
+      "a": "Primjer - zamijeniti pravom recenzijom"
+    },
+    {
+      "q": "Ovdje ide druga recenzija koju salon odobri za objavu.",
+      "a": "Primjer - zamijeniti pravom recenzijom"
+    },
+    {
+      "q": "Ovdje ide treća recenzija.",
+      "a": "Primjer - zamijeniti pravom recenzijom"
+    }
+  ]
+}
