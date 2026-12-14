@@ -48,6 +48,11 @@ body{padding-bottom:130px}
 body.ed-on .hero{min-height:calc(100svh - 150px)}
 body.ed-on .hero-bg img{animation:none!important;transform:none!important}
 body.ed-on .hero-act>.btn{display:none!important}
+.ed-ask,.ed-ask>div{opacity:1!important}
+.ed-ask{position:fixed;inset:0;z-index:100001;background:rgba(27,21,17,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.ed-ask>div{background:#FBF7F1;max-width:380px;width:100%;padding:22px;border-radius:12px;font:400 16px Jost,system-ui,sans-serif;color:#1B1511;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.ed-ask b{display:block;font-weight:500;font-size:19px;line-height:1.3}.ed-ask p{margin:10px 0 18px;font-size:14.5px;color:#6B5230;line-height:1.45}
+.ed-ask .r{display:flex;gap:10px}.ed-ask .ed-b{flex:1}.ed-ask .ed-danger{background:#a33a2c!important;border-color:#a33a2c!important}.ed-ask .ed-danger:hover{background:#7f2a1f!important;border-color:#7f2a1f!important}
 .ed-del{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin-left:10px;vertical-align:middle;border:1px solid #1B1511;border-radius:8px;background:#1B1511;color:#fff;cursor:pointer}
 .ed-del{opacity:1!important}
 .ed-del:hover{background:#B8935A;border-color:#B8935A}.ed-del svg{width:16px;height:16px}
@@ -90,7 +95,7 @@ body.ed-on:not(.ed-nodim) img[data-eimg]{filter:brightness(.62)}
 .ed-hist input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px;box-sizing:border-box}body.ed-on *,body.ed-on *::before,body.ed-on *::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 body.ed-on .rv{opacity:1!important;transform:none!important}
 body.ed-on *{pointer-events:none}
-body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
+body.ed-on .ed-del,body.ed-on .ed-ask,body.ed-on .ed-ask *,body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
 body:not(.ed-nodim) .ed-dim{opacity:.6}
 body.ed-on .hero-bg img{opacity:.95!important}body.ed-on .hero::after,body.ed-on .hero::before{opacity:.3}
 .ed-lb{opacity:0;transition:opacity .15s ease;position:absolute;z-index:9990;pointer-events:none;background:#FBF7F1;color:#6B5230;border:1px solid #D9C7A6;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
@@ -141,8 +146,8 @@ function bindAll(root){
     const mv=document.createElement('button');mv.className='ed-b alt';mv.type='button';mv.innerHTML=MOVE;mv.title=mv.ariaLabel='Namjesti položaj fotografije';
     mv.onclick=ev=>{ev.preventDefault();ev.stopPropagation();moveMode(img,obj,f+'_pos',mv)};if(k!=='gallery')ov.insertBefore(mv,ch);
     if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.innerHTML=BIN;rm.title=rm.ariaLabel='Ukloni fotografiju';rm.type='button';
-      rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(!confirm('Ukloniti ovu fotografiju? Primjenjuje se tek kad kliknete Spremi.'))return;
-        const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})};ov.appendChild(rm)}
+      rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();ask('Ukloniti ovu fotografiju?',()=>{
+        const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})},'Ukloni')};ov.appendChild(rm)}
     if(img.closest('.hero-bg')){const act=document.querySelector('.hero-act')||document.querySelector('.hero');ov.style.cssText='position:static;inset:auto;z-index:7;padding:0;min-height:52px';act.appendChild(ov)}
     else host.appendChild(ov)});
 }
@@ -164,7 +169,14 @@ function moveMode(img,obj,key,btn){
   o.addEventListener('pointerup',end);o.addEventListener('pointercancel',end);
   mvOn={img,stop(){o.remove();btn.style.background='';btn.style.color='';mvOn=null}};
 }
-function delb(label,fn,lb){const b=document.createElement('button');b.type='button';b.className='ed-del'+(lb?' lb':'');b.innerHTML=lb?BIN+'<span>'+label+'</span>':BIN;b.title=b.ariaLabel=label;b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
+function ask(msg,fn,ok){
+  const o=document.createElement('div');o.className='ed-ask';
+  o.innerHTML='<div role="alertdialog" aria-modal="true"><b></b><p>Promjena se sprema tek kad kliknete Spremi. Do tada je možete vratiti gumbom Natrag.</p><div class="r"></div></div>';
+  o.querySelector('b').textContent=msg;const r=o.querySelector('.r'),close=()=>o.remove();
+  const no=document.createElement('button');no.type='button';no.className='ed-b';no.textContent='Odustani';no.onclick=close;
+  const yes=document.createElement('button');yes.type='button';yes.className='ed-b ed-danger';yes.textContent=ok||'Obriši';yes.onclick=()=>{close();fn()};
+  r.append(no,yes);o.addEventListener('click',e=>{if(e.target===o)close()});document.body.appendChild(o);no.focus()}
+function delb(label,fn,lb,msg){const b=document.createElement('button');b.type='button';b.className='ed-del'+(lb?' lb':'');b.innerHTML=lb?BIN+'<span>'+label+'</span>':BIN;b.title=b.ariaLabel=label;b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();ask(msg||'Obrisati?',fn)};return b}
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
 function catsUi(plistUi){
   const tabs=document.getElementById('ptabs'),panels=document.getElementById('ppanels');if(!tabs||!panels||!E.categories)return;
@@ -178,12 +190,12 @@ function catsUi(plistUi){
   const del=(obj,t)=>{
     if(CA().length<2){alert('Mora ostati barem jedna kategorija.');return}
     const n=SA().filter(s=>s.cat===obj.id).length;
-    if(!confirm('Obrisati kategoriju "'+obj.label+'"'+(n?' i njezine usluge ('+n+')':'')+'? Primjenjuje se tek kad kliknete Spremi.'))return;
+    ask('Obrisati kategoriju "'+obj.label+'"'+(n?' i njezine usluge ('+n+')':'')+'?',()=>{
     const cs=CA().slice(),ss=SA().slice(),pn=panels.querySelector('.plist[data-cat="'+obj.id+'"]'),tn=t.nextSibling,pnn=pn&&pn.nextSibling,wasSel=t.getAttribute('aria-selected')==='true';
     CA().splice(CA().indexOf(obj),1);const keep=ss.filter(s=>s.cat!==obj.id);SA().splice(0,SA().length,...keep);
     t.remove();if(pn)pn.remove();touch();
     if(wasSel){const f=tabs.querySelector('.tab');if(f)f.click()}
-    pushU(()=>{CA().splice(0,CA().length,...cs);SA().splice(0,SA().length,...ss);tabs.insertBefore(t,tn&&tn.parentNode===tabs?tn:addB);if(pn)panels.insertBefore(pn,pnn&&pnn.parentNode===panels?pnn:null)})};
+    pushU(()=>{CA().splice(0,CA().length,...cs);SA().splice(0,SA().length,...ss);tabs.insertBefore(t,tn&&tn.parentNode===tabs?tn:addB);if(pn)panels.insertBefore(pn,pnn&&pnn.parentNode===panels?pnn:null)})})};
   tabs.querySelectorAll('button.tab').forEach(b=>{const obj=CA().find(c=>c.id===b.dataset.cat);if(obj)mk(obj,b)});
   addB.onclick=()=>{
     const id='kat-'+Date.now().toString(36),obj={id,label:'Nova kategorija'};CA().push(obj);
@@ -219,8 +231,8 @@ function decorate(){
     const addRow=(obj,idx)=>{const d=document.createElement('div');d.className='pr';
       d.innerHTML=`<div><h4 data-e="services.${idx}.name"></h4><small data-e="services.${idx}.dur" data-num>${obj.dur} min</small></div><b data-e="services.${idx}.price" data-num>${obj.price?obj.price+' €':'Besplatno'}</b>`;
       d.querySelector('h4').textContent=obj.name;pl.insertBefore(d,pl.querySelector('.ed-add'));bindAll(d);hook(d,obj);return d};
-    const hook=(row,obj)=>{row.firstElementChild.lastElementChild.insertAdjacentElement('afterend',delb('Obriši uslugu',()=>{if(!confirm('Obrisati ovu uslugu? Primjenjuje se tek kad kliknete Spremi.'))return;
-      const a=E.services.data.items,ix=a.indexOf(obj),nx=row.nextSibling,par=row.parentNode;a.splice(ix,1);row.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(row,nx)})}))};
+    const hook=(row,obj)=>{row.firstElementChild.lastElementChild.insertAdjacentElement('afterend',delb('Obriši uslugu',()=>{
+      const a=E.services.data.items,ix=a.indexOf(obj),nx=row.nextSibling,par=row.parentNode;a.splice(ix,1);row.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(row,nx)})},false,'Obrisati ovu uslugu?'))};
     pl.querySelectorAll('.pr').forEach(row=>{const h=row.querySelector('[data-e]');if(!h)return;const [k,i]=h.dataset.e.split('.');hook(row,E.services.data.items[+i])});
     const add=document.createElement('button');add.type='button';add.className='ed-b alt ed-add';add.textContent='+ Dodaj uslugu';
     add.onclick=()=>{const obj={name:'Nova usluga',price:0,dur:30,cat};E.services.data.items.push(obj);const row=addRow(obj,E.services.data.items.length-1);touch();pushU(()=>{const a=E.services.data.items;a.splice(a.indexOf(obj),1);row.remove()})};
@@ -232,8 +244,8 @@ function decorate(){
   faqUi();
   /* recenzije */
   const track=document.getElementById('tstTrack');
-  const hookT=(slide,obj)=>slide.appendChild(delb('Obriši recenziju',()=>{if(!confirm('Obrisati ovu recenziju? Primjenjuje se tek kad kliknete Spremi.'))return;
-    const a=E.testimonials.data.items,ix=a.indexOf(obj),nx=slide.nextSibling,par=slide.parentNode;a.splice(ix,1);slide.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(slide,nx)})},true));
+  const hookT=(slide,obj)=>slide.appendChild(delb('Obriši recenziju',()=>{
+    const a=E.testimonials.data.items,ix=a.indexOf(obj),nx=slide.nextSibling,par=slide.parentNode;a.splice(ix,1);slide.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(slide,nx)})},true,'Obrisati ovu recenziju?'));
   track.querySelectorAll('.tst-i').forEach(s=>{const h=s.querySelector('[data-e]');if(!h)return;const [k,i]=h.dataset.e.split('.');hookT(s,E.testimonials.data.items[+i])});
   const addT=document.createElement('button');addT.type='button';addT.className='ed-b alt ed-add';addT.textContent='+ Dodaj recenziju';
   addT.onclick=()=>{const obj={q:'Upišite tekst recenzije',a:'Recenzija klijenta'};E.testimonials.data.items.push(obj);const idx=E.testimonials.data.items.length-1;
@@ -393,18 +405,40 @@ const LBL={sec_f:'Mali natpis sekcije',faq_h:'Naslov Pitanja',faq_p:'Pitanja: uv
 function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';if(/^faq\d+_q$/.test(f))return 'Pitanje (i za Google)';if(/^faq\d+_a$/.test(f))return 'Odgovor (i za Google)';if(/^svc\d_p$/.test(f))return 'Kartica usluge: cijena (prazno = izračuna se samo)';if(/^svc\d_m$/.test(f))return 'Kartica usluge: trajanje (prazno = izračuna se samo)';if(k==='categories')return 'Naziv kategorije cjenika';
   if(k==='services'&&f==='name')return 'Naziv usluge';if(k==='staff'&&f==='name')return 'Ime frizerke';if(k==='staff'&&f==='role')return 'Uloga frizerke';if(k==='staff'&&f==='bio')return 'Opis frizerke';return LBL[f]||f}
 function ilbl(el){const [k,i,f]=el.dataset.eimg.split('.');if(k==='staff')return 'Fotografija frizerke';if(k==='gallery')return 'Fotografija rada';if(f==='hero_img')return 'Pozadinska fotka (ostaje zatamnjena)';return 'Fotografija na stranici'}
+function eqInit(){
+  const team=document.querySelector('.team');if(!team)return;let q=0;
+  const eq=()=>{q=0;const ps=[...team.querySelectorAll('.mem-ov p')],tg=[...team.querySelectorAll('.mem-ov .tags')],all=ps.concat(tg);
+    all.forEach(e=>e.style.minHeight='');
+    const mp=Math.max(0,...ps.map(e=>e.offsetHeight)),mt=Math.max(0,...tg.map(e=>e.offsetHeight));
+    ps.forEach(e=>e.style.minHeight=mp+'px');tg.forEach(e=>e.style.minHeight=mt+'px')};
+  const sch=()=>{if(!q)q=requestAnimationFrame(eq)};
+  new MutationObserver(sch).observe(team,{childList:true,subtree:true,characterData:true});
+  addEventListener('resize',sch);document.addEventListener('input',sch);eq();
+}
 function labels(){
-  let HOT=null;const hot=e=>{const t=e.target&&e.target.closest?e.target.closest('[data-e],[data-eimg],.ed-tg'):null;if(t!==HOT){HOT=t;upd()}};
+  let HOT=null;
+  const lab=document.createElement('div');lab.className='ed-lb';lab.style.cssText='position:fixed;left:0;top:0;display:none;opacity:0';document.body.appendChild(lab);
+  const upd=()=>{
+    const el=HOT;if(!el||!document.contains(el)){lab.style.opacity='0';return}
+    const r=el.getBoundingClientRect();
+    if(!r.width||!r.height||r.bottom<0||r.top>innerHeight||getComputedStyle(el).visibility==='hidden'||el.closest('.kz-top,.mcta')){lab.style.opacity='0';return}
+    const t=el.dataset.e?lbl(el):el.dataset.eimg?ilbl(el):'Oznake frizerke (prazno polje ih briše)';
+    if(lab.textContent!==t)lab.textContent=t;lab.style.display='block';
+    const w=lab.offsetWidth,h=lab.offsetHeight;let x,y;
+    if(el.dataset.eimg){x=r.left+6;y=r.top+6}
+    else{
+      const oth=[...document.querySelectorAll('[data-e],[data-eimg],.ed-tg,.ed-b,.ed-del,.ed-tab,.ed-ov')].filter(o=>o!==el&&!el.contains(o)&&!o.contains(el)&&getComputedStyle(o).visibility!=='hidden').map(o=>o.getBoundingClientRect()).filter(q=>q.width&&q.height);
+      const hit=(a,b)=>oth.some(q=>a<q.right&&a+w>q.left&&b<q.bottom&&b+h>q.top);
+      const bar=document.querySelector('.ed-bar'),lim=innerHeight-(bar?bar.offsetHeight:0)-4;
+      const L=Math.max(2,Math.min(r.left,innerWidth-w-2));
+      const c=[[L,r.top-h-4],[L,r.bottom+4],[r.right+6,r.top],[r.left-w-6,r.top]];
+      const ok=c.find(([a,b])=>b>=58&&b+h<=lim&&a>=2&&a+w<=innerWidth-2&&!hit(a,b))||c.find(([a,b])=>b>=58&&b+h<=lim&&a>=2&&a+w<=innerWidth-2)||c[0];
+      x=ok[0];y=ok[1]}
+    lab.style.left=Math.round(x)+'px';lab.style.top=Math.round(y)+'px';lab.style.opacity='1'};
+  const hot=e=>{const t=e.target&&e.target.closest?e.target.closest('[data-e],[data-eimg],.ed-tg'):null;if(t!==HOT){HOT=t;upd()}};
   document.addEventListener('mouseover',hot);document.addEventListener('focusin',hot);document.addEventListener('mouseleave',()=>{HOT=null;upd()});
-  const LB=document.createElement('div');LB.style.cssText='position:absolute;left:0;top:0;width:0;height:0;pointer-events:none';document.body.appendChild(LB);
-  const upd=()=>{const items=[...document.querySelectorAll('[data-e],.ed-tg')];while(LB.children.length<items.length){const c=document.createElement('div');c.className='ed-lb';LB.appendChild(c)}
-    const sx=scrollX,sy=scrollY;items.forEach((el,n)=>{const c=LB.children[n],r=el.getBoundingClientRect();c.style.opacity=(el===HOT)?'1':'0';
-      if(!r.width||!r.height||r.right<1||r.left>innerWidth||getComputedStyle(el).visibility==='hidden'||el.closest('.kz-top,.mcta')){c.style.display='none';return}
-      const t=el.dataset.e?lbl(el):el.dataset.eimg?ilbl(el):'Oznake frizerke (prazno polje ih briše)';
-      if(c.textContent!==t)c.textContent=t;c.style.display='block';
-      const isI=!!el.dataset.eimg;c.style.left=Math.max(2,r.left+sx+(isI?6:0))+'px';c.style.top=Math.max(2,r.top+sy+(isI?6:-8))+'px'});
-    for(let n=items.length;n<LB.children.length;n++)LB.children[n].style.display='none'};
-  upd();setInterval(upd,500);addEventListener('resize',upd);
+  document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('[data-e]')){if(!document.querySelector('[data-e]:hover,.ed-tg:hover,[data-eimg]:hover')){HOT=null;upd()}}},50));
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,500);
 }
 
 function dim(){
@@ -419,7 +453,7 @@ function dim(){
 }
 async function start(){
   try{await Promise.all(Object.keys(FILES).map(load))}catch(e){TOKEN='';try{localStorage.removeItem('s54tok')}catch(x){}return login()}
-  ui();bindAll(document);decorate();tagsUi();dim();labels();
+  ui();bindAll(document);decorate();tagsUi();dim();labels();eqInit();
 }
 function login(err){
   const o=document.createElement('div');o.className='ed-login';
