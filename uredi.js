@@ -70,7 +70,7 @@ body.ed-on *{pointer-events:none}
 body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
 body:not(.ed-nodim) .ed-dim{opacity:.6}
 body.ed-on .hero-bg img{opacity:.95!important}body.ed-on .hero::after,body.ed-on .hero::before{opacity:.3}
-.ed-lb{position:absolute;z-index:9990;pointer-events:none;background:#B8935A;color:#fff;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
+.ed-lb{opacity:0;transition:opacity .15s ease;position:absolute;z-index:9990;pointer-events:none;background:#FBF7F1;color:#6B5230;border:1px solid #D9C7A6;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
 .ed-tg span[data-tag]{color:#FBF7F1!important;opacity:1!important;outline:1.5px dashed rgba(184,147,90,.9);outline-offset:2px;cursor:text;min-width:28px;display:inline-block}
 .ed-tg .ed-b{min-height:44px;font-size:14px;border-radius:100px}
 body.ed-on:not(.ed-nodim):has([data-e],[data-eimg])>*:not(:has([data-e],[data-eimg])):not([data-e]):not([data-eimg]):not(.ed-b):not(.ed-bar):not(.ed-login):not(.ed-ov):not(.ed-add):not(.ed-fmt):not(.ed-hist):not(.ed-lb):not(#ptabs):not(script):not(style):not(input),
@@ -321,9 +321,11 @@ function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))re
   if(k==='services'&&f==='name')return 'Naziv usluge';if(k==='staff'&&f==='name')return 'Ime frizerke';if(k==='staff'&&f==='role')return 'Uloga frizerke';if(k==='staff'&&f==='bio')return 'Opis frizerke';return LBL[f]||f}
 function ilbl(el){const [k,i,f]=el.dataset.eimg.split('.');if(k==='staff')return 'Fotografija frizerke';if(k==='gallery')return 'Fotografija rada';if(f==='hero_img')return 'Pozadinska fotka (ostaje zatamnjena)';return 'Fotografija na stranici'}
 function labels(){
+  let HOT=null;const hot=e=>{const t=e.target&&e.target.closest?e.target.closest('[data-e],[data-eimg],.ed-tg'):null;if(t!==HOT){HOT=t;upd()}};
+  document.addEventListener('mouseover',hot);document.addEventListener('focusin',hot);document.addEventListener('mouseleave',()=>{HOT=null;upd()});
   const LB=document.createElement('div');LB.style.cssText='position:absolute;left:0;top:0;width:0;height:0;pointer-events:none';document.body.appendChild(LB);
   const upd=()=>{const items=[...document.querySelectorAll('[data-e],.ed-tg')];while(LB.children.length<items.length){const c=document.createElement('div');c.className='ed-lb';LB.appendChild(c)}
-    const sx=scrollX,sy=scrollY;items.forEach((el,n)=>{const c=LB.children[n],r=el.getBoundingClientRect();
+    const sx=scrollX,sy=scrollY;items.forEach((el,n)=>{const c=LB.children[n],r=el.getBoundingClientRect();c.style.opacity=(el===HOT)?'1':'0';
       if(!r.width||!r.height||r.right<1||r.left>innerWidth||getComputedStyle(el).visibility==='hidden'||el.closest('.kz-top,.mcta')){c.style.display='none';return}
       const t=el.dataset.e?lbl(el):el.dataset.eimg?ilbl(el):'Oznake frizerke (prazno polje ih briše)';
       if(c.textContent!==t)c.textContent=t;c.style.display='block';
