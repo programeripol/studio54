@@ -1401,13 +1401,22 @@ let GALLERY = ['img/rad-1.webp','img/rad-2.webp','img/rad-3.webp','img/rad-4.web
 const HOURS = {1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[7,14],0:null};
 let HRS=null;
 const pWin=v=>{const m=String(v||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?/);return m?[+m[1]*60+(+m[2]||0),+m[3]*60+(+m[4]||0)]:null};
+const mergeW=a=>{a=a.slice().sort((x,y)=>x[0]-y[0]);const r=[];a.forEach(w=>{const l=r[r.length-1];if(l&&w[0]<=l[1])l[1]=Math.max(l[1],w[1]);else r.push(w.slice())});return r};
 function staffWins(id,dow){
   const items=(HRS&&HRS.items)||[];
   const sal=items.find(x=>x.id==='salon');
-  let e=items.find(x=>x.id===id);
-  if(!e||!(e.days&&e.days[dow]))e=sal;
-  if(!e){const h=HOURS[dow];return h?[[h[0]*60,h[1]*60]]:[]}
-  return ((e.days||{})[dow]||[]).map(pWin).filter(w=>w&&w[1]>w[0]);
+  const wins=e=>((e&&e.days&&e.days[dow])||[]).map(pWin).filter(w=>w&&w[1]>w[0]);
+  if(!sal){const h=HOURS[dow];return h?[[h[0]*60,h[1]*60]]:[]}
+  const sw=wins(sal);
+  if(id==='salon')return mergeW(sw);
+  const e=items.find(x=>x.id===id);
+  let m=e&&e.modes&&e.modes[dow];
+  if(!m&&e&&e.days&&e.days[dow])m='custom';
+  if(m==='off')return [];
+  if(m==='s1')return sw[0]?[sw[0]]:[];
+  if(m==='s2')return sw[1]?[sw[1]]:[];
+  if(m==='custom')return mergeW(wins(e));
+  return mergeW(sw);
 }
 function dayWins(id,d){
   const dow=new Date(d+'T00:00:00').getDay();

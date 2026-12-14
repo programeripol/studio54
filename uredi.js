@@ -97,7 +97,7 @@ body.ed-on:not(.ed-nodim) img[data-eimg]{filter:brightness(.62)}
 .ed-hr h3{margin:0 0 4px;font:500 22px Jost,system-ui,sans-serif}.ed-hr h4{margin:22px 0 8px;font:500 17px Jost,system-ui,sans-serif;border-top:1px solid #E3D8C9;padding-top:16px}
 .ed-hr p{margin:0 0 8px;color:#6B5E50;font-size:14px}
 .ed-hr .row{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:center;margin-bottom:6px}
-.ed-hr .row b{font-weight:500}
+.ed-hr .row b,.ed-hr .row2 b{font-weight:500}.ed-hr .row2{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center;margin-bottom:6px}
 .ed-hr input,.ed-hr select{font:inherit;padding:9px 10px;border:1px solid #CDBFAB;border-radius:8px;background:#fff;min-width:0;box-sizing:border-box;width:100%}
 .ed-hr input.bad{border-color:#A33A2C;background:#fbeeea}
 .ed-hr .off{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid #E3D8C9;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
@@ -557,29 +557,43 @@ function hoursUi(){
   const ov=document.createElement('div');ov.className='ed-hr';document.body.appendChild(ov);
   const okv=v=>!v||/^\s*\d{1,2}(?:[:.]\d{2})?\s*-\s*\d{1,2}(?:[:.]\d{2})?\s*$/.test(v);
   function days(id,box){
+    const sal=id==='salon';
     DAYS.forEach(([k,l])=>{
-      const e=ent(id);e.days=e.days||{};const a=e.days[k]=e.days[k]||['',''];
-      const r=document.createElement('div');r.className='row';r.innerHTML='<b>'+l+'</b>';
-      [0,1].forEach(i=>{const inp=document.createElement('input');inp.value=a[i]||'';inp.placeholder=i?'2. smjena (npr. 14:00-20:00)':'1. smjena (npr. 08:00-14:00)';inp.inputMode='numeric';
-        inp.oninput=()=>{a[i]=inp.value;inp.classList.toggle('bad',!okv(inp.value));touch()};r.appendChild(inp)});
-      box.appendChild(r)});
+      const e=ent(id);
+      if(sal){
+        e.days=e.days||{};const a=e.days[k]=e.days[k]||['',''];
+        const r=document.createElement('div');r.className='row';r.innerHTML='<b>'+l+'</b>';
+        [0,1].forEach(i=>{const inp=document.createElement('input');inp.value=a[i]||'';inp.placeholder=(i+1)+'. smjena (npr. '+(i?'12:00-20:00':'08:00-16:00')+')';inp.inputMode='numeric';
+          inp.oninput=()=>{a[i]=inp.value;inp.classList.toggle('bad',!okv(inp.value));touch()};r.appendChild(inp)});
+        box.appendChild(r);return;
+      }
+      e.modes=e.modes||{};e.days=e.days||{};
+      const wrap=document.createElement('div');
+      const r=document.createElement('div');r.className='row2';r.innerHTML='<b>'+l+'</b>';
+      const sel=document.createElement('select');
+      [['obje','Obje smjene (cijelo radno vrijeme)'],['s1','Samo 1. smjena'],['s2','Samo 2. smjena'],['custom','Prilagođeno'],['off','Ne radi']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)});
+      sel.value=e.modes[k]||'obje';r.appendChild(sel);wrap.appendChild(r);
+      const cu=document.createElement('div');cu.className='row';cu.innerHTML='<span></span>';
+      const a=e.days[k]=e.days[k]||['',''];
+      [0,1].forEach(i=>{const inp=document.createElement('input');inp.value=a[i]||'';inp.placeholder=(i+1)+'. dio (npr. '+(i?'16:00-20:00':'08:00-14:00')+')';inp.inputMode='numeric';
+        inp.oninput=()=>{a[i]=inp.value;inp.classList.toggle('bad',!okv(inp.value));touch()};cu.appendChild(inp)});
+      const show=()=>{cu.style.display=sel.value==='custom'?'grid':'none'};show();
+      sel.onchange=()=>{e.modes[k]=sel.value;show();touch()};
+      wrap.appendChild(cu);box.appendChild(wrap);
+    });
   }
   function render(){
     const sc=ov.scrollTop;
     ov.innerHTML='';const w=document.createElement('div');ov.appendChild(w);
     const top=document.createElement('div');top.className='top';top.innerHTML='<h3>Radno vrijeme i odsutnosti</h3>';
     const cl=document.createElement('button');cl.className='ed-b';cl.textContent='Zatvori';cl.onclick=()=>ov.remove();top.appendChild(cl);w.appendChild(top);
-    w.insertAdjacentHTML('beforeend','<p>Vrijeme upišite kao 08:00-14:00. Prazno polje znači da se ne radi. Za dvije smjene u danu upišite prvu i drugu. Promjene vrijede nakon što kliknete Spremi.</p><h4>Radno vrijeme salona</h4>');
+    w.insertAdjacentHTML('beforeend','<p>Salon ima dvije smjene od 8 sati (1. smjena 08:00-16:00, 2. smjena 12:00-20:00). Svaka frizerka može raditi obje, samo prvu, samo drugu, prilagođeno ili ne raditi. Promjene vrijede nakon što kliknete Spremi.</p><h4>Radno vrijeme salona (1. i 2. smjena)</h4>');
     if(!ent('salon'))H.items.push({id:'salon',days:{}});
     days('salon',w);
     staff().forEach(s=>{
       const h=document.createElement('h4');h.textContent=s.name;w.appendChild(h);
-      const c=document.createElement('label');c.className='chk';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!ent(s.id);
-      c.appendChild(cb);c.append(' Isto kao salon');w.appendChild(c);
-      const box=document.createElement('div');w.appendChild(box);
-      const draw=()=>{box.innerHTML='';if(!cb.checked){if(!ent(s.id)){const sal=ent('salon');H.items.push({id:s.id,days:JSON.parse(JSON.stringify(sal.days||{}))})}days(s.id,box)}};
-      cb.onchange=()=>{if(cb.checked){H.items=H.items.filter(x=>x.id!==s.id)}draw();touch()};
-      draw();
+      if(!ent(s.id))H.items.push({id:s.id,modes:{},days:{}});
+      const box=document.createElement('div');w.appendChild(box);days(s.id,box);
     });
     w.insertAdjacentHTML('beforeend','<h4>Odsutnosti i izuzeci</h4><p>Godišnji, bolovanje, praznik, skraćeni dan ili duži dan. Ostavite Od i Do prazno za cijeli dan.</p>');
     H.off.forEach((o,i)=>{
