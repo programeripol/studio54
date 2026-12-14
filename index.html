@@ -1399,6 +1399,28 @@ let TESTIMONIALS = [
 ];
 let GALLERY = ['img/rad-1.webp','img/rad-2.webp','img/rad-3.webp','img/rad-4.webp','img/rad-5.webp','img/rad-6.webp'];
 const HOURS = {1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[7,14],0:null};
+let HRS=null;
+const pWin=v=>{const m=String(v||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?/);return m?[+m[1]*60+(+m[2]||0),+m[3]*60+(+m[4]||0)]:null};
+function staffWins(id,dow){
+  const items=(HRS&&HRS.items)||[];
+  const sal=items.find(x=>x.id==='salon');
+  let e=items.find(x=>x.id===id);
+  if(!e||!(e.days&&e.days[dow]))e=sal;
+  if(!e){const h=HOURS[dow];return h?[[h[0]*60,h[1]*60]]:[]}
+  return ((e.days||{})[dow]||[]).map(pWin).filter(w=>w&&w[1]>w[0]);
+}
+function dayWins(id,d){
+  const dow=new Date(d+'T00:00:00').getDay();
+  let w=staffWins(id,dow);
+  ((HRS&&HRS.off)||[]).filter(o=>o.date===d&&(o.staff==='all'||o.staff===id)).forEach(o=>{
+    const a=pWin((o.from||'0:00')+'-'+(o.to||'24:00'))||[0,1440];
+    if(o.kind==='extra'){w=w.concat([a])}
+    else{w=w.flatMap(x=>{const r=[];if(a[0]>x[0])r.push([x[0],Math.min(a[0],x[1])]);if(a[1]<x[1])r.push([Math.max(a[1],x[0]),x[1]]);return (a[0]>=x[1]||a[1]<=x[0])?[x]:r})}
+  });
+  return w;
+}
+const staffList=()=>STAFF.slice(1);
+const closedDay=d=>!staffList().some(s=>dayWins(s.id,d).length);
 const MONTHS = ['Siječanj','Veljača','Ožujak','Travanj','Svibanj','Lipanj','Srpanj','Kolovoz','Rujan','Listopad','Studeni','Prosinac'];
 const MONTHS_GEN = ['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];
 
@@ -1413,6 +1435,7 @@ try{
   if(st.items&&st.items.length)STAFF=[STAFF[0]].concat(st.items.map(s=>({id:s.id||slug(s.name),name:s.name,role:s.role||'',img:s.img||null,bio:s.bio||'',tags:s.tags||[],img_pos:s.img_pos||''})));
   if(te.items&&te.items.length)TESTIMONIALS=te.items;
   if(ga.items&&ga.items.length)GALLERY=ga.items.map(g=>g.img);
+  try{HRS=await fetch('data/hours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null)}catch(e){}
   try{const ij=await fetch('data/info.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());INFO=ij.items&&ij.items[0]}catch(e){}
   const mn=a=>Math.min(...a),mx=a=>Math.max(...a);
   const CARD_CAT=['sisanje','boja','njega','svecano'];
@@ -1590,7 +1613,7 @@ function drawCal(){
   for(let i=0;i<lead;i++) h+='<button type="button" class="day empty" disabled tabindex="-1"></button>';
   for(let d=1;d<=dim;d++){
     const dt=new Date(view.getFullYear(),view.getMonth(),d);
-    const closed=!HOURS[dt.getDay()], past=dt<today;
+    const closed=closedDay(ymd(dt)), past=dt<today;
     const cls=['day']; if(B.date===ymd(dt))cls.push('sel'); if(+dt===+today)cls.push('today');
     h+=`<button type="button" class="${cls.join(' ')}" data-d="${ymd(dt)}" ${closed||past?'disabled':''}>${d}</button>`;
   }
@@ -1613,25 +1636,30 @@ function loadCal(d){
   fetch(calUrl()+'?from='+encodeURIComponent(a.toISOString())+'&to='+encodeURIComponent(b.toISOString()))
     .then(r=>r.json()).then(j=>{CALC[d]=j.busy||[]}).catch(()=>{CALC[d]='err'}).then(()=>{if(B.date===d&&B.step===2)drawSlots()});
 }
-function calTaken(d,t,dur){
-  const ev=CALC[d]; if(!Array.isArray(ev))return false;
-  const s=new Date(d+'T'+t+':00').getTime(), e=s+dur*60000;
-  const over=ev.filter(x=>x.s<e&&x.e>s);
-  if(B.staff==='bilo')return over.length>=Math.max(1,STAFF.length-1);
-  return over.some(x=>x.st===B.staff);
+function slotFree(d,t,dur){
+  const m0=+t.slice(0,2)*60+ +t.slice(3,5), m1=m0+dur;
+  const works=id=>dayWins(id,d).some(w=>w[0]<=m0&&w[1]>=m1);
+  const ev=Array.isArray(CALC[d])?CALC[d]:[];
+  const s0=new Date(d+'T'+t+':00').getTime(), e0=s0+dur*60000;
+  const over=ev.filter(x=>x.s<e0&&x.e>s0);
+  if(B.staff!=='bilo')return works(B.staff)&&!over.some(x=>x.st===B.staff);
+  const can=staffList().filter(x=>works(x.id)&&!over.some(o=>o.st===x.id));
+  return can.length-over.filter(o=>!staffList().some(x=>x.id===o.st)).length>0;
 }
 function drawSlots(){
   const wrap=document.getElementById('slotWrap');
   if(!B.date||!B.svcs.length){wrap.style.display='none';return}
   const dt=new Date(B.date+'T00:00:00');
-  const [o,c]=HOURS[dt.getDay()];
   const dur=totalDur(), out=[];
+  const ids=B.staff==='bilo'?staffList().map(x=>x.id):[B.staff];
+  const all=ids.flatMap(id=>dayWins(id,B.date));
+  const o=all.length?Math.min(...all.map(w=>w[0]))/60:0, c=all.length?Math.max(...all.map(w=>w[1]))/60:0;
   loadCal(B.date);
   if(calUrl()&&CALC[B.date]==='loading'){document.getElementById('slots').innerHTML='<p style="grid-column:1/-1;color:rgba(251,248,243,.55);font-size:14px">Učitavam slobodne termine...</p>';wrap.style.display='block';return}
   for(let m=o*60;m+dur<=c*60;m+=30){
     const t=`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
     const isPast = +dt===+today && (m <= new Date().getHours()*60+new Date().getMinutes()+120);
-    const taken = calUrl() ? calTaken(B.date,t,dur) : busy(B.date+t+B.staff)<34;
+    const taken = (calUrl() ? !slotFree(B.date,t,dur) : (!slotFree(B.date,t,dur)||busy(B.date+t+B.staff)<34));
     out.push(`<button type="button" class="slot" data-t="${t}" ${isPast||taken?'disabled':''} aria-pressed="${B.time===t}">${t}</button>`);
   }
   document.getElementById('slots').innerHTML = out.length?out.join('')
