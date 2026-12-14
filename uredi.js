@@ -193,6 +193,11 @@ function catsUi(plistUi){
     pushU(()=>{const a=CA();a.splice(a.indexOf(obj),1);const sv=SA().filter(s=>s.cat!==id);SA().splice(0,SA().length,...SA().filter(s=>s.cat!==id));t.remove();pl.remove();const f=tabs.querySelector('.tab');if(f)f.click()})};
   tabs.appendChild(addB);
 }
+function faqUi(){
+  document.querySelectorAll('.faq-i').forEach(d=>{d.open=true;const sm=d.querySelector('summary');
+    sm.addEventListener('click',e=>{if(e.target.closest('[data-e]'))e.preventDefault()});
+    sm.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('[data-e]'))e.stopPropagation()},true)});
+}
 function bookUi(){
   const root=document.getElementById('svcOpts');if(!root||!E.categories||!E.services)return;
   const CA=E.categories.data.items,SA=E.services.data.items;
@@ -224,6 +229,7 @@ function decorate(){
   document.querySelectorAll('.plist').forEach(plistUi);
   catsUi(plistUi);
   bookUi();
+  faqUi();
   /* recenzije */
   const track=document.getElementById('tstTrack');
   const hookT=(slide,obj)=>slide.appendChild(delb('Obriši recenziju',()=>{if(!confirm('Obrisati ovu recenziju? Primjenjuje se tek kad kliknete Spremi.'))return;
@@ -373,7 +379,7 @@ function tagsUi(){
       box.appendChild(add)};
     render()});
 }
-const LBL={ftr_p:'Podnožje: opis salona',ftr_nh:'Podnožje: naslov napomene',ftr_nt:'Podnožje: tekst napomene',rating:'Ocjena',hours:'Radno vrijeme',addr1:'Adresa (ulica)',addr2:'Poštanski broj i grad',badge_big:'Okvir na fotki: veliki tekst',badge_small:'Okvir na fotki: mali tekst',
+const LBL={sec_f:'Mali natpis sekcije',faq_h:'Naslov Pitanja',faq_p:'Pitanja: uvodni tekst',ftr_p:'Podnožje: opis salona',ftr_nh:'Podnožje: naslov napomene',ftr_nt:'Podnožje: tekst napomene',rating:'Ocjena',hours:'Radno vrijeme',addr1:'Adresa (ulica)',addr2:'Poštanski broj i grad',badge_big:'Okvir na fotki: veliki tekst',badge_small:'Okvir na fotki: mali tekst',
  about_h1:'Naslov O nama: početak',about_em:'Naslov O nama: kurziv',about_h2:'Naslov O nama: kraj',about_p1:'O nama: prvi odlomak',about_p2:'O nama: drugi odlomak',
  stat1_n:'Brojka 1',stat1_l:'Opis brojke 1',stat2_n:'Brojka 2',stat2_l:'Opis brojke 2',stat3_n:'Brojka 3',stat3_l:'Opis brojke 3',
  team_h1:'Naslov Tim: prvi red',team_h2:'Naslov Tim: drugi red',team_p:'Tim: uvodni tekst',book_h1:'Naslov Rezervacije: početak',book_em:'Naslov Rezervacije: kurziv',book_h2:'Naslov Rezervacije: kraj',book_p:'Rezervacija: uvodni tekst',
@@ -384,7 +390,7 @@ const LBL={ftr_p:'Podnožje: opis salona',ftr_nh:'Podnožje: naslov napomene',ft
  kon_h:'Naslov Kontakt',kon_p:'Kontakt: uvodni tekst',band_e:'Traka: mali natpis',band_h1:'Traka: naslov, početak',band_h2:'Traka: naslov, kurziv',band_p:'Traka: tekst',
  hero_eyebrow:'Naslovnica: mali natpis',hero_h1a:'Naslovnica: naslov, prvi red',hero_h1b:'Naslovnica: naslov, kurziv',hero_sub:'Naslovnica: podnaslov',
  dur:'Trajanje (minute)',price:'Cijena (eura)',q:'Tekst recenzije',a:'Potpis uz recenziju'};
-function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';if(/^svc\d_p$/.test(f))return 'Kartica usluge: cijena (prazno = izračuna se samo)';if(/^svc\d_m$/.test(f))return 'Kartica usluge: trajanje (prazno = izračuna se samo)';if(k==='categories')return 'Naziv kategorije cjenika';
+function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';if(/^faq\d+_q$/.test(f))return 'Pitanje (i za Google)';if(/^faq\d+_a$/.test(f))return 'Odgovor (i za Google)';if(/^svc\d_p$/.test(f))return 'Kartica usluge: cijena (prazno = izračuna se samo)';if(/^svc\d_m$/.test(f))return 'Kartica usluge: trajanje (prazno = izračuna se samo)';if(k==='categories')return 'Naziv kategorije cjenika';
   if(k==='services'&&f==='name')return 'Naziv usluge';if(k==='staff'&&f==='name')return 'Ime frizerke';if(k==='staff'&&f==='role')return 'Uloga frizerke';if(k==='staff'&&f==='bio')return 'Opis frizerke';return LBL[f]||f}
 function ilbl(el){const [k,i,f]=el.dataset.eimg.split('.');if(k==='staff')return 'Fotografija frizerke';if(k==='gallery')return 'Fotografija rada';if(f==='hero_img')return 'Pozadinska fotka (ostaje zatamnjena)';return 'Fotografija na stranici'}
 function labels(){
