@@ -1460,6 +1460,8 @@ document.querySelector('.team').innerHTML = STAFF.map((s,i)=>i===0?'':`
     <h3 data-e="staff.${i-1}.name">${s.name}</h3><div class="role" data-e="staff.${i-1}.role">${s.role}</div>
   </article>`).join('');
 document.querySelectorAll('.mem').forEach(m=>m.addEventListener('click',()=>m.classList.toggle('on')));
+function eqMem(){['.mem-ov p','.mem-ov .tags'].forEach(q=>{const a=[...document.querySelectorAll(q)];a.forEach(e=>e.style.minHeight='');const h=Math.max(0,...a.map(e=>e.offsetHeight));a.forEach(e=>e.style.minHeight=h+'px')})}
+eqMem();addEventListener('resize',eqMem);addEventListener('load',eqMem);if(document.fonts)document.fonts.ready.then(eqMem);[400,1200,3000].forEach(t=>setTimeout(eqMem,t));
 
 // gallery
 document.querySelector('.gal').innerHTML = GALLERY.map((g,i)=>
