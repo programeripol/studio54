@@ -44,6 +44,7 @@ css.textContent=`
 body{padding-bottom:130px}
 body.ed-on .hero{min-height:calc(100svh - 150px)}
 body.ed-on .hero-bg img{animation:none!important;transform:none!important}
+body.ed-on .hero-act>.btn{display:none!important}
 .ed-mvo{position:absolute;z-index:4;cursor:grab;touch-action:none;outline:3px dashed #fff;outline-offset:-6px;background:rgba(184,147,90,.12);display:flex;align-items:flex-start;justify-content:center;pointer-events:auto!important}
 .ed-mvo span{margin-top:90px;background:#1B1511;color:#fff;font:500 14px Jost,system-ui,sans-serif;padding:8px 12px;border-radius:8px;pointer-events:none}
 .ed-mvo:active{cursor:grabbing}
@@ -121,7 +122,7 @@ function bindAll(root){
     if(k==='gallery'){const rm=document.createElement('button');rm.className='ed-b x';rm.innerHTML=BIN;rm.title=rm.ariaLabel='Ukloni fotografiju';rm.type='button';
       rm.onclick=ev=>{ev.preventDefault();ev.stopPropagation();if(!confirm('Ukloniti ovu fotografiju? Primjenjuje se tek kad kliknete Spremi.'))return;
         const a=E.gallery.data.items,ix=a.indexOf(obj),nx=host.nextSibling,par=host.parentNode;a.splice(ix,1);host.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(host,nx)})};ov.appendChild(rm)}
-    if(img.closest('.hero-bg')){const hs=document.querySelector('.hero');ov.style.cssText='z-index:7;align-items:flex-start;padding-top:22%';hs.appendChild(ov)}
+    if(img.closest('.hero-bg')){const act=document.querySelector('.hero-act')||document.querySelector('.hero');ov.style.cssText='position:static;inset:auto;z-index:7;padding:0;min-height:52px';act.appendChild(ov)}
     else host.appendChild(ov)});
 }
 let mvOn=null;
