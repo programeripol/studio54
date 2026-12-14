@@ -1101,7 +1101,8 @@ try{
   if(ga.items&&ga.items.length)GALLERY=ga.items.map(g=>g.img);
   try{const ij=await fetch('data/info.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());INFO=ij.items&&ij.items[0]}catch(e){}
   const mn=a=>Math.min(...a),mx=a=>Math.max(...a);
-  SVC_CARDS=SVC_CARDS.map((c,i)=>{const cat=CATS[i];const l=cat?SERVICES.filter(s=>s.cat===cat.id):[];
+  const CARD_CAT=['sisanje','boja','njega','svecano'];
+  SVC_CARDS=SVC_CARDS.map((c,i)=>{const cat=CATS.find(x=>x.id===CARD_CAT[i]);const l=cat?SERVICES.filter(s=>s.cat===cat.id):[];
     return l.length?Object.assign({},c,{p:'od '+mn(l.map(s=>s.price||0).filter(x=>x>0).concat([999]))+' €',m:mn(l.map(s=>s.dur))+'-'+mx(l.map(s=>s.dur))+' min'}):c});
 }catch(e){}
 
@@ -1119,7 +1120,7 @@ document.querySelector('.svc').innerHTML = SVC_CARDS.map((s,i)=>`
   <article class="svc-c">
     ${SVC_IMG[i]?`<img class="ico ico-img" src="img/ic/${SVC_IMG[i]}.webp" alt="" width="56" height="56">`:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${s.i}</svg>`}
     <h3 data-e="info.0.svc${i}_t">${s.t}</h3><p data-e="info.0.svc${i}_d">${s.d}</p>
-    <div class="price"><span>${s.p}</span><em>${s.m}</em></div>
+    <div class="price"><span data-e="info.0.svc${i}_p">${s.p}</span><em data-e="info.0.svc${i}_m">${s.m}</em></div>
   </article>`).join('');
 
 // pricing tabs

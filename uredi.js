@@ -1,7 +1,7 @@
 /* Uređivanje izravno na stranici. Učitava se samo uz ?uredi u adresi. */
 (function(){
 const REPO='programeripol/studio54',BR='main',API='https://api.github.com/repos/'+REPO+'/contents/';
-const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',info:'data/info.json'};
+const FILES={services:'data/services.json',staff:'data/staff.json',testimonials:'data/testimonials.json',gallery:'data/gallery.json',info:'data/info.json',categories:'data/categories.json'};
 let TOKEN='';try{TOKEN=localStorage.getItem('s54tok')||''}catch(e){}
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',BIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 const MOVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>';
@@ -45,6 +45,12 @@ body{padding-bottom:130px}
 body.ed-on .hero{min-height:calc(100svh - 150px)}
 body.ed-on .hero-bg img{animation:none!important;transform:none!important}
 body.ed-on .hero-act>.btn{display:none!important}
+.ed-del{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin-left:10px;vertical-align:middle;border:1px solid #D9C7A6;border-radius:8px;background:#FBF7F1;color:#a33a2c;cursor:pointer;opacity:.75}
+.ed-del:hover{opacity:1;background:#fff}.ed-del svg{width:16px;height:16px}
+.tst-i>.ed-del{display:flex;margin:12px auto 0}
+body.ed-on #ptabs .tab{display:inline-flex;align-items:center;gap:10px;padding-right:12px}
+body.ed-on #ptabs .tab .ed-del{width:24px;height:24px;margin:0;border-radius:6px;background:rgba(251,247,241,.9)}body.ed-on #ptabs .tab .ed-del svg{width:13px;height:13px}
+body.ed-on #ptabs .ed-add{align-self:center}
 .ed-mvo{position:absolute;z-index:4;cursor:grab;touch-action:none;outline:3px dashed #fff;outline-offset:-6px;background:rgba(184,147,90,.12);display:flex;align-items:flex-start;justify-content:center;pointer-events:auto!important}
 .ed-mvo span{margin-top:90px;background:#1B1511;color:#fff;font:500 14px Jost,system-ui,sans-serif;padding:8px 12px;border-radius:8px;pointer-events:none}
 .ed-mvo:active{cursor:grabbing}
@@ -143,24 +149,54 @@ function moveMode(img,obj,key,btn){
   o.addEventListener('pointerup',end);o.addEventListener('pointercancel',end);
   mvOn={img,stop(){o.remove();btn.style.background='';btn.style.color='';mvOn=null}};
 }
+function delb(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-del';b.innerHTML=BIN;b.title=b.ariaLabel=label;b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
+function catsUi(plistUi){
+  const tabs=document.getElementById('ptabs'),panels=document.getElementById('ppanels');if(!tabs||!panels||!E.categories)return;
+  const CA=()=>E.categories.data.items,SA=()=>E.services.data.items;
+  const addB=document.createElement('button');addB.type='button';addB.className='ed-b alt ed-add';addB.textContent='Dodaj kategoriju';
+  const mk=(obj,old)=>{
+    const t=document.createElement('div');t.className='tab';t.setAttribute('role','tab');t.dataset.cat=obj.id;
+    t.setAttribute('aria-selected',old?old.getAttribute('aria-selected'):'false');
+    const sp=document.createElement('span');sp.dataset.e='categories.'+CA().indexOf(obj)+'.label';sp.textContent=obj.label;t.appendChild(sp);
+    t.appendChild(delb('Obriši kategoriju',()=>del(obj,t)));if(old)old.replaceWith(t);else tabs.insertBefore(t,addB);bindAll(t);return t};
+  const del=(obj,t)=>{
+    if(CA().length<2){alert('Mora ostati barem jedna kategorija.');return}
+    const n=SA().filter(s=>s.cat===obj.id).length;
+    if(!confirm('Obrisati kategoriju "'+obj.label+'"'+(n?' i njezine usluge ('+n+')':'')+'? Primjenjuje se tek kad kliknete Spremi.'))return;
+    const cs=CA().slice(),ss=SA().slice(),pn=panels.querySelector('.plist[data-cat="'+obj.id+'"]'),tn=t.nextSibling,pnn=pn&&pn.nextSibling,wasSel=t.getAttribute('aria-selected')==='true';
+    CA().splice(CA().indexOf(obj),1);const keep=ss.filter(s=>s.cat!==obj.id);SA().splice(0,SA().length,...keep);
+    t.remove();if(pn)pn.remove();touch();
+    if(wasSel){const f=tabs.querySelector('.tab');if(f)f.click()}
+    pushU(()=>{CA().splice(0,CA().length,...cs);SA().splice(0,SA().length,...ss);tabs.insertBefore(t,tn&&tn.parentNode===tabs?tn:addB);if(pn)panels.insertBefore(pn,pnn&&pnn.parentNode===panels?pnn:null)})};
+  tabs.querySelectorAll('button.tab').forEach(b=>{const obj=CA().find(c=>c.id===b.dataset.cat);if(obj)mk(obj,b)});
+  addB.onclick=()=>{
+    const id='kat-'+Date.now().toString(36),obj={id,label:'Nova kategorija'};CA().push(obj);
+    const t=mk(obj,null);
+    const pl=document.createElement('div');pl.className='plist';pl.dataset.cat=id;pl.style.display='none';panels.appendChild(pl);plistUi(pl);
+    t.click();touch();
+    pushU(()=>{const a=CA();a.splice(a.indexOf(obj),1);const sv=SA().filter(s=>s.cat!==id);SA().splice(0,SA().length,...SA().filter(s=>s.cat!==id));t.remove();pl.remove();const f=tabs.querySelector('.tab');if(f)f.click()})};
+  tabs.appendChild(addB);
+}
 function decorate(){
   /* usluge: brisanje i dodavanje */
-  document.querySelectorAll('.plist').forEach(pl=>{
+  const plistUi=pl=>{
     const cat=pl.dataset.cat;
     const addRow=(obj,idx)=>{const d=document.createElement('div');d.className='pr';
       d.innerHTML=`<div><h4 data-e="services.${idx}.name"></h4><small data-e="services.${idx}.dur" data-num>${obj.dur} min</small></div><b data-e="services.${idx}.price" data-num>${obj.price?obj.price+' €':'Besplatno'}</b>`;
       d.querySelector('h4').textContent=obj.name;pl.insertBefore(d,pl.querySelector('.ed-add'));bindAll(d);hook(d,obj);return d};
-    const hook=(row,obj)=>{row.firstElementChild.appendChild(xbtn('Obriši uslugu',()=>{if(!confirm('Obrisati ovu uslugu? Primjenjuje se tek kad kliknete Spremi.'))return;
+    const hook=(row,obj)=>{row.firstElementChild.lastElementChild.insertAdjacentElement('afterend',delb('Obriši uslugu',()=>{if(!confirm('Obrisati ovu uslugu? Primjenjuje se tek kad kliknete Spremi.'))return;
       const a=E.services.data.items,ix=a.indexOf(obj),nx=row.nextSibling,par=row.parentNode;a.splice(ix,1);row.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(row,nx)})}))};
     pl.querySelectorAll('.pr').forEach(row=>{const h=row.querySelector('[data-e]');if(!h)return;const [k,i]=h.dataset.e.split('.');hook(row,E.services.data.items[+i])});
     const add=document.createElement('button');add.type='button';add.className='ed-b alt ed-add';add.textContent='Dodaj uslugu';
     add.onclick=()=>{const obj={name:'Nova usluga',price:0,dur:30,cat};E.services.data.items.push(obj);const row=addRow(obj,E.services.data.items.length-1);touch();pushU(()=>{const a=E.services.data.items;a.splice(a.indexOf(obj),1);row.remove()})};
     pl.appendChild(add);
-  });
+  };
+  document.querySelectorAll('.plist').forEach(plistUi);
+  catsUi(plistUi);
   /* recenzije */
   const track=document.getElementById('tstTrack');
-  const hookT=(slide,obj)=>slide.appendChild(xbtn('Obriši recenziju',()=>{if(!confirm('Obrisati ovu recenziju? Primjenjuje se tek kad kliknete Spremi.'))return;
+  const hookT=(slide,obj)=>slide.appendChild(delb('Obriši recenziju',()=>{if(!confirm('Obrisati ovu recenziju? Primjenjuje se tek kad kliknete Spremi.'))return;
     const a=E.testimonials.data.items,ix=a.indexOf(obj),nx=slide.nextSibling,par=slide.parentNode;a.splice(ix,1);slide.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(slide,nx)})}));
   track.querySelectorAll('.tst-i').forEach(s=>{const h=s.querySelector('[data-e]');if(!h)return;const [k,i]=h.dataset.e.split('.');hookT(s,E.testimonials.data.items[+i])});
   const addT=document.createElement('button');addT.type='button';addT.className='ed-b alt ed-add';addT.textContent='Dodaj recenziju (pomaknite se na novu)';
@@ -318,7 +354,7 @@ const LBL={rating:'Ocjena',hours:'Radno vrijeme',addr1:'Adresa (ulica)',addr2:'P
  kon_h:'Naslov Kontakt',kon_p:'Kontakt: uvodni tekst',band_e:'Traka: mali natpis',band_h1:'Traka: naslov, početak',band_h2:'Traka: naslov, kurziv',band_p:'Traka: tekst',
  hero_eyebrow:'Naslovnica: mali natpis',hero_h1a:'Naslovnica: naslov, prvi red',hero_h1b:'Naslovnica: naslov, kurziv',hero_sub:'Naslovnica: podnaslov',
  dur:'Trajanje (minute)',price:'Cijena (eura)',q:'Tekst recenzije',a:'Potpis uz recenziju'};
-function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';
+function lbl(el){const [k,i,f]=el.dataset.e.split('.');if(/^svc\d_t$/.test(f))return 'Kartica usluge: naslov';if(/^svc\d_d$/.test(f))return 'Kartica usluge: opis';if(/^svc\d_p$/.test(f))return 'Kartica usluge: cijena (prazno = izračuna se samo)';if(/^svc\d_m$/.test(f))return 'Kartica usluge: trajanje (prazno = izračuna se samo)';if(k==='categories')return 'Naziv kategorije cjenika';
   if(k==='services'&&f==='name')return 'Naziv usluge';if(k==='staff'&&f==='name')return 'Ime frizerke';if(k==='staff'&&f==='role')return 'Uloga frizerke';if(k==='staff'&&f==='bio')return 'Opis frizerke';return LBL[f]||f}
 function ilbl(el){const [k,i,f]=el.dataset.eimg.split('.');if(k==='staff')return 'Fotografija frizerke';if(k==='gallery')return 'Fotografija rada';if(f==='hero_img')return 'Pozadinska fotka (ostaje zatamnjena)';return 'Fotografija na stranici'}
 function labels(){
