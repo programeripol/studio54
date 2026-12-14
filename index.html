@@ -1627,10 +1627,11 @@ function drawSlots(){
   const [o,c]=HOURS[dt.getDay()];
   const dur=totalDur(), out=[];
   loadCal(B.date);
+  if(calUrl()&&CALC[B.date]==='loading'){document.getElementById('slots').innerHTML='<p style="grid-column:1/-1;color:rgba(251,248,243,.55);font-size:14px">Učitavam slobodne termine...</p>';wrap.style.display='block';return}
   for(let m=o*60;m+dur<=c*60;m+=30){
     const t=`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
     const isPast = +dt===+today && (m <= new Date().getHours()*60+new Date().getMinutes()+120);
-    const taken = calUrl() ? (CALC[B.date]==='loading'||calTaken(B.date,t,dur)) : busy(B.date+t+B.staff)<34;
+    const taken = calUrl() ? calTaken(B.date,t,dur) : busy(B.date+t+B.staff)<34;
     out.push(`<button type="button" class="slot" data-t="${t}" ${isPast||taken?'disabled':''} aria-pressed="${B.time===t}">${t}</button>`);
   }
   document.getElementById('slots').innerHTML = out.length?out.join('')
