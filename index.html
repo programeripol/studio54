@@ -786,6 +786,7 @@ body.menu-open{overflow:hidden}
   color:var(--cream);background:linear-gradient(180deg,rgba(20,16,13,.62) 0%,rgba(20,16,13,.92) 100%);opacity:0;transition:opacity .5s var(--ease)}
 .mem:hover .mem-ov,.mem.on .mem-ov{opacity:1}
 .mem-ov p{color:rgba(251,248,243,.94);font-size:15px;line-height:1.6;margin:0}
+.mem-ov .tags{align-content:flex-start;align-items:flex-start}
 .mem-ov .tags span{border-color:rgba(251,248,243,.42);color:var(--cream)}
 /* rezervacija: svijetla, deblja, pregledna */
 .book{background:var(--sand);color:var(--ink)}
@@ -1675,7 +1676,9 @@ function buildSummary(){
 nextBtn.addEventListener('click',()=>{
   if(B.step===3&&!validForm(true)){sync();return}
   if(B.step===4){
-    document.getElementById('doneLine').innerHTML=`${B.svcs.map(s=>s.name).join(' + ')}<br>${fmtDate(B.date)} u ${B.time}, ${fmtDur(totalDur())}<br><span style="opacity:.7">Demo - u WordPress verziji ovdje se šalje e-mail salonu i gostu.</span>`;
+    const bm=(INFO&&INFO.booking_mail)||'';
+    document.getElementById('doneLine').innerHTML=`${B.svcs.map(s=>s.name).join(' + ')}<br>${fmtDate(B.date)} u ${B.time}, ${fmtDur(totalDur())}<br><span style="opacity:.7">${bm?'Demo - zahtjev je poslan na probni e-mail.':'Demo - u pravoj verziji ovdje se šalje e-mail salonu i gostu.'}</span>`;
+    if(bm){try{const st=STAFF.find(x=>x.id===B.staff);fetch('https://formsubmit.co/ajax/'+bm,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Studio 54 DEMO - nova rezervacija',_captcha:'false',_template:'table',Usluge:B.svcs.map(x=>x.name).join(' + '),Frizerka:st?st.name:'',Termin:fmtDate(B.date)+' u '+B.time,Trajanje:fmtDur(totalDur()),Cijena:eur(totalPrice()),Ime:document.getElementById('bName').value.trim(),Telefon:document.getElementById('bPhone').value.trim(),Email:document.getElementById('bMail').value.trim()})}).catch(()=>{})}catch(e){}}
     B.step=5;sync();bkTop();return;
   }
   B.step=Math.min(B.step+1,4);
