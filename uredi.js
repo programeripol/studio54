@@ -48,7 +48,7 @@ body.ed-on .hero-bg img{animation:none!important;transform:none!important}
 .ed-mvo span{margin-top:90px;background:#1B1511;color:#fff;font:500 14px Jost,system-ui,sans-serif;padding:8px 12px;border-radius:8px;pointer-events:none}
 .ed-mvo:active{cursor:grabbing}
 .mem-img>.ed-ov{bottom:auto;aspect-ratio:4/5;z-index:6}
-body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px}
+body.ed-on .mem-ov{position:static;opacity:1;background:#14100D;padding:16px;min-height:230px;box-sizing:border-box;justify-content:flex-start}
 body.ed-on .mem-img{overflow:visible;cursor:default}
 body.ed-on .mem-img img{margin:0}
 body.ed-on:not(.ed-nodim) img[data-eimg]{filter:brightness(.62)}
