@@ -930,6 +930,8 @@ body.menu-open{overflow:hidden}
 .sec-head.split>.lead{grid-column:2;grid-row:2;align-self:start;margin:0;padding-top:.6em}}
 .tab:focus{outline:none}.tab:focus-visible{outline:2px solid var(--gold-lt);outline-offset:2px}
 .mem-img img{margin:-30px 0 -40px!important;height:auto!important;aspect-ratio:4/5!important}
+@media(min-width:900px){.mem-img img{margin:0!important;aspect-ratio:1/2!important;object-position:center 15%}}
+#bkBox{scroll-margin-top:90px}
 @media(min-width:900px){.sec-head.split>.lead{align-self:center!important;padding-top:0!important}}
 
 /* galerija desktop: manje slike, okviri razlicitih velicina (14.12.) */
@@ -1672,13 +1674,14 @@ nextBtn.addEventListener('click',()=>{
   if(B.step===3&&!validForm(true)){sync();return}
   if(B.step===4){
     document.getElementById('doneLine').innerHTML=`${B.svcs.map(s=>s.name).join(' + ')}<br>${fmtDate(B.date)} u ${B.time}, ${fmtDur(totalDur())}<br><span style="opacity:.7">Demo - u WordPress verziji ovdje se šalje e-mail salonu i gostu.</span>`;
-    B.step=5;sync();document.getElementById('rezervacija').scrollIntoView({behavior:'smooth',block:'center'});return;
+    B.step=5;sync();bkTop();return;
   }
   B.step=Math.min(B.step+1,4);
   if(B.step===4)buildSummary();
-  sync();
+  sync();bkTop();
 });
-backBtn.addEventListener('click',()=>{B.step=Math.max(B.step-1,0);sync()});
+function bkTop(){const b=document.getElementById('bkBox');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})}
+backBtn.addEventListener('click',()=>{B.step=Math.max(B.step-1,0);sync();bkTop()});
 document.getElementById('againBtn').addEventListener('click',()=>{
   Object.assign(B,{step:0,svcs:[],staff:'bilo',date:null,time:null});
   document.querySelectorAll('#svcOpts .opt').forEach(o=>o.setAttribute('aria-pressed','false'));
