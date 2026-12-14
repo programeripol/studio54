@@ -1604,16 +1604,33 @@ document.getElementById('days').addEventListener('click',e=>{
 });
 
 const busy=key=>{let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;return h%100};
+const CALC={};
+function calUrl(){return (INFO&&INFO.cal_url)||''}
+function loadCal(d){
+  if(!calUrl()||CALC[d])return;
+  CALC[d]='loading';
+  const a=new Date(d+'T00:00:00'),b=new Date(a.getTime()+36*3600e3);
+  fetch(calUrl()+'?from='+encodeURIComponent(a.toISOString())+'&to='+encodeURIComponent(b.toISOString()))
+    .then(r=>r.json()).then(j=>{CALC[d]=j.busy||[]}).catch(()=>{CALC[d]='err'}).then(()=>{if(B.date===d&&B.step===2)drawSlots()});
+}
+function calTaken(d,t,dur){
+  const ev=CALC[d]; if(!Array.isArray(ev))return false;
+  const s=new Date(d+'T'+t+':00').getTime(), e=s+dur*60000;
+  const over=ev.filter(x=>x.s<e&&x.e>s);
+  if(B.staff==='bilo')return over.length>=Math.max(1,STAFF.length-1);
+  return over.some(x=>x.st===B.staff);
+}
 function drawSlots(){
   const wrap=document.getElementById('slotWrap');
   if(!B.date||!B.svcs.length){wrap.style.display='none';return}
   const dt=new Date(B.date+'T00:00:00');
   const [o,c]=HOURS[dt.getDay()];
   const dur=totalDur(), out=[];
+  loadCal(B.date);
   for(let m=o*60;m+dur<=c*60;m+=30){
     const t=`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
     const isPast = +dt===+today && (m <= new Date().getHours()*60+new Date().getMinutes()+120);
-    const taken = busy(B.date+t+B.staff)<34;
+    const taken = calUrl() ? (CALC[B.date]==='loading'||calTaken(B.date,t,dur)) : busy(B.date+t+B.staff)<34;
     out.push(`<button type="button" class="slot" data-t="${t}" ${isPast||taken?'disabled':''} aria-pressed="${B.time===t}">${t}</button>`);
   }
   document.getElementById('slots').innerHTML = out.length?out.join('')
@@ -1676,6 +1693,18 @@ function buildSummary(){
 nextBtn.addEventListener('click',()=>{
   if(B.step===3&&!validForm(true)){sync();return}
   if(B.step===4){
+    const st=STAFF.find(x=>x.id===B.staff), cu=calUrl();
+    const t0=new Date(B.date+'T'+B.time+':00'), t1=new Date(t0.getTime()+totalDur()*60000);
+    const payload={start:t0.toISOString(),end:t1.toISOString(),staffId:B.staff==='bilo'?'any':B.staff,staffName:st?st.name:'',staffCount:Math.max(1,STAFF.length-1),color:Math.max(1,STAFF.indexOf(st))%11+1,services:B.svcs.map(x=>x.name).join(' + '),price:eur(totalPrice()),when:fmtDate(B.date)+' u '+B.time,name:document.getElementById('bName').value.trim(),phone:document.getElementById('bPhone').value.trim(),email:document.getElementById('bMail').value.trim()};
+    const fin=(msg)=>{document.getElementById('doneLine').innerHTML=`${payload.services}<br>${payload.when}, ${fmtDur(totalDur())}<br><span style="opacity:.7">${msg}</span>`;B.step=5;sync();bkTop()};
+    if(cu){
+      nextBtn.disabled=true;nextBtn.querySelector('span').textContent='Šaljem...';
+      fetch(cu,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>{
+        if(j.ok){delete CALC[B.date];fin('Demo - termin je upisan u probni kalendar, a potvrda je poslana na e-mail.')}
+        else{delete CALC[B.date];B.step=2;B.time=null;sync();drawSlots();bkTop();alert('Taj termin je upravo zauzet. Odaberite drugi.')}
+      }).catch(()=>{nextBtn.disabled=false;nextBtn.querySelector('span').textContent='Potvrdi rezervaciju';alert('Slanje nije uspjelo. Pokušajte ponovno.')});
+      return;
+    }
     const bm=(INFO&&INFO.booking_mail)||'';
     document.getElementById('doneLine').innerHTML=`${B.svcs.map(s=>s.name).join(' + ')}<br>${fmtDate(B.date)} u ${B.time}, ${fmtDur(totalDur())}<br><span style="opacity:.7">${bm?'Demo - zahtjev je poslan na probni e-mail.':'Demo - u pravoj verziji ovdje se šalje e-mail salonu i gostu.'}</span>`;
     if(bm){try{const st=STAFF.find(x=>x.id===B.staff);fetch('https://formsubmit.co/ajax/'+bm,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Studio 54 DEMO - nova rezervacija',_captcha:'false',_template:'table',Usluge:B.svcs.map(x=>x.name).join(' + '),Frizerka:st?st.name:'',Termin:fmtDate(B.date)+' u '+B.time,Trajanje:fmtDur(totalDur()),Cijena:eur(totalPrice()),Ime:document.getElementById('bName').value.trim(),Telefon:document.getElementById('bPhone').value.trim(),Email:document.getElementById('bMail').value.trim()})}).catch(()=>{})}catch(e){}}
