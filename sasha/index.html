@@ -932,6 +932,60 @@ body.menu-open{overflow:hidden}
 .gal a:nth-child(n+7){grid-column:auto;grid-row:auto}
 }
 </style>
+<style id="hx-css">
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--ff-x:'Anton','Impact','Arial Narrow',sans-serif}
+.hdr:not(.stuck) .brand,.hdr:not(.stuck) .nav a{color:var(--ink)!important}
+.hdr:not(.stuck) .brand i{color:var(--ink-3)!important}
+.hdr:not(.stuck) .nav a:hover{color:#000!important}
+.hdr:not(.stuck) .hdr-cta{background:transparent!important;border-color:rgba(17,17,17,.4)!important;color:var(--ink)!important;backdrop-filter:none!important}
+.hdr:not(.stuck) .burger{border-color:rgba(17,17,17,.4)!important}
+.hdr:not(.stuck) .burger i{background:var(--ink)!important}
+.hx{position:relative;height:100svh;min-height:560px;background:#fff;overflow:hidden;isolation:isolate}
+.hx-st{position:absolute;inset:0}
+.hx-h1{position:absolute;z-index:6;left:calc(var(--pad) + 130px);top:96px;margin:0;font:500 11px/1.6 var(--ff-s);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);max-width:52ch}
+.hx-p{position:absolute;overflow:hidden;background:#d9d9d9;will-change:transform}
+.hx-p .st{position:absolute;left:0;right:0;overflow:hidden}
+.hx-p .s{position:absolute;inset:0;background-repeat:no-repeat;filter:grayscale(1) contrast(1.08)}
+.hx-p1{left:11%;top:15%;width:35%;height:68%}
+.hx-p2{left:57%;top:16%;width:33%;height:52%}
+.hx-p3{left:40%;top:30%;width:22%;height:38%;z-index:3;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.hx-p2{z-index:1;mix-blend-mode:multiply}
+.hx-p1{z-index:2;mix-blend-mode:multiply}
+.hx-big{position:absolute;z-index:5;font-family:var(--ff-x);line-height:.84;color:#0d0d0d;text-transform:uppercase;white-space:nowrap;pointer-events:none;user-select:none}
+.hx-big .l{display:inline-block;will-change:transform}
+.hx-big .m{display:inline-block;vertical-align:top}
+.hx-v{left:4.6vw;top:11%;font-size:clamp(70px,15.5vh,170px);writing-mode:vertical-rl;transform:rotate(180deg)}
+.hx-hz{right:-1.5vw;bottom:-.1em;font-size:clamp(90px,23vw,380px);text-align:right}
+.hx-num{position:absolute;z-index:6;left:var(--pad);bottom:26px;font:500 12px var(--ff-s);letter-spacing:.2em;color:var(--ink-2)}
+.hx-num b{font:400 44px/1 var(--ff-x);color:#0d0d0d;letter-spacing:0;display:block;margin-bottom:6px}
+.hx-cta{position:absolute;z-index:7;left:calc(11% - 20px);top:calc(15% + 68% - 56px);width:104px;height:104px;border-radius:50%;background:#0d0d0d;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:500 11px/1.3 var(--ff-s);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .5s var(--ease),background .3s}
+.hx-cta:hover{transform:scale(1.12) rotate(-6deg);background:#000}
+.hx-lbl{position:absolute;z-index:6;right:var(--pad);top:96px;text-align:right;font:500 12px/1.6 var(--ff-s);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.hx-lbl b{display:block;font-weight:500;color:#0d0d0d}
+.hx-bar{position:absolute;left:0;bottom:0;height:3px;background:#0d0d0d;width:0;z-index:8}
+.hx-cap{position:absolute;z-index:6;left:calc(57% );top:calc(16% + 52% + 14px);width:33%;font:400 13px/1.55 var(--ff-s);color:var(--ink-2)}
+@media(max-width:900px){
+ .hx-p1{left:17%;top:15%;width:58%;height:50%}
+ .hx-p2{left:48%;top:36%;width:46%;height:36%}
+ .hx-p3{left:5%;top:55%;width:36%;height:24%}
+ .hx-v{left:11vw;top:15%;font-size:clamp(64px,12.5vh,120px)}
+ .hx-hz{font-size:clamp(84px,30vw,200px);right:-2vw;bottom:-.04em}
+ .hx-cta{left:auto;right:var(--pad);top:calc(15% + 50% - 60px);width:92px;height:92px;font-size:10px}
+ .hx-lbl{display:none}.hx-cap{display:none}
+ .hx-h1{top:84px;left:20px;max-width:none;white-space:nowrap;font-size:10px;letter-spacing:.12em}.hx-h1 span{display:none}
+}
+/* marquee */
+.mq{background:#0d0d0d;color:#fff;overflow:hidden;padding:clamp(18px,3vw,34px) 0;white-space:nowrap;position:relative;z-index:2}
+.mq-t{display:inline-block;font:400 clamp(54px,9vw,140px)/1 var(--ff-x);text-transform:uppercase;letter-spacing:.01em;will-change:transform}
+.mq-t span{-webkit-text-stroke:1.5px #fff;color:transparent;margin:0 .35em}
+.mq-t em{font-style:normal;margin:0 .35em}
+/* reveal fancy */
+.gal a,.gal img{filter:grayscale(1) contrast(1.06);transition:transform .8s var(--ease),filter .6s}
+.gal a:hover img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -971,22 +1025,21 @@ body.menu-open{overflow:hidden}
 <main id="main">
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Interijer frizerskog salona Sasha" width="1600" height="1066" fetchpriority="high"></div>
-  <div class="hero-in">
-    <h1><span data-e="info.0.hero_h1a">Zakoračite u novu</span><br><em data-e="info.0.hero_h1b">dimenziju stila.</em></h1>
-    <p class="hero-sub" data-e="info.0.hero_sub">Slušamo što želite, kažemo što stvarno mislimo i zajedno biramo ono što vam najbolje pristaje.</p>
-    <div class="hero-act">
-      <a href="#rezervacija" class="btn"><span>Rezerviraj termin</span></a>
-      <a href="#cjenik" class="btn lt"><span>Pogledaj cjenik</span></a>
-    </div>
-    <div class="hero-meta">
-      <div>Ocjena gostiju<strong>★★★★★ &nbsp;<span data-e="info.0.rating">4,8 / 5</span></strong></div>
-      <div>Adresa<strong data-e="info.0.addr1">Dalmatinska ulica 11</strong></div>
-      <div>Radno vrijeme<strong data-e="info.0.hours">Pon - Pet: 11 - 19</strong></div>
-    </div>
+<section class="hx" id="top">
+  <div class="hx-st">
+    <h1 class="hx-h1">Frizerski salon Sasha, Zagreb. <span data-e="info.0.hero_h1a">Zakoračite u novu</span> <span data-e="info.0.hero_h1b">dimenziju stila.</span></h1>
+    <div class="hx-lbl"><b id="hxLbl">Šišanje</b>Dalmatinska 11, Zagreb</div>
+    <div class="hx-p hx-p1" data-i="0"></div>
+    <div class="hx-p hx-p2" data-i="1"></div>
+    <div class="hx-p hx-p3" data-i="2"></div>
+    <div class="hx-big hx-v" id="hxV" aria-hidden="true"></div>
+    <div class="hx-big hx-hz" id="hxH" aria-hidden="true"></div>
+    <a href="#rezervacija" class="hx-cta">Rezerviraj<br>termin</a>
+    <div class="hx-num"><b id="hxN">01</b>/ 04</div>
+    <div class="hx-bar" id="hxBar"></div>
   </div>
 </section>
+<div class="mq" aria-hidden="true"><div class="mq-t" id="mqT"><em>Sasha</em><span>Šišanje</span><em>Boja</em><span>Styling</span><em>Zagreb</em><span>Dalmatinska 11</span><em>Sasha</em><span>Šišanje</span><em>Boja</em><span>Styling</span><em>Zagreb</em><span>Dalmatinska 11</span></div></div>
 
 <!-- MARQUEE -->
 <div class="marq" aria-hidden="true">
@@ -1365,14 +1418,14 @@ let STAFF = [
    bio:'Pramenovi, tretmani i frizure za posebne prilike. (Opis zamijeniti pravim kad ga salon pošalje.)',
    tags:['Pramenovi','Tretmani','Svečane frizure']}
 ];
-const DIM={"img/hero.webp": [1600, 1066], "img/interijer.webp": [900, 600], "img/tim.webp": [900, 500], "img/goga.webp": [640, 800], "img/keti.webp": [640, 800], "img/rad-1.webp": [600, 600], "img/rad-2.webp": [600, 600], "img/rad-3.webp": [600, 600], "img/rad-4.webp": [600, 600], "img/rad-5.webp": [600, 600], "img/rad-6.webp": [600, 600]};
+const DIM={"img/art-1.webp":[800,1000],"img/art-2.webp":[800,1000],"img/art-3.webp":[800,1000],"img/art-4.webp":[800,1000],"img/art-5.webp":[800,1000],"img/art-6.webp":[800,1000],"img/art-7.webp":[800,1000],"img/art-8.webp":[800,1000],"img/hero.webp": [1600, 1066], "img/interijer.webp": [900, 600], "img/tim.webp": [900, 500], "img/goga.webp": [640, 800], "img/keti.webp": [640, 800], "img/rad-1.webp": [600, 600], "img/rad-2.webp": [600, 600], "img/rad-3.webp": [600, 600], "img/rad-4.webp": [600, 600], "img/rad-5.webp": [600, 600], "img/rad-6.webp": [600, 600]};
 const wh=p=>DIM[p]?`width="${DIM[p][0]}" height="${DIM[p][1]}"`:"";
 let TESTIMONIALS = [
   {q:'Ovdje ide Google recenzija gosta salona.', a:'Primjer - zamijeniti pravom recenzijom'},
   {q:'Ovdje ide druga recenzija koju salon odobri za objavu.', a:'Primjer - zamijeniti pravom recenzijom'},
   {q:'Ovdje ide treća recenzija.', a:'Primjer - zamijeniti pravom recenzijom'}
 ];
-let GALLERY = ['img/rad-1.webp','img/rad-2.webp','img/rad-3.webp','img/rad-4.webp','img/rad-5.webp','img/rad-6.webp'];
+let GALLERY = ['img/art-1.webp','img/art-3.webp','img/art-2.webp','img/art-6.webp','img/art-4.webp','img/art-5.webp'];
 const HOURS = {1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[7,14],0:null};
 let HRS=null;
 const pWin=v=>{const m=String(v||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?/);return m?[+m[1]*60+(+m[2]||0),+m[3]*60+(+m[4]||0)]:null};
@@ -1793,6 +1846,72 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
   function later(){clearTimeout(timer);timer=setTimeout(fix,120)}
   window.addEventListener('load',fix);window.addEventListener('resize',later);
   new MutationObserver(function(){if(!busy)later()}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script id="hx-js">
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SL=[
+ {v:'Šišanje',h:'Sasha',p:['img/art-2.webp','img/art-1.webp','img/art-7.webp']},
+ {v:'Boja',h:'Stil',p:['img/art-3.webp','img/art-5.webp','img/art-4.webp']},
+ {v:'Styling',h:'Zagreb',p:['img/art-6.webp','img/art-1.webp','img/art-8.webp']},
+ {v:'Svečano',h:'Sasha',p:['img/art-5.webp','img/art-2.webp','img/art-3.webp']}
+];
+var N=8,cur=0,busy=false,timer=null;
+var panels=[].slice.call(document.querySelectorAll('.hx-p'));
+panels.forEach(function(p){for(var i=0;i<N;i++){var st=document.createElement('div');st.className='st';st.style.top=(i*100/N)+'%';st.style.height=(100/N+.4)+'%';p.appendChild(st)}});
+function layer(st,i,src){var d=document.createElement('div');d.className='s';d.style.backgroundImage='url('+src+')';d.style.backgroundSize='100% '+(N*100)+'%';d.style.backgroundPosition='center '+(i/(N-1)*100)+'%';return d}
+function setPanels(k,first){
+ panels.forEach(function(p,pi){
+  var src=SL[k].p[pi];
+  [].slice.call(p.children).forEach(function(st,i){
+   var nl=layer(st,i,src),old=st.querySelector('.s');
+   st.appendChild(nl);
+   if(first||reduce){if(old)old.remove();return}
+   var dir=(i%2?1:-1)*(pi%2?1:-1),dl=i*42+pi*80;
+   if(old){old.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX('+(dir*38)+'%)',opacity:0}],{duration:560,delay:dl,easing:'cubic-bezier(.6,0,.9,.4)',fill:'forwards'}).onfinish=function(){old.remove()}}
+   nl.animate([{transform:'translateX('+(-dir*46)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:820,delay:dl+160,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+  });
+ });
+}
+function word(el,txt,first){
+ var old=[].slice.call(el.children);
+ var wrap=document.createElement('span');wrap.className='m';wrap.style.cssText='display:inline-block';
+ var ls=[];
+ txt.toUpperCase().split('').forEach(function(ch,i){var s=document.createElement('span');s.className='l';s.textContent=ch;ls.push(s);wrap.appendChild(s)});
+ el.appendChild(wrap);
+ if(!first&&!reduce){
+  old.forEach(function(o){[].slice.call(o.children).forEach(function(s,i){s.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-115%)',opacity:0}],{duration:520,delay:i*45,easing:'cubic-bezier(.7,0,.84,0)',fill:'forwards'})});setTimeout(function(){o.remove()},520+o.children.length*45+60)});
+  ls.forEach(function(s,i){s.animate([{transform:'translateY(115%) rotate(6deg)',opacity:0},{transform:'none',opacity:1}],{duration:900,delay:380+i*60,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})})
+ }else{old.forEach(function(o){o.remove()})}
+}
+var elV=document.getElementById('hxV'),elH=document.getElementById('hxH'),lbl=document.getElementById('hxLbl'),num=document.getElementById('hxN'),bar=document.getElementById('hxBar');
+function show(k,first){
+ cur=k;setPanels(k,first);
+ // vertical word: in rotated container, translateY visually maps sideways; keep clip mask
+ word(elV,SL[k].v,first);word(elH,SL[k].h,first);
+ lbl.textContent=SL[k].v;num.textContent=('0'+(k+1)).slice(-2);
+}
+function prog(){if(!bar)return;bar.style.transition='none';bar.style.width='0';requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.transition='width 4.8s linear';bar.style.width='100%'})})}
+function next(){if(busy)return;busy=true;show((cur+1)%SL.length,false);prog();setTimeout(function(){busy=false},1500)}
+show(0,true);
+if(!reduce){
+ // intro
+ panels.forEach(function(p,i){p.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1100,delay:200+i*160,easing:'cubic-bezier(.77,0,.18,1)',fill:'backwards'})});
+ [].slice.call(elV.querySelectorAll('.l')).concat([].slice.call(elH.querySelectorAll('.l'))).forEach(function(s,i){s.animate([{transform:'translateY(115%)',opacity:0},{transform:'none',opacity:1}],{duration:1000,delay:500+i*55,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});
+ prog();timer=setInterval(next,4800);
+ var hx=document.querySelector('.hx');
+ hx.addEventListener('mouseenter',function(){clearInterval(timer);bar.style.transition='none';bar.style.width='0'});
+ hx.addEventListener('mouseleave',function(){clearInterval(timer);prog();timer=setInterval(next,4800)});
+ document.addEventListener('visibilitychange',function(){if(document.hidden)clearInterval(timer);else{clearInterval(timer);timer=setInterval(next,4800)}});
+ // parallax + marquee
+ var mq=document.getElementById('mqT'),p1=panels[0],p2=panels[1],p3=panels[2];
+ var tk=false;
+ function upd(){tk=false;var y=scrollY,h=innerHeight;
+  if(y<h*1.2){p1.style.transform='translateY('+(y*.12)+'px)';p2.style.transform='translateY('+(-y*.08)+'px)';p3.style.transform='translateY('+(y*.2)+'px)';elH.style.transform='translateX('+(y*.18)+'px)';elV.style.transform='rotate(180deg) translateY('+(y*.1)+'px)'}
+  var r=mq.parentNode.getBoundingClientRect();if(r.top<h&&r.bottom>0){mq.style.transform='translateX('+(-(h-r.top)*.45)+'px)'}}
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
 })();
 </script>
 </body>
