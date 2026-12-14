@@ -60,6 +60,16 @@ body.ed-on .hero-act>.btn{display:none!important}
 body.ed-on #ptabs .tab{display:inline-flex;align-items:center;gap:10px;padding-right:12px}
 body.ed-on #ptabs .tab .ed-del{width:24px;height:24px;margin:0;border-radius:6px}body.ed-on #ptabs .tab .ed-del svg{width:13px;height:13px}
 body.ed-on #ptabs .ed-add{align-self:center}
+.tg-w{position:relative;display:inline-flex}
+.tg-x{position:absolute;top:-9px;right:-9px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:#B8935A;color:#fff;font:600 15px/1 Jost,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.tg-x:hover{background:#a33a2c}
+body.ed-on .tst-track{display:block!important;transform:none!important}
+body.ed-on .tst-main{grid-template-columns:minmax(0,1fr)!important}
+body.ed-on .tst-main>div{overflow:visible!important}
+body.ed-on .tst-arrow,body.ed-on .tst-count{display:none!important}
+body.ed-on .tst-i{min-width:0!important;border:1px solid #E3D8C9;border-radius:12px;padding:20px 20px 8px;margin-bottom:16px;background:rgba(255,255,255,.5)}
+body.ed-on .tst-i blockquote{font-size:clamp(19px,2.2vw,28px);max-width:none}
+body.ed-on .tst-i cite{margin-top:14px}
 body.ed-on .team{align-items:stretch}
 body.ed-on .mem{display:flex;flex-direction:column}
 body.ed-on .mem-img{overflow:visible;display:flex;flex-direction:column;flex:1 1 auto;background:transparent;cursor:default}
@@ -95,7 +105,7 @@ body.ed-on:not(.ed-nodim) img[data-eimg]{filter:brightness(.62)}
 .ed-hist input{width:100%;min-height:48px;font:400 16px Jost;padding:0 12px;border:1px solid #E3D8C9;background:#fff;margin:10px 0;border-radius:2px;box-sizing:border-box}body.ed-on *,body.ed-on *::before,body.ed-on *::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 body.ed-on .rv{opacity:1!important;transform:none!important}
 body.ed-on *{pointer-events:none}
-body.ed-on .ed-del,body.ed-on .ed-ask,body.ed-on .ed-ask *,body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
+body.ed-on .cat-h,body.ed-on .cat-h *,body.ed-on .tg-x,body.ed-on .ed-del,body.ed-on .ed-ask,body.ed-on .ed-ask *,body.ed-on [data-e],body.ed-on [data-eimg],body.ed-on .ed-b,body.ed-on .ed-bar,body.ed-on .ed-bar *,body.ed-on .ed-login,body.ed-on .ed-login *,body.ed-on .ed-ov,body.ed-on .ed-ov *,body.ed-on .ed-add,body.ed-on #ptabs,body.ed-on #ptabs *,body.ed-on .ed-fmt,body.ed-on .ed-fmt *,body.ed-on .ed-hist,body.ed-on .ed-hist *{pointer-events:auto}
 body:not(.ed-nodim) .ed-dim{opacity:.6}
 body.ed-on .hero-bg img{opacity:.95!important}body.ed-on .hero::after,body.ed-on .hero::before{opacity:.3}
 .ed-lb{opacity:0;transition:opacity .15s ease;position:absolute;z-index:9990;pointer-events:none;background:#FBF7F1;color:#6B5230;border:1px solid #D9C7A6;font:500 10.5px/1.2 Jost,system-ui,sans-serif!important;padding:2px 5px;border-radius:2px;white-space:nowrap;letter-spacing:.02em;max-width:calc(100vw - 8px);overflow:hidden;text-overflow:ellipsis}
@@ -178,69 +188,98 @@ function ask(msg,fn,ok){
   r.append(no,yes);o.addEventListener('click',e=>{if(e.target===o)close()});document.body.appendChild(o);no.focus()}
 function delb(label,fn,lb,msg){const b=document.createElement('button');b.type='button';b.className='ed-del'+(lb?' lb':'');b.innerHTML=lb?BIN+'<span>'+label+'</span>':BIN;b.title=b.ariaLabel=label;b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();ask(msg||'Obrisati?',fn)};return b}
 function xbtn(label,fn){const b=document.createElement('button');b.type='button';b.className='ed-b x';b.textContent=label;b.style.marginTop='8px';b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b}
-function catsUi(plistUi){
-  const tabs=document.getElementById('ptabs'),panels=document.getElementById('ppanels');if(!tabs||!panels||!E.categories)return;
-  const CA=()=>E.categories.data.items,SA=()=>E.services.data.items;
-  const addB=document.createElement('button');addB.type='button';addB.className='ed-b alt ed-add';addB.textContent='+ Dodaj kategoriju';
-  const mk=(obj,old)=>{
-    const t=document.createElement('div');t.className='tab';t.setAttribute('role','tab');t.dataset.cat=obj.id;
-    t.setAttribute('aria-selected',old?old.getAttribute('aria-selected'):'false');
-    const sp=document.createElement('span');sp.dataset.e='categories.'+CA().indexOf(obj)+'.label';sp.textContent=obj.label;t.appendChild(sp);
-    t.appendChild(delb('Obriši kategoriju',()=>del(obj,t)));if(old)old.replaceWith(t);else tabs.insertBefore(t,addB);bindAll(t);return t};
-  const del=(obj,t)=>{
-    if(CA().length<2){alert('Mora ostati barem jedna kategorija.');return}
-    const n=SA().filter(s=>s.cat===obj.id).length;
-    ask('Obrisati kategoriju "'+obj.label+'"'+(n?' i njezine usluge ('+n+')':'')+'?',()=>{
-    const cs=CA().slice(),ss=SA().slice(),pn=panels.querySelector('.plist[data-cat="'+obj.id+'"]'),tn=t.nextSibling,pnn=pn&&pn.nextSibling,wasSel=t.getAttribute('aria-selected')==='true';
-    CA().splice(CA().indexOf(obj),1);const keep=ss.filter(s=>s.cat!==obj.id);SA().splice(0,SA().length,...keep);
-    t.remove();if(pn)pn.remove();touch();
-    if(wasSel){const f=tabs.querySelector('.tab');if(f)f.click()}
-    pushU(()=>{CA().splice(0,CA().length,...cs);SA().splice(0,SA().length,...ss);tabs.insertBefore(t,tn&&tn.parentNode===tabs?tn:addB);if(pn)panels.insertBefore(pn,pnn&&pnn.parentNode===panels?pnn:null)})})};
-  tabs.querySelectorAll('button.tab').forEach(b=>{const obj=CA().find(c=>c.id===b.dataset.cat);if(obj)mk(obj,b)});
-  addB.onclick=()=>{
-    const id='kat-'+Date.now().toString(36),obj={id,label:'Nova kategorija'};CA().push(obj);
-    const t=mk(obj,null);
-    const pl=document.createElement('div');pl.className='plist';pl.dataset.cat=id;pl.style.display='none';panels.appendChild(pl);plistUi(pl);
-    t.click();touch();
-    pushU(()=>{const a=CA();a.splice(a.indexOf(obj),1);const sv=SA().filter(s=>s.cat!==id);SA().splice(0,SA().length,...SA().filter(s=>s.cat!==id));t.remove();pl.remove();const f=tabs.querySelector('.tab');if(f)f.click()})};
-  tabs.appendChild(addB);
-}
 function faqUi(){
   document.querySelectorAll('.faq-i').forEach(d=>{d.open=true;const sm=d.querySelector('summary');
     sm.addEventListener('click',e=>{if(e.target.closest('[data-e]'))e.preventDefault()});
     sm.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('[data-e]'))e.stopPropagation()},true)});
 }
-function bookUi(){
-  const root=document.getElementById('svcOpts');if(!root||!E.categories||!E.services)return;
-  const CA=E.categories.data.items,SA=E.services.data.items;
+function listsUi(){
+  const tabs=document.getElementById('ptabs'),panels=document.getElementById('ppanels'),root=document.getElementById('svcOpts');
+  if(!tabs||!panels||!E.categories||!E.services)return;
+  const SA=()=>E.services.data.items,CA=()=>E.categories.data.items;
+  const V={svc:new Map(),cat:new Map()};let UID=0;const uid=()=>'n'+Date.now().toString(36)+(UID++);
+  const plistOf=id=>panels.querySelector('.plist[data-cat="'+id+'"]'),bookCat=id=>root&&root.querySelector('.cat[data-c="'+id+'"]');
+  const CHEV=root&&root.querySelector('.cat-h svg')?root.querySelector('.cat-h svg').outerHTML:'';
   const asDiv=b=>{const d=document.createElement('div');[...b.attributes].forEach(x=>d.setAttribute(x.name,x.value));d.setAttribute('role','button');d.tabIndex=0;while(b.firstChild)d.appendChild(b.firstChild);b.replaceWith(d);return d};
-  root.querySelectorAll('.cat').forEach(c=>{
-    const ci=CA.findIndex(x=>x.id===c.dataset.c);let h=c.querySelector('.cat-h');if(!h)return;h=asDiv(h);
-    if(ci>-1){const sp=h.firstElementChild;sp.dataset.e='categories.'+ci+'.label'}
-    c.querySelectorAll('.opt').forEach(o=>{const si=SA.findIndex(x=>(x.id||slug(x.name))===o.dataset.id);if(si<0)return;o=asDiv(o);
-      const t=o.querySelector('.t'),m=o.querySelector('.m'),p=o.querySelector('.p');
-      t.dataset.e='services.'+si+'.name';m.dataset.e='services.'+si+'.dur';m.dataset.num='';p.dataset.e='services.'+si+'.price';p.dataset.num=''})});
-  root.addEventListener('click',e=>{if(e.target.closest('[data-e]')){e.stopImmediatePropagation()}},true);
-  root.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('[data-e]'))e.stopPropagation()},true);
-  bindAll(root);
+  const bd=(el,k,obj,f,key)=>{el.dataset.e=k+'.'+key+'.'+f;bind(el,k,obj,f);el._b=1};
+  const addBtn=(txt,fn)=>{const b=document.createElement('button');b.type='button';b.className='ed-b alt ed-add';b.textContent=txt;b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fn()};return b};
+  const ins=(el,par,before)=>par.insertBefore(el,before&&before.parentNode===par?before:null);
+  /* ---- usluge ---- */
+  const mkRow=(obj,key)=>{const d=document.createElement('div');d.className='pr';
+    d.innerHTML='<div><h4></h4><small data-num></small></div><b data-num></b>';
+    const h=d.querySelector('h4'),sm=d.querySelector('small'),b=d.querySelector('b');
+    h.textContent=obj.name;sm.textContent=obj.dur+' min';b.textContent=obj.price?obj.price+' €':'Besplatno';
+    bd(h,'services',obj,'name',key);bd(sm,'services',obj,'dur',key);bd(b,'services',obj,'price',key);
+    sm.insertAdjacentElement('afterend',delb('Obriši uslugu',()=>delSvc(obj),false,'Obrisati ovu uslugu?'));return d};
+  const mkOpt=(obj,key)=>{const o=document.createElement('div');o.className='opt opt-multi';o.dataset.id=obj.id||slug(obj.name);o.setAttribute('role','button');o.tabIndex=0;o.setAttribute('aria-pressed','false');
+    o.innerHTML='<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span><span class="lbl"><span class="t"></span><span class="m" data-num></span></span><span class="p" data-num></span>';
+    const t=o.querySelector('.t'),m=o.querySelector('.m'),p=o.querySelector('.p');
+    t.textContent=obj.name;m.textContent=obj.dur+' min';p.textContent=obj.price?obj.price+' €':'Besplatno';
+    bd(t,'services',obj,'name',key);bd(m,'services',obj,'dur',key);bd(p,'services',obj,'price',key);
+    o.appendChild(delb('Obriši uslugu',()=>delSvc(obj),false,'Obrisati ovu uslugu?'));return o};
+  const delSvc=obj=>{const a=SA(),ix=a.indexOf(obj);if(ix<0)return;const v=V.svc.get(obj)||{};
+    const pos=[v.row,v.opt].map(el=>el?{el,par:el.parentNode,nx:el.nextSibling}:null);
+    a.splice(ix,1);[v.row,v.opt].forEach(x=>x&&x.remove());touch();
+    pushU(()=>{a.splice(ix,0,obj);pos.forEach(p=>p&&ins(p.el,p.par,p.nx))})};
+  const addSvc=catId=>{const obj={name:'Nova usluga',price:0,dur:30,cat:catId},key=uid(),v={};SA().push(obj);
+    const pl=plistOf(catId),bc=bookCat(catId);
+    if(pl){v.row=mkRow(obj,key);ins(v.row,pl,pl.querySelector('.ed-add'))}
+    if(bc){const body=bc.querySelector('.cat-b');v.opt=mkOpt(obj,key);ins(v.opt,body,body.querySelector('.ed-add'))}
+    V.svc.set(obj,v);touch();pushU(()=>{const a=SA();a.splice(a.indexOf(obj),1);[v.row,v.opt].forEach(x=>x&&x.remove())})};
+  /* ---- kategorije ---- */
+  const mkTab=(obj,key,old)=>{const t=document.createElement('div');t.className='tab';t.setAttribute('role','tab');t.dataset.cat=obj.id;
+    t.setAttribute('aria-selected',old?old.getAttribute('aria-selected'):'false');
+    const sp=document.createElement('span');sp.textContent=obj.label;t.appendChild(sp);bd(sp,'categories',obj,'label',key);
+    t.appendChild(delb('Obriši kategoriju',()=>delCat(obj),false));
+    t.querySelector('.ed-del').onclick=ev=>{ev.preventDefault();ev.stopPropagation();delCat(obj)};return t};
+  const mkBookCat=(obj,key)=>{const c=document.createElement('div');c.className='cat';c.dataset.c=obj.id;
+    c.innerHTML='<div class="cat-h" role="button" tabindex="0" aria-expanded="false"><span></span><span class="cn"></span>'+CHEV+'</div><div class="cat-b"></div>';
+    const h=c.querySelector('.cat-h'),sp=h.firstElementChild;sp.textContent=obj.label;bd(sp,'categories',obj,'label',key);
+    h.insertBefore(delb('Obriši kategoriju',()=>{},false),h.querySelector('svg'));
+    h.querySelector('.ed-del').onclick=ev=>{ev.preventDefault();ev.stopPropagation();delCat(obj)};
+    c.querySelector('.cat-b').appendChild(addBtn('+ Dodaj uslugu',()=>addSvc(obj.id)));return c};
+  const delCat=obj=>{
+    if(CA().length<2){alert('Mora ostati barem jedna kategorija.');return}
+    const n=SA().filter(s=>s.cat===obj.id).length;
+    ask('Obrisati kategoriju "'+obj.label+'"'+(n?' i njezine usluge ('+n+')':'')+'?',()=>{
+      const v=V.cat.get(obj)||{},cs=CA().slice(),ss=SA().slice();
+      const dom=[v.tab,v.panel,v.book].map(el=>el?{el,par:el.parentNode,nx:el.nextSibling}:null);
+      const wasSel=v.tab&&v.tab.getAttribute('aria-selected')==='true';
+      CA().splice(CA().indexOf(obj),1);SA().splice(0,SA().length,...ss.filter(x=>x.cat!==obj.id));
+      dom.forEach(d=>d&&d.el.remove());touch();
+      if(wasSel){const f=tabs.querySelector('.tab');if(f)f.click()}
+      pushU(()=>{CA().splice(0,CA().length,...cs);SA().splice(0,SA().length,...ss);dom.forEach(d=>d&&ins(d.el,d.par,d.nx))})})};
+  const addCat=()=>{const obj={id:'kat-'+Date.now().toString(36),label:'Nova kategorija'},key=uid(),v={};CA().push(obj);
+    v.tab=mkTab(obj,key);ins(v.tab,tabs,addCatT);
+    v.panel=document.createElement('div');v.panel.className='plist';v.panel.dataset.cat=obj.id;v.panel.style.display='none';
+    v.panel.appendChild(addBtn('+ Dodaj uslugu',()=>addSvc(obj.id)));panels.appendChild(v.panel);
+    if(root){v.book=mkBookCat(obj,key);ins(v.book,root,addCatB)}
+    V.cat.set(obj,v);v.tab.click();touch();
+    pushU(()=>{const a=CA();a.splice(a.indexOf(obj),1);SA().splice(0,SA().length,...SA().filter(x=>x.cat!==obj.id));[v.tab,v.panel,v.book].forEach(x=>x&&x.remove());const f=tabs.querySelector('.tab');if(f)f.click()})};
+  const addCatT=addBtn('+ Dodaj kategoriju',addCat),addCatB=addBtn('+ Dodaj kategoriju',addCat);
+  /* ---- postojeće ---- */
+  CA().forEach((obj,ci)=>{const v={},key=String(ci);
+    const tb=tabs.querySelector('.tab[data-cat="'+obj.id+'"]');if(tb){v.tab=mkTab(obj,key,tb);tb.replaceWith(v.tab)}
+    v.panel=plistOf(obj.id);if(v.panel)v.panel.appendChild(addBtn('+ Dodaj uslugu',()=>addSvc(obj.id)));
+    const bc=bookCat(obj.id);
+    if(bc){v.book=bc;let h=bc.querySelector('.cat-h');h=asDiv(h);const sp=h.firstElementChild;bd(sp,'categories',obj,'label',key);
+      h.insertBefore(delb('Obriši kategoriju',()=>{},false),h.querySelector('svg'));h.querySelector('.ed-del').onclick=ev=>{ev.preventDefault();ev.stopPropagation();delCat(obj)};
+      bc.querySelector('.cat-b').appendChild(addBtn('+ Dodaj uslugu',()=>addSvc(obj.id)))}
+    V.cat.set(obj,v)});
+  tabs.appendChild(addCatT);if(root)root.appendChild(addCatB);
+  panels.querySelectorAll('.pr').forEach(row=>{const h=row.querySelector('[data-e]');if(!h)return;const i=+h.dataset.e.split('.')[1],obj=SA()[i];if(!obj)return;
+    const v=V.svc.get(obj)||{};v.row=row;V.svc.set(obj,v);
+    row.firstElementChild.lastElementChild.insertAdjacentElement('afterend',delb('Obriši uslugu',()=>delSvc(obj),false,'Obrisati ovu uslugu?'))});
+  if(root)root.querySelectorAll('.opt').forEach(o0=>{const si=SA().findIndex(x=>(x.id||slug(x.name))===o0.dataset.id);if(si<0)return;const obj=SA()[si],o=asDiv(o0),key=String(si);
+    bd(o.querySelector('.t'),'services',obj,'name',key);const m=o.querySelector('.m'),p=o.querySelector('.p');m.dataset.num='';p.dataset.num='';
+    bd(m,'services',obj,'dur',key);bd(p,'services',obj,'price',key);
+    o.appendChild(delb('Obriši uslugu',()=>delSvc(obj),false,'Obrisati ovu uslugu?'));
+    const v=V.svc.get(obj)||{};v.opt=o;V.svc.set(obj,v)});
+  if(root){root.addEventListener('click',e=>{if(e.target.closest('[data-e]'))e.stopImmediatePropagation()},true);
+    root.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('[data-e]'))e.stopPropagation()},true)}
 }
 function decorate(){
-  /* usluge: brisanje i dodavanje */
-  const plistUi=pl=>{
-    const cat=pl.dataset.cat;
-    const addRow=(obj,idx)=>{const d=document.createElement('div');d.className='pr';
-      d.innerHTML=`<div><h4 data-e="services.${idx}.name"></h4><small data-e="services.${idx}.dur" data-num>${obj.dur} min</small></div><b data-e="services.${idx}.price" data-num>${obj.price?obj.price+' €':'Besplatno'}</b>`;
-      d.querySelector('h4').textContent=obj.name;pl.insertBefore(d,pl.querySelector('.ed-add'));bindAll(d);hook(d,obj);return d};
-    const hook=(row,obj)=>{row.firstElementChild.lastElementChild.insertAdjacentElement('afterend',delb('Obriši uslugu',()=>{
-      const a=E.services.data.items,ix=a.indexOf(obj),nx=row.nextSibling,par=row.parentNode;a.splice(ix,1);row.remove();touch();pushU(()=>{a.splice(ix,0,obj);par.insertBefore(row,nx)})},false,'Obrisati ovu uslugu?'))};
-    pl.querySelectorAll('.pr').forEach(row=>{const h=row.querySelector('[data-e]');if(!h)return;const [k,i]=h.dataset.e.split('.');hook(row,E.services.data.items[+i])});
-    const add=document.createElement('button');add.type='button';add.className='ed-b alt ed-add';add.textContent='+ Dodaj uslugu';
-    add.onclick=()=>{const obj={name:'Nova usluga',price:0,dur:30,cat};E.services.data.items.push(obj);const row=addRow(obj,E.services.data.items.length-1);touch();pushU(()=>{const a=E.services.data.items;a.splice(a.indexOf(obj),1);row.remove()})};
-    pl.appendChild(add);
-  };
-  document.querySelectorAll('.plist').forEach(plistUi);
-  catsUi(plistUi);
-  bookUi();
+  listsUi();
   faqUi();
   /* recenzije */
   const track=document.getElementById('tstTrack');
@@ -385,7 +424,10 @@ function tagsUi(){
         sp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sp.blur()}});
         sp.addEventListener('focus',()=>{sp._s=sp.textContent});
         sp.addEventListener('blur',()=>{const v=sp.textContent.trim().slice(0,24),snap=JSON.stringify(obj.tags);if(v===sp._s&&v)return;
-          const arr=obj.tags.slice();if(v)arr[j]=v;else arr.splice(j,1);obj.tags=arr;pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch()});box.appendChild(sp)});
+          const arr=obj.tags.slice();if(v)arr[j]=v;else arr.splice(j,1);obj.tags=arr;pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch()});const w=document.createElement('i');w.className='tg-w';w.appendChild(sp);
+        const x=document.createElement('button');x.type='button';x.className='tg-x';x.textContent='×';x.title=x.ariaLabel='Obriši oznaku';
+        x.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const snap=JSON.stringify(obj.tags),arr=obj.tags.slice();arr.splice(j,1);obj.tags=arr;pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch()};
+        w.appendChild(x);box.appendChild(w)});
       const add=document.createElement('button');add.type='button';add.className='ed-b ed-tagadd';add.textContent='+ Oznaka';
       add.onclick=()=>{const snap=JSON.stringify(obj.tags||[]);obj.tags=(obj.tags||[]).concat('Nova oznaka');pushU(()=>{obj.tags=JSON.parse(snap);render()});render();touch();const sp=box.querySelectorAll('span[data-tag]');const l=sp[sp.length-1];l.focus();const r=document.createRange();r.selectNodeContents(l);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)};
       box.appendChild(add)};
