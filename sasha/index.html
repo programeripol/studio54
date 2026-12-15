@@ -1081,6 +1081,12 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
 .bk-nav .btn.back[style*="hidden"]{display:none!important}
 .bk-nav:has(.btn.back[style*="hidden"]){justify-content:center}
 .bk-nav:has(.btn.back[style*="hidden"]) .btn:not(.back){flex:0 1 240px!important;min-width:200px}
+/* donja traka: odmak od zaobljenih kutova ekrana */
+@media(max-width:999px){
+  .mcta{left:18px!important;right:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+  .mcta a{border-radius:14px!important}
+  .kz-top{right:20px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+}
 </style>
 </head>
 <body>
