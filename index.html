@@ -965,6 +965,18 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
  .tabs{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
  .tabs .tab{width:100%;padding:12px 8px!important;font-size:12px!important;letter-spacing:.06em!important;line-height:1.25;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px!important}
 }
+/* usluge: cijena i trajanje iste veličine; tim: razmak i dodir */
+.svc-c .price{font-size:24px!important;align-items:baseline}
+.svc-c .price em{font-size:20px!important;letter-spacing:.06em!important;color:var(--ink-2)!important}
+@media(max-width:600px){.svc-c .price{font-size:22px!important}.svc-c .price em{font-size:18px!important;letter-spacing:.04em!important}}
+.team{row-gap:clamp(46px,5vw,60px)!important}
+.mem h3{margin-top:14px!important}
+.mem .role{margin-top:6px!important}
+.mem:hover .mem-ov{opacity:0}
+.mem.on .mem-ov{opacity:1}
+@media(hover:hover){.mem:hover .mem-ov{opacity:1}.mem.on:hover .mem-ov{opacity:1}}
+.mem:hover .mem-img img{transform:none}
+@media(hover:hover){.mem:hover .mem-img img{transform:scale(1.05)}}
 </style>
 </head>
 <body>
