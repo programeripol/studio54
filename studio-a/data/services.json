@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "name": "Šišanje - žensko",
+      "dur": 45,
+      "price": 18,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Šišanje - muško",
+      "dur": 30,
+      "price": 11,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Šišanje - djeca do 12 g.",
+      "dur": 30,
+      "price": 9,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Pranje i feniranje",
+      "dur": 40,
+      "price": 14,
+      "cat": "sisanje"
+    },
+    {
+      "name": "Bojanje - cijela dužina",
+      "dur": 120,
+      "price": 40,
+      "cat": "boja"
+    },
+    {
+      "name": "Bojanje izrasta",
+      "dur": 75,
+      "price": 30,
+      "cat": "boja"
+    },
+    {
+      "name": "Posvjetljivanje / pramenovi",
+      "dur": 150,
+      "price": 60,
+      "cat": "boja"
+    },
+    {
+      "name": "Toniranje",
+      "dur": 45,
+      "price": 20,
+      "cat": "boja"
+    },
+    {
+      "name": "Tretman i maska za kosu",
+      "dur": 30,
+      "price": 15,
+      "cat": "njega"
+    },
+    {
+      "name": "Masaža vlasišta",
+      "dur": 20,
+      "price": 10,
+      "cat": "njega"
+    },
+    {
+      "name": "Konzultacija za boju",
+      "dur": 20,
+      "price": 0,
+      "cat": "njega"
+    }
+  ]
+}

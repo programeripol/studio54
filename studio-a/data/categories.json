@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "sisanje",
+      "label": "Šišanje i feniranje"
+    },
+    {
+      "id": "boja",
+      "label": "Bojanje i posvjetljivanje"
+    },
+    {
+      "id": "njega",
+      "label": "Njega i tretmani"
+    }
+  ]
+}
