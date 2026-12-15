@@ -1122,6 +1122,15 @@ html.hs .hdr.stuck{background:rgba(11,11,11,.86)}
 @media (max-width:999px){.hs-p{padding:72px 0 88px}.hs-p.hs-hero{padding:0}}
 html.hs .hdr .nav a,html.hs .hdr .brand,html.hs .hdr:not(.stuck) .nav a,html.hs .hdr:not(.stuck) .brand{color:#f5f2ec!important}
 html.hs .hdr.stuck .hdr-cta,html.hs .hdr .hdr-cta{border-color:rgba(255,255,255,.5)!important;color:#f5f2ec!important;background:transparent}
+
+html.hs-v .hs-p{display:block;height:auto;width:auto!important;padding:0;column-width:auto;position:relative}
+html.hs-v .hs-p>.sec{padding-block:clamp(72px,10vw,150px)!important}
+html.hs-v .hs-p>.sec[style*="padding-top:0"]{padding-top:clamp(96px,12vw,150px)!important}
+html.hs-v .hs-p.hs-hero{padding:0}
+html.hs-v .hs-p img{will-change:transform}
+html.hs-v .hs-p figure,html.hs-v .hs-p .ph{overflow:hidden}
+html.hs-v .hs-p .gw{will-change:transform}
+html.hs-v .rv{transition-property:opacity,transform}
 </style>
 </head>
 <body>
@@ -2146,6 +2155,26 @@ try{
   var secs=[].slice.call(main.children).filter(function(e){return e.tagName==='SECTION'});
   var ftr=document.querySelector('footer.ftr');
   var N=secs.length;if(N<2)return;
+  /* 15.12.2026: obican okomiti skrol, tamna tema i dinamicni scroll efekti */
+  if(!window.__HS_H){
+    var html0=document.documentElement;html0.classList.add('hs','hs-v');
+    secs.forEach(function(s,i){var p=document.createElement('div');p.className='hs-p'+(s.id==='rezervacija'?' hs-light':'')+(i===0?' hs-hero':'');s.parentNode.insertBefore(p,s);p.appendChild(s)});
+    if(ftr){var fp=document.createElement('div');fp.className='hs-p hs-light hs-foot';ftr.parentNode.insertBefore(fp,ftr);fp.appendChild(ftr)}
+    /* kaskadno otkrivanje */
+    secs.forEach(function(s){[].forEach.call(s.querySelectorAll('.rv'),function(e,k){e.style.transitionDelay=Math.min(k,6)*90+'ms'})});
+    var par=[].slice.call(document.querySelectorAll('.hs-p:not(.hs-hero) img')).filter(function(i){return !i.closest('#rezervacija,.hdr,footer')});
+    var big=[].slice.call(document.querySelectorAll('.gw'));
+    var heads=[].slice.call(document.querySelectorAll('.hs-p:not(.hs-hero) h2')).filter(function(h){return !h.classList.contains('rv')});
+    var tk=false;
+    function fx(){tk=false;var vh=innerHeight;
+      par.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;var p=(r.top+r.height/2-vh/2)/vh;im.style.transform='translate3d(0,'+(p*-34).toFixed(1)+'px,0) scale(1.08)'});
+      big.forEach(function(g){var r=g.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;var p=(r.top+r.height/2-vh/2)/vh;g.style.transform='translate3d('+(p*-140).toFixed(1)+'px,0,0)'});
+      heads.forEach(function(h){var r=h.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var p=Math.max(0,Math.min(1,(r.top-vh*.45)/(vh*.5)));h.style.transform='translate3d('+(p*-46).toFixed(1)+'px,0,0)'});
+    }
+    addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(fx)}},{passive:true});
+    addEventListener('load',fx);fx();
+    return;
+  }
   var html=document.documentElement;
   var wrap=document.createElement('div');wrap.id='hs-wrap';
   var stick=document.createElement('div');stick.id='hs-stick';
