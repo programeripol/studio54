@@ -1056,6 +1056,10 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
  .ct-grid>.map{height:170px!important;min-height:170px!important;border-radius:12px}
  .ct-grid .map iframe{height:170px!important;min-height:170px!important}
 }
+/* strelica: prozirno bijelo staklo kao ghost gumbi */
+.kz-top{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(23,20,18,.22)!important;color:#171412!important;overflow:visible!important}
+.kz-top:hover{background:rgba(255,255,255,.75)!important}
+.kz-top svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -1885,7 +1889,7 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
 </script>
 <script>if(/[?&]uredi\b/.test(location.search)){var s_=document.createElement('script');s_.src='uredi.js';document.body.appendChild(s_)}</script>
 
-<button type="button" class="kz-top" id="kzTop" aria-label="Natrag na vrh"><img src="img/ic/strelica-gore.webp" alt="" width="48" height="48"></button>
+<button type="button" class="kz-top" id="kzTop" aria-label="Natrag na vrh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 (function(){
   var top=document.getElementById('kzTop'),ft=document.querySelector('footer.ftr');
