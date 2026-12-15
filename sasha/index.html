@@ -1889,11 +1889,17 @@ nextBtn.addEventListener('click',()=>{
     const payload={start:t0.toISOString(),end:t1.toISOString(),staffId:B.staff==='bilo'?'any':B.staff,staffName:st?st.name:'',staffCount:Math.max(1,STAFF.length-1),color:Math.max(1,STAFF.indexOf(st))%11+1,services:B.svcs.map(x=>x.name).join(' + '),price:eur(totalPrice()),when:fmtDate(B.date)+' u '+B.time,name:document.getElementById('bName').value.trim(),phone:document.getElementById('bPhone').value.trim(),email:document.getElementById('bMail').value.trim()};
     const fin=(msg)=>{document.getElementById('doneLine').innerHTML=`${payload.services}<br>${payload.when}, ${fmtDur(totalDur())}<br><span style="opacity:.7">${msg}</span>`;B.step=5;sync();bkTop()};
     if(cu){
-      nextBtn.disabled=true;nextBtn.querySelector('span').textContent='Šaljem...';
-      fetch(cu,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(r=>r.json()).then(j=>{
-        if(j.ok){delete CALC[B.date];fin('Demo - termin je upisan u probni kalendar, a potvrda je poslana na e-mail.')}
-        else{delete CALC[B.date];B.step=2;B.time=null;sync();drawSlots();bkTop();alert('Taj termin je upravo zauzet. Odaberite drugi.')}
-      }).catch(()=>{nextBtn.disabled=false;nextBtn.querySelector('span').textContent='Potvrdi rezervaciju';alert('Slanje nije uspjelo. Pokušajte ponovno.')});
+      const lab=nextBtn.querySelector('span');nextBtn.disabled=true;lab.textContent='Šaljem...';
+      const slow=setTimeout(()=>{lab.textContent='Još malo, upisujem u kalendar...'},5000);
+      const done=()=>{clearTimeout(slow);delete CALC[B.date];fin('Demo - termin je upisan u probni kalendar, a potvrda je poslana na e-mail.')};
+      const failed=()=>{clearTimeout(slow);nextBtn.disabled=false;lab.textContent='Potvrdi rezervaciju';alert('Slanje nije uspjelo. Provjerite vezu i pokušajte ponovno.')};
+      const landed=()=>{const a=new Date(B.date+'T00:00:00'),b=new Date(a.getTime()+36*3600e3);return fetch(cu+'?from='+encodeURIComponent(a.toISOString())+'&to='+encodeURIComponent(b.toISOString())).then(r=>r.json()).then(j=>(j.busy||[]).some(x=>Math.abs(x.s-t0.getTime())<60000))};
+      const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),30000);
+      fetch(cu,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal}).then(r=>r.json()).then(j=>{
+        clearTimeout(tmo);
+        if(j.ok){done()}
+        else{clearTimeout(slow);delete CALC[B.date];B.step=2;B.time=null;sync();drawSlots();bkTop();alert('Taj termin je upravo zauzet. Odaberite drugi.')}
+      }).catch(()=>{clearTimeout(tmo);landed().then(ok=>ok?done():failed()).catch(failed)});
       return;
     }
     const bm=(INFO&&INFO.booking_mail)||'';
