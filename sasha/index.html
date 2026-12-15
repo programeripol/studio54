@@ -1040,6 +1040,17 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
  .tabs::-webkit-scrollbar{display:none}
  .tabs .tab{flex:0 0 auto!important;width:auto!important;min-height:44px!important;padding:0 20px!important;white-space:nowrap;border-radius:100px!important;scroll-snap-align:start;font-size:12px!important;letter-spacing:.08em!important}
 }
+/* meni po redoslijedu stranice; strelica iznad telefona; karta ispod adrese */
+.mobmenu a{font-size:clamp(25px,7vw,34px)!important;padding:5px 0!important}
+@media(max-width:999px){.kz-top{bottom:84px!important;right:14px!important}}
+@media(max-width:939px){
+ .ct-grid{display:flex!important;flex-direction:column;gap:24px!important}
+ .ct-list{display:contents!important}
+ .ct-list>.ct-i:first-child{order:1}
+ .ct-grid>.map{order:2;height:260px;min-height:260px}
+ .ct-list>.ct-i:not(:first-child){order:3}
+ .ct-grid .map iframe{min-height:260px}
+}
 </style>
 </head>
 <body>
@@ -1068,8 +1079,10 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
   <a href="#usluge">Usluge</a>
   <a href="#cjenik">Cjenik</a>
   <a href="#tim">Tim</a>
-  <a href="#recenzije">Recenzije</a>
   <a href="#rezervacija">Rezervacija</a>
+  <a href="#recenzije">Recenzije</a>
+  <a href="#galerija">Galerija</a>
+  <a href="#pitanja">Pitanja</a>
   <a href="#kontakt">Kontakt</a>
   <div class="mm-foot">
     <span>Dalmatinska 11, Zagreb</span>
@@ -1293,7 +1306,7 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
 </section>
 
 <!-- GALLERY -->
-<section class="sec" style="padding-top:0">
+<section class="sec" id="galerija" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head split">
       <div>
@@ -1873,7 +1886,7 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
   var top=document.getElementById('kzTop'),ft=document.querySelector('footer.ftr');
   if(top&&ft){
     top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
-    if('IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('on',e[0].isIntersecting)},{threshold:0}).observe(ft)}
+    var bd=document.querySelector('.band')||ft;function tp(){top.classList.toggle('on',bd.getBoundingClientRect().top<innerHeight*.75)}addEventListener('scroll',tp,{passive:true});tp();
   }
   /* mobitel: tekst najmanje 16 px, uppercase oznake najmanje 13 px */
   var mq=window.matchMedia('(max-width:860px)'),busy=false,timer=null;
