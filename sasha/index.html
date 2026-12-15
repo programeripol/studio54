@@ -1093,14 +1093,18 @@ html.hs body{background:#0b0b0b}
 #hs-wrap{position:relative}
 #hs-stick{position:sticky;top:0;height:100vh;height:100dvh;overflow:clip}
 #hs-track{display:flex;height:100%;will-change:transform}
-.hs-p{flex:0 0 auto;height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;
+.hs-p{flex:0 0 auto;height:100%;box-sizing:border-box;padding:88px 0 28px;column-width:var(--hsW,100vw);column-gap:0;column-fill:auto;position:relative;
   --ink:#f5f2ec;--ink-2:#cbc6bd;--ink-3:#8f8a82;--cream:#0b0b0b;--sand:#141414;--sand-2:#1d1d1d;--gold:#f5f2ec;--gold-lt:#5c5851;--gold-glow:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);--line-lt:rgba(255,255,255,.08);--white:#0b0b0b;
   background:#0b0b0b;color:var(--ink)}
-.hs-p::-webkit-scrollbar{display:none}
-.hs-p>.sec,.hs-p>.hx{min-height:100%}
+.hs-p.hs-hero{padding:0;column-width:auto}
+.hs-p.hs-single{column-width:auto}
 .hs-p>.hx{height:100%;min-height:0}
+.hs-p>.sec{padding-block:0!important;background:transparent}
+.hs-p :is(h1,h2,h3){break-after:avoid}
+.hs-p :is(li,details,.faq-i,figure,a,button,p,tr,label,blockquote,.opt,.card,.gal a,.tmcard,.rv-card){break-inside:avoid}
+#hs-stick{touch-action:pan-y pinch-zoom}
 .hs-p.hs-light{--ink:#111111;--ink-2:#444444;--ink-3:#7A7A7A;--cream:#FFFFFF;--sand:#F3F3F3;--sand-2:#E3E3E3;--gold:#111111;--gold-lt:#B9B9B9;--gold-glow:rgba(17,17,17,.08);--line:rgba(17,17,17,.14);--line-lt:rgba(17,17,17,.07);--white:#fff;background:#f3f3f3;color:#111}
-html.hs .hs-p .sec{background:transparent;padding-top:max(96px,12vh)}
+html.hs .hs-p .sec{background:transparent}
 html.hs .hs-p.hs-light .sec{background:#f3f3f3}
 html.hs .hs-p .hx{background:#0b0b0b}
 html.hs .hx-big,html.hs .hx-h1,html.hs .hx-lbl,html.hs .hx-lbl b,html.hs .hx-num,html.hs .hx-num b,html.hs .hx-cap{color:#f5f2ec}
@@ -1115,10 +1119,9 @@ html.hs .hs-p .ftr{margin-top:0}
 #hs-prog{position:fixed;left:0;bottom:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:#f5f2ec;z-index:90;pointer-events:none}
 html.hs .hdr{--ink:#f5f2ec;--cream:#0b0b0b;--line:rgba(255,255,255,.18)}
 html.hs .hdr.stuck{background:rgba(11,11,11,.86)}
-@media (max-width:999px){.hs-p{padding-bottom:84px}}
+@media (max-width:999px){.hs-p{padding:72px 0 88px}.hs-p.hs-hero{padding:0}}
 html.hs .hdr .nav a,html.hs .hdr .brand,html.hs .hdr:not(.stuck) .nav a,html.hs .hdr:not(.stuck) .brand{color:#f5f2ec!important}
 html.hs .hdr.stuck .hdr-cta,html.hs .hdr .hdr-cta{border-color:rgba(255,255,255,.5)!important;color:#f5f2ec!important;background:transparent}
-html.hs .hs-p .sec[style*="padding-top:0"]{padding-top:max(96px,12vh)!important}
 </style>
 </head>
 <body>
@@ -2134,7 +2137,7 @@ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}
 </script>
 <script>document.getElementById('ptabs')&&document.getElementById('ptabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;setTimeout(function(){var s=document.querySelector('#ptabs .tab[aria-selected="true"]')||t;try{s.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}},60)});</script>
 <script>
-/* 15.12.2026: vodoravni skrol. Sekcije su ploče u jednoj traci; okomiti skrol pomiče traku ulijevo. */
+/* 15.12.2026: vodoravni skrol. Svaka sekcija je ploča; sadržaj koji ne stane u ekran teče u sljedeći stupac (ekran) udesno. Okomiti i vodoravni skrol pomiču traku. */
 (function(){
 try{
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -2148,51 +2151,79 @@ try{
   var stick=document.createElement('div');stick.id='hs-stick';
   var track=document.createElement('div');track.id='hs-track';
   main.parentNode.insertBefore(wrap,main);wrap.appendChild(stick);stick.appendChild(track);
-  var map={};
+  var map={},panels=[];
   secs.forEach(function(s,i){
-    var p=document.createElement('div');p.className='hs-p'+(s.id==='rezervacija'?' hs-light':'');
-    p.appendChild(s);track.appendChild(p);
+    var p=document.createElement('div');p.className='hs-p'+(s.id==='rezervacija'?' hs-light hs-single':'')+(i===0?' hs-hero':'');
+    p.appendChild(s);track.appendChild(p);panels.push(p);
     if(s.id)map[s.id]=i;
     if(i===0)map.top=0;
   });
-  if(ftr)track.lastChild.appendChild(ftr);
-  track.style.width=(N*100)+'%';
-  [].forEach.call(track.children,function(p){p.style.width=(100/N)+'%'});
+  if(ftr){var fp=document.createElement('div');fp.className='hs-p hs-light hs-foot';fp.appendChild(ftr);track.appendChild(fp);panels.push(fp);map.footer=panels.length-1}
   var prog=document.createElement('div');prog.id='hs-prog';document.body.appendChild(prog);
   html.classList.add('hs');
-  var H=0,STEP=0,cur=0,run=false;
-  function metrics(){H=innerHeight;STEP=H*.85;wrap.style.height=(H+(N-1)*STEP)+'px'}
+  var W=0,H=0,S=panels.length,STEP=0,cur=0,run=false,starts=[],cols=[];
+  function measure(){
+    W=stick.clientWidth;H=stick.clientHeight;
+    wrap.style.setProperty('--hsW',W+'px');
+    var st=0;
+    panels.forEach(function(p,i){
+      p.style.width=W+'px';
+      var c=1;
+      if(!p.classList.contains('hs-single')&&!p.classList.contains('hs-hero')){c=Math.max(1,Math.ceil((p.scrollWidth-3)/W))}
+      p.style.width=(c*W)+'px';cols[i]=c;starts[i]=st;st+=c;
+    });
+    S=st;track.style.width=(S*W)+'px';
+    STEP=H*.75;wrap.style.height=(H+(S-1)*STEP)+'px';
+  }
   function topOf(){return wrap.getBoundingClientRect().top+scrollY}
-  function tgt(){var p=(scrollY-topOf())/((N-1)*STEP);return p<0?0:p>1?1:p}
-  function draw(){track.style.transform='translate3d('+(-(cur*(N-1)/N)*100)+'%,0,0)';prog.style.transform='scaleX('+cur+')'}
-  function frame(){var t=tgt();cur+=(t-cur)*.16;if(Math.abs(t-cur)<.0004){cur=t;run=false}draw();if(run)requestAnimationFrame(frame)}
+  function tgt(){var p=(scrollY-topOf())/STEP;return p<0?0:p>S-1?S-1:p}
+  function draw(){track.style.transform='translate3d('+(-cur*W)+'px,0,0)';prog.style.transform='scaleX('+(S>1?cur/(S-1):0)+')'}
+  function frame(){var t=tgt();cur+=(t-cur)*.16;if(Math.abs(t-cur)<.003){cur=t;run=false}draw();if(run)requestAnimationFrame(frame)}
   function kick(){if(!run){run=true;requestAnimationFrame(frame)}}
-  metrics();cur=tgt();draw();
+  var mt=null;
+  function remeasure(){var p=S>1?cur/(S-1):0;measure();scrollTo(0,topOf()+Math.min(cur,S-1)*STEP);cur=tgt();draw()}
+  function later(ms){clearTimeout(mt);mt=setTimeout(function(){var c=cur;measure();cur=Math.min(c,S-1);draw();var y=topOf()+cur*STEP;if(Math.abs(scrollY-y)>2)scrollTo(0,y)},ms)}
+  measure();cur=tgt();draw();
   addEventListener('scroll',kick,{passive:true});
-  var rt;addEventListener('resize',function(){var p=tgt();clearTimeout(rt);rt=setTimeout(function(){metrics();scrollTo(0,topOf()+p*(N-1)*STEP);cur=tgt();draw()},120)});
+  addEventListener('resize',function(){later(150)});
+  addEventListener('load',function(){later(50);later(600)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){later(50)});
+  document.addEventListener('toggle',function(){later(80)},true);
+  document.addEventListener('click',function(){later(120);setTimeout(function(){later(10)},500)},true);
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(){later(120)});panels.forEach(function(p){[].forEach.call(p.children,function(c){ro.observe(c)})})}
   function go(id,smooth){
     var i=map[id];if(i==null)return false;
-    var p=track.children[i];if(p)p.scrollTop=0;
-    scrollTo({top:topOf()+i*STEP,behavior:smooth===false?'auto':'smooth'});return true;
+    scrollTo({top:topOf()+starts[i]*STEP,behavior:smooth===false?'auto':'smooth'});return true;
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
     var h=a.getAttribute('href');var id=h==='#'?'top':h.slice(1);
     if(id in map){e.preventDefault();go(id,true)}
   },true);
-  if(location.hash&&map[location.hash.slice(1)]!=null){setTimeout(function(){go(location.hash.slice(1),false)},60)}
-  window.addEventListener('load',function(){metrics();cur=tgt();draw()});
+  /* vodoravno povlačenje (trackpad, miš, prst) pomiče stranicu isto kao okomito */
+  addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&e.deltaX){e.preventDefault();scrollBy(0,e.deltaX*(STEP/W)*1.4)}
+  },{passive:false});
+  var tx=0,ty=0,hz=false,dec=false;
+  stick.addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clientX;ty=t.clientY;hz=false;dec=false},{passive:true});
+  stick.addEventListener('touchmove',function(e){
+    var t=e.touches[0],dx=tx-t.clientX,dy=ty-t.clientY;
+    if(!dec&&(Math.abs(dx)>8||Math.abs(dy)>8)){dec=true;hz=Math.abs(dx)>Math.abs(dy)}
+    if(hz){e.preventDefault();scrollBy(0,dx*(STEP/W)*1.15);tx=t.clientX;ty=t.clientY}
+  },{passive:false});
+  if(location.hash&&map[location.hash.slice(1)]!=null){setTimeout(function(){go(location.hash.slice(1),false)},80)}
   var _sv=Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView=function(o){
     var p=this.closest&&this.closest('.hs-p');
     if(!p)return _sv.apply(this,arguments);
-    var top=this.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-84;
-    p.scrollTo({top:Math.max(0,top),behavior:(o&&o.behavior)||'auto'});
+    var sc=this.closest('.bk,.bk-main,[data-hs-scroll]');
+    return;
   };
-  window.__hs={go:go,map:map,N:N};
+  window.__hs={go:go,map:map,N:N,get S(){return S},starts:starts,cols:cols,measure:measure};
 }catch(err){console.warn('hs',err)}
 })();
 </script>
+
 
 </body>
 </html>
