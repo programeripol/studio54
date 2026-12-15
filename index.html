@@ -977,6 +977,12 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
 @media(hover:hover){.mem:hover .mem-ov{opacity:1}.mem.on:hover .mem-ov{opacity:1}}
 .mem:hover .mem-img img{transform:none}
 @media(hover:hover){.mem:hover .mem-img img{transform:scale(1.05)}}
+/* POKUS: kategorije cjenika kao horizontalni scroll (za povratak na 2x2 mrezu obrisati ovaj blok) */
+@media(max-width:620px){
+ .tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;margin-inline:calc(-1*var(--pad));padding:2px var(--pad) 6px;margin-bottom:22px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs .tab{flex:0 0 auto!important;width:auto!important;min-height:44px!important;padding:0 20px!important;white-space:nowrap;border-radius:100px!important;scroll-snap-align:start;font-size:12px!important;letter-spacing:.08em!important}
+}
 </style>
 </head>
 <body>
@@ -1849,5 +1855,6 @@ window.__s54ready=true;document.dispatchEvent(new Event('s54ready'));
   new MutationObserver(function(){if(!busy)later()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>document.getElementById('ptabs')&&document.getElementById('ptabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;setTimeout(function(){var s=document.querySelector('#ptabs .tab[aria-selected="true"]')||t;try{s.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}catch(_){}},60)});</script>
 </body>
 </html>
