@@ -995,6 +995,11 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
  .ct-grid .map iframe{min-height:260px}
 }
 .map{filter:grayscale(.15) sepia(.7) saturate(.85) contrast(.95) brightness(.98)!important}
+/* karta na mobitelu: niski pravokutnik */
+@media(max-width:939px){
+ .ct-grid>.map{height:170px!important;min-height:170px!important;border-radius:12px}
+ .ct-grid .map iframe{height:170px!important;min-height:170px!important}
+}
 </style>
 </head>
 <body>
