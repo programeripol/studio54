@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "name": "Saša Pušenjak",
+      "role": "Vlasnik i frizer",
+      "img": "img/sasa.webp",
+      "bio": "Vlasnik salona Sasha u Dalmatinskoj 11. (Opis zamijeniti pravim kad ga salon pošalje.)",
+      "tags": []
+    },
+    {
       "name": "Goga",
       "role": "Frizerka",
       "img": "img/goga.webp",
