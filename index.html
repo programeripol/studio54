@@ -1012,6 +1012,7 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
 /* mobitel: koraci klikabilni + sažetak odabira ispod koraka; blaža animacija ulaska */
 .bk-mini{display:none}.bk-mini.empty{display:none!important}
 .step.go{cursor:pointer}
+.steps .step{padding-bottom:0!important;margin:0!important}
 @media(max-width:899px){
   .bk-mini{display:block;margin:-18px 0 22px;padding:10px 14px;height:96px;box-sizing:border-box;border-radius:10px;background:var(--cream);border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink-2)}
   .bk-mini b{font-weight:500;color:var(--ink)}
@@ -1801,12 +1802,12 @@ function sync(){
   window.renderMini=function(){
     if(B.step>maxV)maxV=B.step;
     steps.forEach((s,i)=>s.classList.toggle('go',i!==B.step&&B.step<5&&reach(i)));
-    const st=STAFF.find(x=>x.id===B.staff), no='<div class="no">Još nije odabrano</div>';
+    const st=STAFF.find(x=>x.id===B.staff), no='<div class="no">&nbsp;</div>';
     const a=B.svcs.length?'<div><b>'+(B.svcs.length===1?B.svcs[0].name:B.svcs.length+' usluge')+'</b>, '+eur(totalPrice())+'</div>':no;
     const b=(maxV>1&&st)?'<div><b>'+st.name+'</b></div>':no;
     let c=no; if(B.date&&B.time&&maxV>2){const d=new Date(B.date+'T00:00:00');c='<div><b>'+d.getDate()+'.'+(d.getMonth()+1)+'.</b> u '+B.time+'</div>'}
     mini.innerHTML=a+b+c;
-    mini.classList.toggle('empty',B.step===5);
+    mini.classList.toggle('empty',B.step===5||!B.svcs.length);
   };
   steps.forEach((s,i)=>{
     s.setAttribute('role','button');s.tabIndex=0;
