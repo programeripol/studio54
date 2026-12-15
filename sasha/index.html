@@ -1065,6 +1065,18 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
 .cat-h{background:transparent!important;padding:0 2px!important;min-height:52px!important;border-bottom:1px solid var(--line)!important}
 .cat-b{padding:12px 0 6px!important}
 @media(max-width:999px){footer.ftr{padding-bottom:104px!important}}
+/* mobitel: koraci klikabilni + sažetak odabira ispod koraka; blaža animacija ulaska */
+.bk-mini{display:none}
+.step.done{cursor:pointer}
+@media(max-width:899px){
+  .bk-mini{display:block;margin:-18px 0 22px;padding:11px 14px;border-radius:10px;background:var(--cream);border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink-2)}
+  .bk-mini b{font-weight:500;color:var(--ink)}
+  .bk-mini .sep{color:var(--gold);margin:0 5px}
+  .bk-mini.empty{display:none}
+  .step.done{color:var(--ink)!important;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1.5px}
+  .rv{transform:translateY(18px)!important;transition-duration:.7s!important}
+  .rv.in{transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1816,6 +1828,29 @@ function sync(){
   if(B.step===2){drawCal();drawSlots()}
   renderSide();
 }
+
+/* koraci klikabilni (samo natrag) + mobilni sažetak */
+(function(){
+  const box=document.getElementById('steps'); if(!box)return;
+  const mini=document.createElement('div'); mini.className='bk-mini empty'; mini.id='bkMini'; mini.setAttribute('aria-live','polite');
+  box.insertAdjacentElement('afterend',mini);
+  window.renderMini=function(){
+    const st=STAFF.find(x=>x.id===B.staff), p=[];
+    if(B.svcs.length)p.push('<b>'+(B.svcs.length===1?B.svcs[0].name:B.svcs.length+' usluge')+'</b>, '+eur(totalPrice()));
+    if(B.step>1&&st)p.push('<b>'+st.name+'</b>');
+    if(B.date&&B.time&&B.step>2){const d=new Date(B.date+'T00:00:00');p.push('<b>'+d.getDate()+'.'+(d.getMonth()+1)+'.</b> u '+B.time)}
+    mini.innerHTML=p.join('<span class="sep">·</span>');
+    mini.classList.toggle('empty',!p.length||B.step===5);
+  };
+  steps.forEach((s,i)=>{
+    s.setAttribute('role','button');s.tabIndex=0;
+    const go=()=>{if(B.step===5||i>=B.step)return;B.step=i;sync();bkTop()};
+    s.addEventListener('click',go);
+    s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+  const _rs=renderSide; renderSide=function(){_rs();window.renderMini()};
+  window.renderMini();
+})();
 function fmtDate(s){const d=new Date(s+'T00:00:00');
   return `${['Nedjelja','Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'][d.getDay()]}, ${d.getDate()}. ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}.`}
 function buildSummary(){
