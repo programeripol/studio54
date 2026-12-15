@@ -1005,6 +1005,13 @@ body.menu-open{overflow:hidden}
 .gal a,.gal img{filter:grayscale(1) contrast(1.06);transition:transform .8s var(--ease),filter .6s}
 .gal a:hover img{transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}}
+/* burger: 3 crtice, bez okvira */
+.burger{border:0!important;border-radius:0!important;background:transparent!important;gap:5px;width:44px;height:44px}
+.burger i{width:24px!important;height:2px!important;border-radius:2px}
+.burger i:nth-child(2){transition:.3s var(--ease)}
+body.menu-open .burger i:first-child{transform:translateY(7px) rotate(45deg)!important}
+body.menu-open .burger i:nth-child(2){opacity:0;transform:scaleX(0)}
+body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!important}
 </style>
 </head>
 <body>
@@ -1024,7 +1031,7 @@ body.menu-open{overflow:hidden}
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a href="#rezervacija" class="btn hdr-cta"><span>Rezerviraj</span></a>
-    <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false"><i></i><i></i></button>
+    <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 
