@@ -3116,7 +3116,7 @@ img[src^="data:image/gif"]{display:none}
     </div>
     <div class="tabs rv" role="tablist" id="ptabs"><!--PTABS--></div>
     <div id="ppanels" class="rv" data-d="1"><!--PPANELS--></div>
-    <p class="pnote rv" data-e="info.0.pnote">Cijene i trajanja kao u online rezervaciji salona (Buker, 16. 12. 2026.), frizerske usluge prema cjeniku važećem od 17. 11. 2026. Iznosi su u eurima.</p>
+    
   </div>
 </section>
 
@@ -3245,7 +3245,7 @@ img[src^="data:image/gif"]{display:none}
       <div class="tst-side">
         
         <div class="tst-score"><span data-e="info.0.score">Buker</span><small data-e="info.0.score_l">Recenzije gostiju</small></div>
-        <p style="color:var(--ink-2);font-size:15px;margin:0">Recenzije su preuzete s Buker profila salona.</p>
+        
       </div>
       <div class="tst-main">
         <button class="tst-arrow" id="tPrev" aria-label="Prethodna"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -4004,11 +4004,11 @@ function sync(){
     if(B.step>maxV)maxV=B.step;
     steps.forEach((s,i)=>s.classList.toggle('go',i!==B.step&&B.step<5&&reach(i)));
     const st=STAFF.find(x=>x.id===B.staff), no='<div class="no">&nbsp;</div>';
-    const a=B.svcs.length?'<div><b>'+(B.svcs.length===1?B.svcs[0].name:B.svcs.length+' usluge')+'</b>, '+eur(totalPrice())+'</div>':no;
+    const a=B.svcs.length?'<div><b>'+(B.svcs.length===1?B.svcs[0].name:B.svcs.length+' usluge')+'</b>, '+eur(totalPrice())+'</div>':'<div class="no">Odaberite jednu ili više usluga</div>';
     const b=(maxV>1&&st)?'<div><b>'+st.name+'</b></div>':no;
     let c=no; if(B.date&&B.time&&maxV>2){const d=new Date(B.date+'T00:00:00');c='<div><b>'+d.getDate()+'.'+(d.getMonth()+1)+'.</b> u '+B.time+'</div>'}
     mini.innerHTML=a+b+c;
-    mini.classList.toggle('empty',B.step===5||!B.svcs.length);
+    mini.classList.toggle('empty',B.step===5);
   };
   steps.forEach((s,i)=>{
     s.setAttribute('role','button');s.tabIndex=0;
