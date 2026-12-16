@@ -3,7 +3,7 @@
     {
       "name": "Ines",
       "role": "Pedikura i tretmani stopala",
-      "img": "",
+      "img": "img/tim-1.webp",
       "bio": "Medicinska pedikura, ozon, paljenje bradavica i refleksoterapija.",
       "tags": [
         "Medicinska pedikura",
@@ -14,7 +14,7 @@
     {
       "name": "Martina",
       "role": "Pedikura i depilacija",
-      "img": "",
+      "img": "img/tim-2.webp",
       "bio": "Trajni lak za nokte na nogama, medicinska pedikura i depilacija šećernom pastom.",
       "tags": [
         "Trajni lak nogu",
@@ -25,7 +25,7 @@
     {
       "name": "Paula",
       "role": "Nokti i pedikura",
-      "img": "",
+      "img": "img/tim-3.webp",
       "bio": "Gel nokti, trajni lak i estetska pedikura.",
       "tags": [
         "Gel",
@@ -36,7 +36,7 @@
     {
       "name": "Viktorija",
       "role": "Njega lica i tijela",
-      "img": "",
+      "img": "img/tim-4.webp",
       "bio": "Masaža, depilacija voskom, mikrodermoabrazija, hydrafacial, pedikura, lash lift i oblikovanje obrva.",
       "tags": [
         "Masaža",
@@ -47,7 +47,7 @@
     {
       "name": "Ivana",
       "role": "Njega lica i tijela",
-      "img": "",
+      "img": "img/tim-5.webp",
       "bio": "Čišćenje i masaža lica, dermapen, limfna drenaža, tesla, masaža tijela, lash lift i brow lift.",
       "tags": [
         "Čišćenje lica",
@@ -58,7 +58,7 @@
     {
       "name": "Ksenija",
       "role": "Tretmani lica i tijela",
-      "img": "",
+      "img": "img/tim-6.webp",
       "bio": "Tretmani lica, kriopoliza, depilacija voskom, tesla i kolagen niti.",
       "tags": [
         "Tretmani lica",
@@ -69,7 +69,7 @@
     {
       "name": "Andrela",
       "role": "Trepavice i obrve",
-      "img": "",
+      "img": "img/tim-7.webp",
       "bio": "Lash lift, brow lift, čupanje obrva koncem, kana, kriopoliza i depilacija šećernom pastom.",
       "tags": [
         "Lash lift",
@@ -80,7 +80,7 @@
     {
       "name": "Tea",
       "role": "Ugradnja trepavica",
-      "img": "",
+      "img": "img/tim-8.webp",
       "bio": "Ugradnja trepavica 1na1, 3D i 6D uz led lampu.",
       "tags": [
         "1na1",
@@ -91,7 +91,7 @@
     {
       "name": "Sanja",
       "role": "Frizerka",
-      "img": "",
+      "img": "img/tim-9.webp",
       "bio": "Šišanje, pramenovi, balayage, bojanje i frizure.",
       "tags": [
         "Šišanje",
