@@ -2282,7 +2282,7 @@ body{overscroll-behavior-y:none}
 :root{
   --ink:#111111; --ink-2:#3A3A3A; --ink-3:#6B6B6B;
   --cream:#FFFFFF; --sand:#F5F5F3; --sand-2:#E5E5E1;
-  --gold:#C9A23E; --gold-lt:#E2C36A; --gold-glow:rgba(201,162,62,.13);
+  --gold:#B38E4A; --gold-lt:#D2B574; --gold-glow:rgba(179,142,74,.13);
   --line:rgba(17,17,17,.14); --line-lt:rgba(17,17,17,.07);
   --white:#fff;
   --ff-d:'DM Serif Text',Georgia,'Times New Roman',serif;
@@ -2539,7 +2539,7 @@ body.menu-open{overflow:hidden}
 .opt[aria-pressed="true"] .tick{background:var(--gold);border-color:var(--gold)}
 .opt[aria-pressed="true"] .tick svg{opacity:1;transform:none}
 .svc-total{position:sticky;bottom:0;margin-top:18px;display:none;align-items:center;justify-content:space-between;
-  gap:16px;padding:15px 19px;background:rgba(201,162,62,.16);border:1px solid var(--gold-lt);
+  gap:16px;padding:15px 19px;background:rgba(179,142,74,.16);border:1px solid var(--gold-lt);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .svc-total.on{display:flex;animation:fade .35s var(--ease)}
 .svc-total .meta{font-size:13px;letter-spacing:.04em;color:rgba(255,255,255,.8)}
@@ -2550,7 +2550,7 @@ body.menu-open{overflow:hidden}
 .summary .svc-line b{color:var(--cream);font-weight:300}
 @media(max-width:600px){.svc-total{padding:13px 15px}.svc-total .sum{font-size:20px}.svc-total .meta{font-size:12px}}
 .opt:hover{border-color:rgba(255,255,255,.42)}
-.opt[aria-pressed="true"]{border-color:var(--gold-lt);background:rgba(201,162,62,.13)}
+.opt[aria-pressed="true"]{border-color:var(--gold-lt);background:rgba(179,142,74,.13)}
 .opt .t{font-size:15px;display:block}
 .opt .m{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;letter-spacing:.05em;display:block}
 .optgrp{grid-column:1/-1;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold-lt);
@@ -2976,7 +2976,7 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
 /* Manuela: identitet (zlatna, crvena, tamno smeđa, krem), baza Studio 54 */
 img[src^="data:image/gif"]{display:none}
 .mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#2e2e2e 0%,rgba(46,46,46,0) 60%),linear-gradient(165deg,#0d0d0d 0%,#111111 55%,#0d0d0d 100%)}
-.mn-M{position:absolute;right:-3vw;top:50%;transform:translateY(-52%);font-family:var(--ff-d);font-size:clamp(420px,66vw,900px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(226,195,106,.32);pointer-events:none;user-select:none}
+.mn-M{position:absolute;right:-3vw;top:50%;transform:translateY(-52%);font-family:var(--ff-d);font-size:clamp(420px,66vw,900px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(210,181,116,.32);pointer-events:none;user-select:none}
 .hero h1 em{color:var(--gold-lt)}
 .hero-act .btn:not(.lt){background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .mq-i{width:26px!important;height:26px!important;object-fit:contain}
@@ -2995,15 +2995,31 @@ img[src^="data:image/gif"]{display:none}
 .tabs,.svc-tabs{overflow-x:auto}
 
 /* mix: svijetle sekcije bijele s crnim tekstom i zlatom, tamne plohe smede */
-.marq,.ftr,.band,.kz-top,.mcta a,.btn,.bk-nav .btn,.days .day.sel,.days .day.sel:hover,.slots .slot[aria-pressed="true"],.slots .slot[aria-pressed="true"]:hover,.opt[aria-pressed="true"] .tick,.soc a:hover,.ig-big:hover{background:#39261F}
-.days .day.sel,.slots .slot[aria-pressed="true"],.opt[aria-pressed="true"] .tick,.bk-nav .btn,.btn,.soc a:hover{border-color:#39261F}
+.marq,.ftr,.band,.kz-top,.mcta a,.btn,.bk-nav .btn,.days .day.sel,.days .day.sel:hover,.slots .slot[aria-pressed="true"],.slots .slot[aria-pressed="true"]:hover,.opt[aria-pressed="true"] .tick,.soc a:hover,.ig-big:hover{background:#1F1D1B}
+.days .day.sel,.slots .slot[aria-pressed="true"],.opt[aria-pressed="true"] .tick,.bk-nav .btn,.btn,.soc a:hover{border-color:#1F1D1B}
 .btn.ghost{background:transparent}
-.mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#6b4a38 0%,rgba(107,74,56,0) 60%),linear-gradient(165deg,#2b1c16 0%,#39261F 55%,#2b1c16 100%)}
+.mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#3a3732 0%,rgba(107,74,56,0) 60%),linear-gradient(165deg,#141312 0%,#1F1D1B 55%,#141312 100%)}
 .tabs{scroll-snap-type:none!important;scroll-padding-inline:20px}
+.sg{font-family:var(--ff-d);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:26px 2px 10px;display:flex;align-items:center;gap:12px}
+.sg::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.35}
+.sg-p{margin:22px 0 4px}
 /* hero se spusta u boju trake */
-.hero{background:#39261F!important;min-height:100svh!important}
-.hero::after{background:linear-gradient(180deg,rgba(57,38,31,.7) 0%,rgba(57,38,31,.12) 32%,rgba(57,38,31,.5) 64%,#39261F 100%)!important}
-@media(min-width:760px){.hero::before{background:radial-gradient(125% 88% at 0% 100%,rgba(57,38,31,.93) 0%,rgba(57,38,31,.7) 30%,rgba(57,38,31,.28) 55%,rgba(57,38,31,0) 76%)!important}}
+.hero{background:#1F1D1B!important;min-height:100svh!important}
+.hero::after{background:linear-gradient(180deg,rgba(31,29,27,.7) 0%,rgba(31,29,27,.12) 32%,rgba(31,29,27,.5) 64%,#1F1D1B 100%)!important}
+@media(min-width:760px){.hero::before{background:radial-gradient(125% 88% at 0% 100%,rgba(31,29,27,.93) 0%,rgba(31,29,27,.7) 30%,rgba(31,29,27,.28) 55%,rgba(31,29,27,0) 76%)!important}}
+
+/* tapeta: topla kamena bijela, crna tinta, zlatni potez kista */
+:root{--cream:#F6F4F0;--sand:#EBE8E2;--sand-2:#DDD9D1;--gold:#B38E4A;--gold-lt:#D2B574;--gold-glow:rgba(179,142,74,.14);--line:rgba(17,17,17,.15)}
+body{background:#F6F4F0}
+.serif-i{background:url(img/kist.svg) no-repeat 0 94%/100% .42em;padding:0 .1em .12em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero h1 em{background-size:100% .36em}
+.sec{position:relative}
+#o-nama{overflow:hidden}
+#o-nama::after{content:"";position:absolute;right:-22%;top:auto;bottom:-3%;width:min(110vw,720px);aspect-ratio:900/320;background:url(img/skrib.svg) no-repeat center/contain;opacity:.055;pointer-events:none;z-index:0;transform:rotate(-8deg)}
+#o-nama>*{position:relative;z-index:1}
+.band img,.band .mn-ph{display:block!important;opacity:.5!important;filter:grayscale(.15)}
+.band::after{background:rgba(31,29,27,.6)!important}
+.marq{border-top:1px solid rgba(179,142,74,.45)}
 </style>
 </head>
 <body>
@@ -3211,7 +3227,7 @@ img[src^="data:image/gif"]{display:none}
           <div class="f full" id="f-mail"><label for="bMail">E-mail *</label><input id="bMail" type="email" placeholder="ana@primjer.hr" autocomplete="email"><div class="msg">Upišite ispravnu e-mail adresu.</div></div>
           <div class="f full"><label for="bNote">Napomena (nije obavezno)</label><textarea id="bNote" rows="3" placeholder="Npr. što želite postići ili o čemu da vodimo računa…"></textarea></div>
           <div class="f full" style="display:flex;gap:11px;align-items:flex-start" id="f-gdpr">
-            <input type="checkbox" id="bGdpr" style="width:17px;height:17px;margin-top:3px;flex:none;accent-color:#C9A23E">
+            <input type="checkbox" id="bGdpr" style="width:17px;height:17px;margin-top:3px;flex:none;accent-color:#B38E4A">
             <label for="bGdpr" style="letter-spacing:0;text-transform:none;font-size:13.5px;margin:0;color:rgba(255,255,255,.6)">Suglasan/na sam da salon obradi moje podatke radi rezervacije termina. *</label>
           </div>
         </div>
@@ -3303,7 +3319,7 @@ img[src^="data:image/gif"]{display:none}
 
 <!-- CTA BAND -->
 <section class="sec band">
-  <img class="mn-ph" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="900" height="500" loading="lazy">
+  <img src="img/tapeta.webp" alt="" width="1206" height="990" loading="lazy">
   <div class="wrap">
     <p class="eyebrow center" style="color:var(--gold-lt)" data-e="info.0.band_e">Provjerite prvi slobodan termin</p>
     <h2><span data-e="info.0.band_h1">Vidimo se</span> <span class="serif-i" data-e="info.0.band_h2">u salonu.</span></h2>
@@ -3734,6 +3750,9 @@ try{
     return l.length?Object.assign({},c,{p:'od '+mn(l.map(s=>s.price||0).filter(x=>x>0).concat([999]))+' €',m:mn(l.map(s=>s.dur))+'-'+mx(l.map(s=>s.dur))+' min'}):c});
 }catch(e){}
 
+const EDIT=/uredi/.test(location.search);
+const GRP=list=>{const pre=x=>{const m=x.name.match(/^([^,:]+)[,:]\s*(.+)$/);return m?[m[1].trim(),m[2].trim()]:[null,x.name]};const cnt={};list.forEach(x=>{const p=pre(x)[0];if(p)cnt[p]=(cnt[p]||0)+1});let last=null;
+  return list.map(x=>{const [p,l]=pre(x);if(!EDIT&&p&&cnt[p]>1){const first=p!==last;last=p;return {s:x,head:first?p:null,label:l.charAt(0).toUpperCase()+l.slice(1)}}last=null;return {s:x,head:null,label:x.name}})};
 /* ---------- RENDER STATIC ---------- */
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -3756,9 +3775,9 @@ document.getElementById('ptabs').innerHTML = CATS.map((c,i)=>
   `<button class="tab" role="tab" aria-selected="${i===0}" data-cat="${c.id}">${c.label}</button>`).join('');
 document.getElementById('ppanels').innerHTML = CATS.map((c,i)=>`
   <div class="plist" data-cat="${c.id}" style="display:${i===0?'grid':'none'}">
-  ${SERVICES.map((s,si)=>s.cat!==c.id?'':`
-    <div class="pr"><div><h4 data-e="services.${si}.name">${s.name}</h4><small data-e="services.${si}.dur" data-num>${s.dur} min</small></div>
-    <b data-e="services.${si}.price" data-num>${s.price===0?'Besplatno':String(s.price).replace('.',',')+' €'}</b></div>`).join('')}
+  ${(()=>{const idx=new Map(SERVICES.map((x,k)=>[x,k]));return GRP(SERVICES.filter(x=>x.cat===c.id)).map(({s,head,label})=>{const si=idx.get(s);return (head?`<div class="sg sg-p">${head}</div>`:'')+`
+    <div class="pr"><div><h4 data-e="services.${si}.name">${label}</h4><small data-e="services.${si}.dur" data-num>${s.dur} min</small></div>
+    <b data-e="services.${si}.price" data-num>${s.price===0?'Besplatno':String(s.price).replace('.',',')+' €'}</b></div>`}).join('')})()}
   </div>`).join('');
 document.getElementById('ptabs').addEventListener('click',e=>{
   const b=e.target.closest('.tab'); if(!b)return;
@@ -3832,10 +3851,10 @@ const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 document.getElementById('svcOpts').innerHTML=CATS.map((c,i)=>`
   <div class="cat${i===0?' open':''}" data-c="${c.id}">
    <button type="button" class="cat-h" aria-expanded="${i===0}"><span>${c.label}</span><span class="cn"></span>${CHEV}</button>
-   <div class="cat-b">`+SERVICES.filter(s=>s.cat===c.id).map(s=>`
+   <div class="cat-b">`+GRP(SERVICES.filter(s=>s.cat===c.id)).map(({s,head,label})=>(head?`<div class="sg">${head}</div>`:'')+`
   <button type="button" class="opt opt-multi" data-id="${s.id}" aria-pressed="false">
     <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></span>
-    <span class="lbl"><span class="t">${s.name}</span><span class="m">${s.dur} min</span></span>
+    <span class="lbl"><span class="t">${label}</span><span class="m">${s.dur} min</span></span>
     <span class="p">${s.price===0?'gratis':String(s.price).replace('.',',')+' €'}</span></button>`).join('')+'</div></div>').join('');
 
 document.getElementById('staffOpts').innerHTML=STAFF.map(s=>`
