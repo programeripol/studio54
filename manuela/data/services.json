@@ -1,57 +1,285 @@
 {
   "items": [
     {
+      "name": "Pranje kose",
+      "dur": 15,
+      "price": 3,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Pranje i sušenje kose",
+      "dur": 30,
+      "price": 12,
+      "cat": "frizerski"
+    },
+    {
       "name": "Šišanje",
+      "dur": 30,
+      "price": 14,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Šišanje vrućim škarama",
       "dur": 45,
       "price": 20,
       "cat": "frizerski"
     },
     {
-      "name": "Pramenovi",
-      "dur": 150,
-      "price": 70,
+      "name": "Frizura na ravno, kratka kosa",
+      "dur": 40,
+      "price": 12,
       "cat": "frizerski"
     },
     {
-      "name": "Balayage",
-      "dur": 180,
-      "price": 110,
+      "name": "Frizura na ravno, srednja dužina",
+      "dur": 40,
+      "price": 14,
       "cat": "frizerski"
     },
     {
-      "name": "Bojanje",
+      "name": "Frizura na ravno, duga kosa",
+      "dur": 40,
+      "price": 16,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Frizura na ravno, extra duga kosa",
+      "dur": 40,
+      "price": 18,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Svečana frizura, srednja dužina",
+      "dur": 60,
+      "price": 20,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Svečana frizura, duga kosa",
+      "dur": 60,
+      "price": 27,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Svečana frizura, extra duga kosa",
+      "dur": 60,
+      "price": 34,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Pramenovi klasični, kratka kosa",
+      "dur": 120,
+      "price": 30,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Pramenovi klasični, srednja dužina",
+      "dur": 120,
+      "price": 35,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Pramenovi klasični, duga kosa",
+      "dur": 120,
+      "price": 40,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Pramenovi klasični, extra duga kosa",
       "dur": 120,
       "price": 45,
       "cat": "frizerski"
     },
     {
-      "name": "Frizura",
-      "dur": 40,
-      "price": 25,
+      "name": "Preljev na pramenove",
+      "dur": 30,
+      "price": 13,
       "cat": "frizerski"
     },
     {
-      "name": "Čišćenje lica",
+      "name": "Balayage pramenovi (nadoplata)",
+      "dur": 30,
+      "price": 17,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Bojanje izrasta",
       "dur": 60,
-      "price": 45,
+      "price": 30,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Bojanje cijele dužine, kratka kosa",
+      "dur": 90,
+      "price": 32,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Bojanje cijele dužine, srednja dužina",
+      "dur": 90,
+      "price": 34,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Bojanje cijele dužine, duga kosa",
+      "dur": 90,
+      "price": 36,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Bojanje cijele dužine, extra duga kosa",
+      "dur": 90,
+      "price": 38,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Skidanje boje, kratka kosa",
+      "dur": 60,
+      "price": 14,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Skidanje boje, srednja dužina",
+      "dur": 60,
+      "price": 16,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Skidanje boje, duga kosa",
+      "dur": 60,
+      "price": 19,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Skidanje boje, extra duga kosa",
+      "dur": 60,
+      "price": 22,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Cocochoco, kratka kosa",
+      "dur": 150,
+      "price": 107,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Cocochoco, srednja dužina",
+      "dur": 150,
+      "price": 133,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Cocochoco, duga kosa",
+      "dur": 150,
+      "price": 160,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Cocochoco, extra duga kosa",
+      "dur": 150,
+      "price": 186,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Split Ender Pro",
+      "dur": 30,
+      "price": 34,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Hellen Seward njega kose",
+      "dur": 20,
+      "price": 10,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Piling vlasišta",
+      "dur": 20,
+      "price": 7,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Muškarci: fazoniranje",
+      "dur": 20,
+      "price": 12,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Muškarci: šišanje bez pranja",
+      "dur": 30,
+      "price": 14,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Muškarci: šišanje s pranjem",
+      "dur": 40,
+      "price": 16,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Muškarci: šišanje mašinicom",
+      "dur": 20,
+      "price": 10,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Klasično čišćenje lica",
+      "dur": 60,
+      "price": 50,
       "cat": "lice"
     },
     {
-      "name": "Masaža lica",
+      "name": "Hydrafacial basic",
+      "dur": 60,
+      "price": 113,
+      "cat": "lice"
+    },
+    {
+      "name": "Hydrafacial deluxe",
+      "dur": 75,
+      "price": 173,
+      "cat": "lice"
+    },
+    {
+      "name": "Njega lica",
+      "dur": 45,
+      "price": 30,
+      "cat": "lice"
+    },
+    {
+      "name": "Biolaser lica",
       "dur": 30,
       "price": 30,
       "cat": "lice"
     },
     {
-      "name": "Mikrodermoabrazija",
+      "name": "Dijamantna mikrodermoabrazija",
       "dur": 45,
-      "price": 45,
+      "price": 30,
       "cat": "lice"
     },
     {
-      "name": "Hydrafacial",
-      "dur": 60,
-      "price": 70,
+      "name": "RF lica",
+      "dur": 45,
+      "price": 30,
+      "cat": "lice"
+    },
+    {
+      "name": "RF lica s maskom",
+      "dur": 45,
+      "price": 30,
+      "cat": "lice"
+    },
+    {
+      "name": "Tretman lica kisikom",
+      "dur": 45,
+      "price": 30,
+      "cat": "lice"
+    },
+    {
+      "name": "3D super lift (UZV)",
+      "dur": 45,
+      "price": 30,
       "cat": "lice"
     },
     {
@@ -61,51 +289,207 @@
       "cat": "lice"
     },
     {
-      "name": "Masaža tijela",
-      "dur": 60,
-      "price": 45,
-      "cat": "tijelo"
+      "name": "Mikrodermoabrazija dermapenom",
+      "dur": 45,
+      "price": 40,
+      "cat": "lice"
     },
     {
-      "name": "Limfna drenaža",
+      "name": "Mezoterapija bez igle",
+      "dur": 60,
+      "price": 80,
+      "cat": "lice"
+    },
+    {
+      "name": "Kolagen niti (5)",
+      "dur": 60,
+      "price": 100,
+      "cat": "lice"
+    },
+    {
+      "name": "Kolagen niti (10)",
+      "dur": 90,
+      "price": 173,
+      "cat": "lice"
+    },
+    {
+      "name": "Zatezanje kože Plasma V Combo",
+      "dur": 60,
+      "price": 133,
+      "cat": "lice"
+    },
+    {
+      "name": "Podizanje kapaka plazmom",
+      "dur": 60,
+      "price": 200,
+      "cat": "lice"
+    },
+    {
+      "name": "Voćne kiseline",
+      "dur": 45,
+      "price": 40,
+      "cat": "lice"
+    },
+    {
+      "name": "LED lampa",
+      "dur": 30,
+      "price": 34,
+      "cat": "lice"
+    },
+    {
+      "name": "Kemijski piling: uklanjanje mrlja",
+      "dur": 45,
+      "price": 93,
+      "cat": "lice"
+    },
+    {
+      "name": "Kemijski piling: problemi s aknama",
+      "dur": 45,
+      "price": 67,
+      "cat": "lice"
+    },
+    {
+      "name": "Kemijski piling: Hollywood",
+      "dur": 45,
+      "price": 67,
+      "cat": "lice"
+    },
+    {
+      "name": "Trajna šminka usana: lip blush",
+      "dur": 150,
+      "price": 350,
+      "cat": "lice"
+    },
+    {
+      "name": "Korekcija lip blusha (unutar mjesec dana)",
+      "dur": 60,
+      "price": 100,
+      "cat": "lice"
+    },
+    {
+      "name": "Korekcija lip blusha (na godišnjoj bazi)",
+      "dur": 60,
+      "price": 150,
+      "cat": "lice"
+    },
+    {
+      "name": "Masaža cijelog tijela, 60 min",
       "dur": 60,
       "price": 50,
       "cat": "tijelo"
     },
     {
-      "name": "Kriopoliza",
+      "name": "Masaža parcijalna, 30 min",
+      "dur": 30,
+      "price": 30,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Anticelulitna masaža",
+      "dur": 30,
+      "price": 30,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Lomi Nui masaža, 45 min",
+      "dur": 45,
+      "price": 45,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Masaža lica, vrata i dekoltea",
+      "dur": 30,
+      "price": 30,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Refleksoterapija, 30 min",
+      "dur": 30,
+      "price": 45,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Refleksoterapija, 60 min",
       "dur": 60,
-      "price": 90,
+      "price": 60,
       "cat": "tijelo"
     },
     {
-      "name": "Depilacija voskom",
-      "dur": 30,
-      "price": 20,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Depilacija šećernom pastom",
-      "dur": 30,
-      "price": 25,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Diodni laser - mala zona",
-      "dur": 30,
-      "price": 25,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Gel nokti",
+      "name": "Geliranje, S i M dužina",
       "dur": 90,
-      "price": 35,
+      "price": 40,
       "cat": "nokti"
     },
     {
-      "name": "Trajni lak",
+      "name": "Geliranje, L i XL dužina",
+      "dur": 105,
+      "price": 45,
+      "cat": "nokti"
+    },
+    {
+      "name": "Ugradnja noktiju na šablone, S i M",
+      "dur": 105,
+      "price": 45,
+      "cat": "nokti"
+    },
+    {
+      "name": "Ugradnja noktiju na šablone, L i XL",
+      "dur": 120,
+      "price": 50,
+      "cat": "nokti"
+    },
+    {
+      "name": "Skidanje gela",
+      "dur": 20,
+      "price": 7,
+      "cat": "nokti"
+    },
+    {
+      "name": "Trajni lak ruke",
       "dur": 60,
-      "price": 25,
+      "price": 30,
+      "cat": "nokti"
+    },
+    {
+      "name": "Trajni lak noge",
+      "dur": 60,
+      "price": 30,
+      "cat": "nokti"
+    },
+    {
+      "name": "Skidanje trajnog laka",
+      "dur": 15,
+      "price": 5,
+      "cat": "nokti"
+    },
+    {
+      "name": "Lakiranje noktiju",
+      "dur": 20,
+      "price": 5,
+      "cat": "nokti"
+    },
+    {
+      "name": "Manikura obična",
+      "dur": 45,
+      "price": 20,
+      "cat": "nokti"
+    },
+    {
+      "name": "Manikura ruska",
+      "dur": 45,
+      "price": 20,
+      "cat": "nokti"
+    },
+    {
+      "name": "Masaža ruku, 15 min",
+      "dur": 15,
+      "price": 15,
+      "cat": "nokti"
+    },
+    {
+      "name": "Medicinska pedikura",
+      "dur": 60,
+      "price": 40,
       "cat": "nokti"
     },
     {
@@ -115,21 +499,147 @@
       "cat": "nokti"
     },
     {
-      "name": "Medicinska pedikura",
-      "dur": 60,
-      "price": 35,
+      "name": "SPA pedikura",
+      "dur": 75,
+      "price": 40,
       "cat": "nokti"
     },
     {
-      "name": "Trepavice 1na1",
+      "name": "Ozon (ruke ili noge)",
+      "dur": 30,
+      "price": 27,
+      "cat": "nokti"
+    },
+    {
+      "name": "Uklanjanje bradavice ozonom",
+      "dur": 30,
+      "price": 30,
+      "cat": "nokti"
+    },
+    {
+      "name": "Uklanjanje bradavice elektrokoagulacijom",
+      "dur": 30,
+      "price": 30,
+      "cat": "nokti"
+    },
+    {
+      "name": "Tretman biolaserom",
+      "dur": 30,
+      "price": 27,
+      "cat": "nokti"
+    },
+    {
+      "name": "Parafin",
+      "dur": 20,
+      "price": 10,
+      "cat": "nokti"
+    },
+    {
+      "name": "Vađenje jednog kurjeg oka",
+      "dur": 20,
+      "price": 15,
+      "cat": "nokti"
+    },
+    {
+      "name": "Kontrola jednog palca",
+      "dur": 20,
+      "price": 15,
+      "cat": "nokti"
+    },
+    {
+      "name": "Ugradnja trepavica LED lampom: prva 1 na 1",
+      "dur": 120,
+      "price": 55,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica LED lampom: prva 3D",
+      "dur": 135,
+      "price": 65,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica LED lampom: prva 6D",
+      "dur": 150,
+      "price": 70,
+      "cat": "oci"
+    },
+    {
+      "name": "LED lampa: nadopuna do 14 dana, 1 na 1",
+      "dur": 60,
+      "price": 30,
+      "cat": "oci"
+    },
+    {
+      "name": "LED lampa: nadopuna do 21 dan, 1 na 1",
+      "dur": 75,
+      "price": 40,
+      "cat": "oci"
+    },
+    {
+      "name": "LED lampa: nadopuna preko 21 dan, 1 na 1",
+      "dur": 90,
+      "price": 50,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica: prva 1 na 1",
       "dur": 120,
       "price": 50,
       "cat": "oci"
     },
     {
-      "name": "Trepavice 3D",
+      "name": "Ugradnja trepavica: prva 3D",
+      "dur": 135,
+      "price": 55,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica: prva 6D",
       "dur": 150,
-      "price": 60,
+      "price": 65,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 14 dana, 1 na 1",
+      "dur": 60,
+      "price": 25,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 21 dan, 1 na 1",
+      "dur": 75,
+      "price": 33,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna preko 21 dan, 1 na 1",
+      "dur": 90,
+      "price": 40,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 14 dana, 3D ili 6D",
+      "dur": 60,
+      "price": 28,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 21 dan, 3D ili 6D",
+      "dur": 75,
+      "price": 36,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna preko 21 dan, 3D ili 6D",
+      "dur": 90,
+      "price": 43,
+      "cat": "oci"
+    },
+    {
+      "name": "Skidanje trepavica",
+      "dur": 20,
+      "price": 10,
       "cat": "oci"
     },
     {
@@ -139,21 +649,69 @@
       "cat": "oci"
     },
     {
-      "name": "Brow lift",
-      "dur": 45,
-      "price": 35,
+      "name": "Korejski lash lift",
+      "dur": 60,
+      "price": 50,
       "cat": "oci"
     },
     {
-      "name": "Obrve - pinceta ili vosak",
+      "name": "Brow lift",
+      "dur": 45,
+      "price": 40,
+      "cat": "oci"
+    },
+    {
+      "name": "Korejski brow lift",
+      "dur": 45,
+      "price": 50,
+      "cat": "oci"
+    },
+    {
+      "name": "Čupanje obrva pincetom",
       "dur": 20,
       "price": 10,
       "cat": "oci"
     },
     {
-      "name": "Kana za obrve",
+      "name": "Čupanje obrva koncem",
+      "dur": 20,
+      "price": 11,
+      "cat": "oci"
+    },
+    {
+      "name": "Bojanje obrva bojom",
+      "dur": 20,
+      "price": 8,
+      "cat": "oci"
+    },
+    {
+      "name": "Bojanje obrva kanom",
       "dur": 30,
-      "price": 15,
+      "price": 20,
+      "cat": "oci"
+    },
+    {
+      "name": "Bojanje trepavica bojom",
+      "dur": 20,
+      "price": 8,
+      "cat": "oci"
+    },
+    {
+      "name": "Iscrtavanje obrva: puder obrve",
+      "dur": 120,
+      "price": 200,
+      "cat": "oci"
+    },
+    {
+      "name": "Korekcija obrva (unutar mjesec dana)",
+      "dur": 60,
+      "price": 80,
+      "cat": "oci"
+    },
+    {
+      "name": "Korekcija obrva (na godišnjoj bazi)",
+      "dur": 60,
+      "price": 120,
       "cat": "oci"
     }
   ]
