@@ -3024,6 +3024,7 @@ img[src^="data:image/gif"]{display:none}
   <a href="#tim">Tim</a>
   <a href="#rezervacija">Rezervacija</a>
   <a href="#recenzije">Recenzije</a>
+  <a href="#galerija">Galerija</a>
   <a href="#pitanja">Pitanja</a>
   <a href="#kontakt">Kontakt</a>
   <div class="mm-foot">
@@ -3254,7 +3255,7 @@ img[src^="data:image/gif"]{display:none}
 </section>
 
 <!-- GALLERY -->
-<section class="sec" id="galerija" hidden style="display:none;padding-top:0">
+<section class="sec" id="galerija" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head split">
       <div>
@@ -3669,7 +3670,7 @@ let STAFF = [
 const DIM={"img/hero.webp": [1600, 1066], "img/interijer.webp": [900, 600], "img/tim.webp": [900, 500], "img/ana-marija.webp": [640, 800], "img/ivana.webp": [640, 800], "img/petra.webp": [640, 800], "img/marta.webp": [640, 800], "img/rad-1.webp": [600, 600], "img/rad-2.webp": [600, 600], "img/rad-3.webp": [600, 600], "img/rad-4.webp": [600, 600], "img/rad-5.webp": [600, 600], "img/rad-6.webp": [600, 600]};
 const wh=p=>DIM[p]?`width="${DIM[p][0]}" height="${DIM[p][1]}"`:"";
 let TESTIMONIALS = [{"q": "Kao i uvijek, Ines napravi posao perfektno.", "a": "Buker recenzija, 15.12.2026."}, {"q": "Prezadovoljan uslugom te ljubaznom, stručnom djelatnicom. Svakako ću opet doći.", "a": "Buker recenzija, 12.12.2026."}, {"q": "Izvrsna i brza usluga, sve pohvale za Paulu.", "a": "Buker recenzija, 21.11.2026."}, {"q": "Odličan tretman, nježno i ugodno.", "a": "Buker recenzija, 27.10.2026."}, {"q": "Odlična masaža leđa i vrata kod Ivane!", "a": "Buker recenzija, 20.10.2026."}, {"q": "Sve pohvale! Savršeno!", "a": "Buker recenzija, 19.10.2026."}];
-let GALLERY = [];
+let GALLERY = ['img/galerija-1.webp','img/galerija-2.webp','img/galerija-3.webp','img/galerija-4.webp','img/galerija-5.webp','img/galerija-6.webp','img/galerija-7.webp','img/galerija-8.webp'];
 const HOURS = {1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[7,14],0:null};
 let HRS=null;
 const pWin=v=>{const m=String(v||'').match(/(\d{1,2})(?:[:.](\d{2}))?\s*-\s*(\d{1,2})(?:[:.](\d{2}))?/);return m?[+m[1]*60+(+m[2]||0),+m[3]*60+(+m[4]||0)]:null};
