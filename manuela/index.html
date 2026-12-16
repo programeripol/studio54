@@ -2999,6 +2999,10 @@ img[src^="data:image/gif"]{display:none}
 .tab[aria-selected="true"],.days .day.sel,.slots .slot[aria-pressed="true"],.opt[aria-pressed="true"] .tick,.bk-nav .btn,.btn,.soc a:hover{border-color:#39261F}
 .btn.ghost{background:transparent}
 .mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#6b4a38 0%,rgba(107,74,56,0) 60%),linear-gradient(165deg,#2b1c16 0%,#39261F 55%,#2b1c16 100%)}
+/* hero se spusta u boju trake */
+.hero{background:#39261F!important;min-height:calc(100svh - 66px)!important}
+.hero::after{background:linear-gradient(180deg,rgba(57,38,31,.7) 0%,rgba(57,38,31,.12) 32%,rgba(57,38,31,.5) 64%,#39261F 100%)!important}
+@media(min-width:760px){.hero::before{background:radial-gradient(125% 88% at 0% 100%,rgba(57,38,31,.93) 0%,rgba(57,38,31,.7) 30%,rgba(57,38,31,.28) 55%,rgba(57,38,31,0) 76%)!important}}
 </style>
 </head>
 <body>
