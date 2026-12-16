@@ -3020,7 +3020,9 @@ body{background:#F2E7D8}
 #tim::before{top:0;background-image:url(img/poz-hero.webp);background-position:top;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 #usluge::before{bottom:0;background-image:url(img/poz-usluge.webp);background-position:bottom;-webkit-mask-image:linear-gradient(0deg,#000 60%,transparent);mask-image:linear-gradient(0deg,#000 60%,transparent)}
 #usluge{padding-bottom:calc(34vw + 40px)!important}
-#usluge::after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none;z-index:0;background:url(img/poz-usluge.webp) bottom/100% auto no-repeat;transform:scale(-1,-1);opacity:.9;-webkit-mask-image:linear-gradient(0deg,#000 60%,transparent);mask-image:linear-gradient(0deg,#000 60%,transparent)}
+#usluge::after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none;z-index:0;background:url(img/poz-usluge.webp) bottom/100% auto no-repeat;transform:scale(-1,-1);opacity:.9;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 28%,#000 55%,transparent 100%)}
+#usluge{padding-top:132px!important}
+@media(min-width:900px){#usluge{padding-top:130px!important}}
 @media(min-width:900px){#usluge::after{aspect-ratio:auto;height:600px;background-size:cover;background-position:50% 75%}}
 @media(min-width:900px){#o-nama::before,#usluge::before,#tim::before{aspect-ratio:auto;height:600px;background-size:cover}#o-nama::before{background-position:50% 30%}#tim::before{background-position:50% 25%}#usluge::before{background-position:50% 75%}#usluge{padding-bottom:clamp(120px,14vw,220px)!important}}
 #o-nama .lead,#o-nama p,#tim .lead{text-shadow:0 0 10px #F2E7D8,0 0 4px #F2E7D8,0 0 2px #F2E7D8}
