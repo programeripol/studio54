@@ -2972,7 +2972,7 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
   .kz-top{right:20px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<style id="mn-style">
+<link rel="preload" href="data/services.json" as="fetch" crossorigin><link rel="preload" href="data/staff.json" as="fetch" crossorigin><link rel="preload" href="data/categories.json" as="fetch" crossorigin><link rel="preload" href="data/info.json" as="fetch" crossorigin><link rel="preload" href="data/hours.json" as="fetch" crossorigin><style id="mn-style">
 /* Manuela: identitet (zlatna, crvena, tamno smeđa, krem), baza Studio 54 */
 img[src^="data:image/gif"]{display:none}
 .mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#2e2e2e 0%,rgba(46,46,46,0) 60%),linear-gradient(165deg,#0d0d0d 0%,#111111 55%,#0d0d0d 100%)}
@@ -2995,10 +2995,11 @@ img[src^="data:image/gif"]{display:none}
 .tabs,.svc-tabs{overflow-x:auto}
 
 /* mix: svijetle sekcije bijele s crnim tekstom i zlatom, tamne plohe smede */
-.marq,.ftr,.band,.kz-top,.mcta a,.btn,.bk-nav .btn,.tab[aria-selected="true"],.days .day.sel,.days .day.sel:hover,.slots .slot[aria-pressed="true"],.slots .slot[aria-pressed="true"]:hover,.opt[aria-pressed="true"] .tick,.soc a:hover,.ig-big:hover{background:#39261F}
-.tab[aria-selected="true"],.days .day.sel,.slots .slot[aria-pressed="true"],.opt[aria-pressed="true"] .tick,.bk-nav .btn,.btn,.soc a:hover{border-color:#39261F}
+.marq,.ftr,.band,.kz-top,.mcta a,.btn,.bk-nav .btn,.days .day.sel,.days .day.sel:hover,.slots .slot[aria-pressed="true"],.slots .slot[aria-pressed="true"]:hover,.opt[aria-pressed="true"] .tick,.soc a:hover,.ig-big:hover{background:#39261F}
+.days .day.sel,.slots .slot[aria-pressed="true"],.opt[aria-pressed="true"] .tick,.bk-nav .btn,.btn,.soc a:hover{border-color:#39261F}
 .btn.ghost{background:transparent}
 .mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#6b4a38 0%,rgba(107,74,56,0) 60%),linear-gradient(165deg,#2b1c16 0%,#39261F 55%,#2b1c16 100%)}
+.tabs{scroll-snap-type:none!important;scroll-padding-inline:20px}
 /* hero se spusta u boju trake */
 .hero{background:#39261F!important;min-height:calc(100svh - 66px)!important}
 .hero::after{background:linear-gradient(180deg,rgba(57,38,31,.7) 0%,rgba(57,38,31,.12) 32%,rgba(57,38,31,.5) 64%,#39261F 100%)!important}
@@ -3083,7 +3084,7 @@ img[src^="data:image/gif"]{display:none}
         </div>
         <div class="about-body rv" data-d="1">
           <p class="lead" data-e="info.0.about_p1">Od njege kose i frizure do tretmana lica i tijela, noktiju, trepavica i obrva. Frizerski salon i studio ljepote Manuela je u Garićgradskoj 10 u Zagrebu.</p>
-          <p class="lead" data-e="info.0.about_p2">Svaka od naših stručnjakinja radi svoje područje, a cijenu dogovaramo prije nego krenemo.</p>
+          <p class="lead" data-e="info.0.about_p2">Frizerke, kozmetičarke i terapeutkinje na jednom mjestu, od kose do noktiju i masaža. Za svaku uslugu unaprijed znate cijenu i koliko traje.</p>
         </div>
         <div class="stats rv" data-d="2">
           <div><b data-e="info.0.stat1_n">9</b><span data-e="info.0.stat1_l">Stručnjakinja u timu</span></div>
@@ -3717,15 +3718,16 @@ const MONTHS_GEN = ['siječnja','veljače','ožujka','travnja','svibnja','lipnja
 const slug=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let INFO=null;
 try{
-  const L=n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(n));
-  const [sv,st,te,ga,ca]=await Promise.all(['services','staff','testimonials','gallery','categories'].map(L));
+  const FO=/uredi/.test(location.search)?{cache:'no-cache'}:{};
+  const L=n=>fetch('data/'+n+'.json',FO).then(r=>r.ok?r.json():Promise.reject(n));
+  const [sv,st,te,ga,ca,hrs,inf]=await Promise.all(['services','staff','testimonials','gallery','categories'].map(L).concat([fetch('data/hours.json',FO).then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/info.json',FO).then(r=>r.ok?r.json():null).catch(()=>null)]));
   if(sv.items&&sv.items.length)SERVICES=sv.items.map(s=>({id:s.id||slug(s.name),name:s.name,dur:+s.dur||30,price:+s.price||0,cat:s.cat}));
   if(ca.items&&ca.items.length)CATS=ca.items;
   if(st.items&&st.items.length)STAFF=[STAFF[0]].concat(st.items.map(s=>({id:s.id||slug(s.name),name:s.name,role:s.role||'',img:s.img||null,bio:s.bio||'',tags:s.tags||[],img_pos:s.img_pos||''})));
   if(te.items&&te.items.length)TESTIMONIALS=te.items;
   if(ga.items&&ga.items.length)GALLERY=ga.items.map(g=>g.img);
-  try{HRS=await fetch('data/hours.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null)}catch(e){}
-  try{const ij=await fetch('data/info.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());INFO=ij.items&&ij.items[0]}catch(e){}
+  if(hrs)HRS=hrs;
+  if(inf&&inf.items)INFO=inf.items[0];
   const mn=a=>Math.min(...a),mx=a=>Math.max(...a);
   const CARD_CAT=['frizerski','oci','nokti','lice','depilacija','tijelo'];
   SVC_CARDS=SVC_CARDS.map((c,i)=>{const cat=CATS.find(x=>x.id===CARD_CAT[i]);const l=cat?SERVICES.filter(s=>s.cat===cat.id):[];
