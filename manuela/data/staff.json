@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "name": "Ina",
+      "name": "Ines",
       "role": "Pedikura i tretmani stopala",
       "img": "",
       "bio": "Medicinska pedikura, ozon, paljenje bradavica i refleksoterapija.",
@@ -98,6 +98,13 @@
         "Balayage",
         "Bojanje"
       ]
+    },
+    {
+      "name": "Goga",
+      "role": "Tim studija",
+      "img": "",
+      "bio": "Područje rada dodat ćemo uz potvrdu salona.",
+      "tags": []
     }
   ]
 }

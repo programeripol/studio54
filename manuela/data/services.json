@@ -223,224 +223,44 @@
       "cat": "frizerski"
     },
     {
-      "name": "Klasično čišćenje lica",
-      "dur": 60,
-      "price": 50,
-      "cat": "lice"
-    },
-    {
-      "name": "Hydrafacial basic",
-      "dur": 60,
-      "price": 113,
-      "cat": "lice"
-    },
-    {
-      "name": "Hydrafacial deluxe",
+      "name": "Geliranje prirodnog nokta S-M dužina",
       "dur": 75,
-      "price": 173,
-      "cat": "lice"
-    },
-    {
-      "name": "Njega lica",
-      "dur": 45,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "Biolaser lica",
-      "dur": 30,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "Dijamantna mikrodermoabrazija",
-      "dur": 45,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "RF lica",
-      "dur": 45,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "RF lica s maskom",
-      "dur": 45,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "Tretman lica kisikom",
-      "dur": 45,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "3D super lift (UZV)",
-      "dur": 45,
-      "price": 30,
-      "cat": "lice"
-    },
-    {
-      "name": "Dermapen",
-      "dur": 60,
-      "price": 80,
-      "cat": "lice"
-    },
-    {
-      "name": "Mikrodermoabrazija dermapenom",
-      "dur": 45,
       "price": 40,
-      "cat": "lice"
+      "cat": "nokti"
     },
     {
-      "name": "Mezoterapija bez igle",
-      "dur": 60,
-      "price": 80,
-      "cat": "lice"
-    },
-    {
-      "name": "Kolagen niti (5)",
-      "dur": 60,
-      "price": 100,
-      "cat": "lice"
-    },
-    {
-      "name": "Kolagen niti (10)",
+      "name": "Geliranje prirodnog nokta L dužina",
       "dur": 90,
-      "price": 173,
-      "cat": "lice"
-    },
-    {
-      "name": "Zatezanje kože Plasma V Combo",
-      "dur": 60,
-      "price": 133,
-      "cat": "lice"
-    },
-    {
-      "name": "Podizanje kapaka plazmom",
-      "dur": 60,
-      "price": 200,
-      "cat": "lice"
-    },
-    {
-      "name": "Voćne kiseline",
-      "dur": 45,
       "price": 40,
-      "cat": "lice"
+      "cat": "nokti"
     },
     {
-      "name": "LED lampa",
-      "dur": 30,
-      "price": 34,
-      "cat": "lice"
+      "name": "Geliranje prirodnog nokta XL dužina",
+      "dur": 90,
+      "price": 40,
+      "cat": "nokti"
     },
     {
-      "name": "Kemijski piling: uklanjanje mrlja",
-      "dur": 45,
-      "price": 93,
-      "cat": "lice"
+      "name": "Ugradnja noktiju na tipse ili šablone S-M dužina",
+      "dur": 105,
+      "price": 45,
+      "cat": "nokti"
     },
     {
-      "name": "Kemijski piling: problemi s aknama",
-      "dur": 45,
-      "price": 67,
-      "cat": "lice"
-    },
-    {
-      "name": "Kemijski piling: Hollywood",
-      "dur": 45,
-      "price": 67,
-      "cat": "lice"
-    },
-    {
-      "name": "Trajna šminka usana: lip blush",
-      "dur": 150,
-      "price": 350,
-      "cat": "lice"
-    },
-    {
-      "name": "Korekcija lip blusha (unutar mjesec dana)",
-      "dur": 60,
-      "price": 100,
-      "cat": "lice"
-    },
-    {
-      "name": "Korekcija lip blusha (na godišnjoj bazi)",
-      "dur": 60,
-      "price": 150,
-      "cat": "lice"
-    },
-    {
-      "name": "Masaža cijelog tijela, 60 min",
-      "dur": 60,
+      "name": "Ugradnja noktiju na tipse ili šablone L dužina",
+      "dur": 105,
       "price": 50,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Masaža parcijalna, 30 min",
-      "dur": 30,
-      "price": 30,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Anticelulitna masaža",
-      "dur": 30,
-      "price": 30,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Lomi Nui masaža, 45 min",
-      "dur": 45,
-      "price": 45,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Masaža lica, vrata i dekoltea",
-      "dur": 30,
-      "price": 30,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Refleksoterapija, 30 min",
-      "dur": 30,
-      "price": 45,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Refleksoterapija, 60 min",
-      "dur": 60,
-      "price": 60,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Geliranje, S i M dužina",
-      "dur": 90,
-      "price": 40,
       "cat": "nokti"
     },
     {
-      "name": "Geliranje, L i XL dužina",
+      "name": "Ugradnja noktiju na tipse ili šablone XL dužina",
       "dur": 105,
-      "price": 45,
-      "cat": "nokti"
-    },
-    {
-      "name": "Ugradnja noktiju na šablone, S i M",
-      "dur": 105,
-      "price": 45,
-      "cat": "nokti"
-    },
-    {
-      "name": "Ugradnja noktiju na šablone, L i XL",
-      "dur": 120,
       "price": 50,
       "cat": "nokti"
     },
     {
       "name": "Skidanje gela",
-      "dur": 20,
+      "dur": 15,
       "price": 7,
       "cat": "nokti"
     },
@@ -451,9 +271,21 @@
       "cat": "nokti"
     },
     {
-      "name": "Trajni lak noge",
+      "name": "Trajni lak ruke + french",
       "dur": 60,
-      "price": 30,
+      "price": 35,
+      "cat": "nokti"
+    },
+    {
+      "name": "Trajni lak ruke+noge",
+      "dur": 90,
+      "price": 54,
+      "cat": "nokti"
+    },
+    {
+      "name": "Trajni lak noge",
+      "dur": 30,
+      "price": 27,
       "cat": "nokti"
     },
     {
@@ -464,25 +296,19 @@
     },
     {
       "name": "Lakiranje noktiju",
-      "dur": 20,
+      "dur": 15,
       "price": 5,
       "cat": "nokti"
     },
     {
       "name": "Manikura obična",
-      "dur": 45,
-      "price": 20,
+      "dur": 30,
+      "price": 15,
       "cat": "nokti"
     },
     {
       "name": "Manikura ruska",
-      "dur": 45,
-      "price": 20,
-      "cat": "nokti"
-    },
-    {
-      "name": "Masaža ruku, 15 min",
-      "dur": 15,
+      "dur": 30,
       "price": 15,
       "cat": "nokti"
     },
@@ -493,880 +319,1060 @@
       "cat": "nokti"
     },
     {
+      "name": "Medicinska pedikura+trajni lak noge",
+      "dur": 90,
+      "price": 57,
+      "cat": "nokti"
+    },
+    {
       "name": "Estetska pedikura",
       "dur": 60,
       "price": 30,
       "cat": "nokti"
     },
     {
-      "name": "SPA pedikura",
-      "dur": 75,
-      "price": 40,
+      "name": "Estetska pedikura+trajni noge",
+      "dur": 60,
+      "price": 50,
       "cat": "nokti"
     },
     {
-      "name": "Ozon (ruke ili noge)",
-      "dur": 30,
+      "name": "Ruska pedikura",
+      "dur": 60,
       "price": 27,
       "cat": "nokti"
     },
     {
-      "name": "Uklanjanje bradavice ozonom",
+      "name": "Ozon (ruke ili noge) svi nokti",
       "dur": 30,
-      "price": 30,
+      "price": 20,
+      "cat": "nokti"
+    },
+    {
+      "name": "Uklanjanje bradavice ozonom",
+      "dur": 15,
+      "price": 20,
       "cat": "nokti"
     },
     {
       "name": "Uklanjanje bradavice elektrokoagulacijom",
-      "dur": 30,
-      "price": 30,
+      "dur": 15,
+      "price": 20,
       "cat": "nokti"
     },
     {
       "name": "Tretman biolaserom",
-      "dur": 30,
+      "dur": 15,
       "price": 27,
       "cat": "nokti"
     },
     {
       "name": "Parafin",
-      "dur": 20,
+      "dur": 15,
       "price": 10,
       "cat": "nokti"
     },
     {
-      "name": "Vađenje jednog kurjeg oka",
-      "dur": 20,
-      "price": 15,
+      "name": "Vađenje jednog kurjeg oka/natisak",
+      "dur": 15,
+      "price": 10,
       "cat": "nokti"
     },
     {
       "name": "Kontrola jednog palca",
+      "dur": 10,
+      "price": 10,
+      "cat": "nokti"
+    },
+    {
+      "name": "Popravak 1 nokta trajni lak",
+      "dur": 10,
+      "price": 4,
+      "cat": "nokti"
+    },
+    {
+      "name": "Popravak 1 nokta gel",
+      "dur": 10,
+      "price": 5,
+      "cat": "nokti"
+    },
+    {
+      "name": "Ozon 1 nokat",
+      "dur": 10,
+      "price": 10,
+      "cat": "nokti"
+    },
+    {
+      "name": "Ozon 2 nokta",
+      "dur": 15,
+      "price": 15,
+      "cat": "nokti"
+    },
+    {
+      "name": "Kontrola 2 palca",
+      "dur": 15,
+      "price": 15,
+      "cat": "nokti"
+    },
+    {
+      "name": "Rezanje svih noktiju na nogama",
       "dur": 20,
       "price": 15,
       "cat": "nokti"
     },
     {
-      "name": "Ugradnja trepavica LED lampom: prva 1 na 1",
-      "dur": 120,
-      "price": 55,
-      "cat": "oci"
-    },
-    {
-      "name": "Ugradnja trepavica LED lampom: prva 3D",
-      "dur": 135,
-      "price": 65,
-      "cat": "oci"
-    },
-    {
-      "name": "Ugradnja trepavica LED lampom: prva 6D",
-      "dur": 150,
-      "price": 70,
-      "cat": "oci"
-    },
-    {
-      "name": "LED lampa: nadopuna do 14 dana, 1 na 1",
+      "name": "Masaža cijelog tijela 60 minuta",
       "dur": 60,
-      "price": 30,
-      "cat": "oci"
+      "price": 45,
+      "cat": "tijelo"
     },
     {
-      "name": "LED lampa: nadopuna do 21 dan, 1 na 1",
-      "dur": 75,
-      "price": 40,
-      "cat": "oci"
+      "name": "Masaža parcijalna 30 minuta",
+      "dur": 30,
+      "price": 27,
+      "cat": "tijelo"
     },
     {
-      "name": "LED lampa: nadopuna preko 21 dan, 1 na 1",
+      "name": "Anticelulitna masaža",
+      "dur": 30,
+      "price": 25,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Refleksoterapija 60 minuta",
+      "dur": 60,
+      "price": 35,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Refleksoterapija 90 minuta",
       "dur": 90,
       "price": 50,
-      "cat": "oci"
+      "cat": "tijelo"
     },
     {
-      "name": "Ugradnja trepavica: prva 1 na 1",
-      "dur": 120,
+      "name": "Masaža lica, vrata i dekoltea",
+      "dur": 30,
+      "price": 20,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Masaža lica, vrata i dekoltea smiljem",
+      "dur": 30,
+      "price": 24,
+      "cat": "tijelo"
+    },
+    {
+      "name": "LOMI NUI masaža 45 min",
+      "dur": 45,
+      "price": 35,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Klasično čišćenje lica",
+      "dur": 90,
       "price": 50,
-      "cat": "oci"
+      "cat": "lice"
     },
     {
-      "name": "Ugradnja trepavica: prva 3D",
-      "dur": 135,
-      "price": 55,
-      "cat": "oci"
-    },
-    {
-      "name": "Ugradnja trepavica: prva 6D",
-      "dur": 150,
-      "price": 65,
-      "cat": "oci"
-    },
-    {
-      "name": "Nadopuna do 14 dana, 1 na 1",
+      "name": "Hydrafacial basic",
       "dur": 60,
+      "price": 60,
+      "cat": "lice"
+    },
+    {
+      "name": "Hydrafacial deluxe",
+      "dur": 90,
+      "price": 80,
+      "cat": "lice"
+    },
+    {
+      "name": "Njega lica",
+      "dur": 30,
+      "price": 27,
+      "cat": "lice"
+    },
+    {
+      "name": "Biolaser",
+      "dur": 15,
+      "price": 27,
+      "cat": "lice"
+    },
+    {
+      "name": "Dijamantna mikrodermoabrazija",
+      "dur": 30,
+      "price": 27,
+      "cat": "lice"
+    },
+    {
+      "name": "RF lica",
+      "dur": 30,
+      "price": 27,
+      "cat": "lice"
+    },
+    {
+      "name": "10 kolagen niti mikra dermapenom RF lica",
+      "dur": 90,
+      "price": 90,
+      "cat": "lice"
+    },
+    {
+      "name": "Tretman lica kisikom (oxygen)",
+      "dur": 30,
+      "price": 27,
+      "cat": "lice"
+    },
+    {
+      "name": "3D super lift(uzv)",
+      "dur": 30,
+      "price": 27,
+      "cat": "lice"
+    },
+    {
+      "name": "Dermapen",
+      "dur": 60,
+      "price": 67,
+      "cat": "lice"
+    },
+    {
+      "name": "Mikrodermoabrazija dermapenom",
+      "dur": 30,
+      "price": 40,
+      "cat": "lice"
+    },
+    {
+      "name": "Mezoterapija bez igle",
+      "dur": 75,
+      "price": 67,
+      "cat": "lice"
+    },
+    {
+      "name": "Zatezanje kože Plasma V Combo",
+      "dur": 60,
+      "price": 80,
+      "cat": "lice"
+    },
+    {
+      "name": "Podizanje kapaka plazmom",
+      "dur": 60,
+      "price": 80,
+      "cat": "lice"
+    },
+    {
+      "name": "Voćne kiseline",
+      "dur": 60,
+      "price": 40,
+      "cat": "lice"
+    },
+    {
+      "name": "LED lampa",
+      "dur": 30,
+      "price": 34,
+      "cat": "lice"
+    },
+    {
+      "name": "Kemijski piling - uklanjanje mrlja",
+      "dur": 60,
+      "price": 93,
+      "cat": "lice"
+    },
+    {
+      "name": "Kemijski piling - problemi S aknama",
+      "dur": 60,
+      "price": 67,
+      "cat": "lice"
+    },
+    {
+      "name": "Kemijski piling - Hollywood",
+      "dur": 60,
+      "price": 67,
+      "cat": "lice"
+    },
+    {
+      "name": "Maderoterapija lica",
+      "dur": 30,
+      "price": 20,
+      "cat": "lice"
+    },
+    {
+      "name": "Šminkanje",
+      "dur": 75,
+      "price": 50,
+      "cat": "lice"
+    },
+    {
+      "name": "Oxygen bubbles",
+      "dur": 60,
+      "price": 40,
+      "cat": "lice"
+    },
+    {
+      "name": "GLASS SKIN tretman lica",
+      "dur": 50,
+      "price": 35,
+      "cat": "lice"
+    },
+    {
+      "name": "Prva ugradnja - 1 na 1",
+      "dur": 90,
+      "price": 45,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 14 dana 1 na 1",
+      "dur": 45,
       "price": 25,
       "cat": "oci"
     },
     {
-      "name": "Nadopuna do 21 dan, 1 na 1",
-      "dur": 75,
+      "name": "Nadopuna do 21 dan 1 na 1",
+      "dur": 60,
       "price": 33,
       "cat": "oci"
     },
     {
-      "name": "Nadopuna preko 21 dan, 1 na 1",
-      "dur": 90,
+      "name": "Nadopuna preko 21 dan 1 na 1",
+      "dur": 75,
       "price": 40,
       "cat": "oci"
     },
     {
-      "name": "Nadopuna do 14 dana, 3D ili 6D",
+      "name": "Prva ugradnja 3D",
+      "dur": 120,
+      "price": 50,
+      "cat": "oci"
+    },
+    {
+      "name": "Prva ugradnja 6D",
+      "dur": 120,
+      "price": 60,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 14 dana 3d/6d",
       "dur": 60,
       "price": 28,
       "cat": "oci"
     },
     {
-      "name": "Nadopuna do 21 dan, 3D ili 6D",
-      "dur": 75,
+      "name": "Nadopuna do 21 dan 3d/6d",
+      "dur": 60,
       "price": 36,
       "cat": "oci"
     },
     {
-      "name": "Nadopuna preko 21 dan, 3D ili 6D",
-      "dur": 90,
+      "name": "Nadopuna preko 21 dan 3d/6d",
+      "dur": 75,
       "price": 43,
       "cat": "oci"
     },
     {
       "name": "Skidanje trepavica",
-      "dur": 20,
+      "dur": 30,
       "price": 10,
       "cat": "oci"
     },
     {
       "name": "Lash lift",
       "dur": 60,
-      "price": 40,
-      "cat": "oci"
-    },
-    {
-      "name": "Korejski lash lift",
-      "dur": 60,
-      "price": 50,
+      "price": 30,
       "cat": "oci"
     },
     {
       "name": "Brow lift",
-      "dur": 45,
-      "price": 40,
-      "cat": "oci"
-    },
-    {
-      "name": "Korejski brow lift",
-      "dur": 45,
-      "price": 50,
+      "dur": 60,
+      "price": 30,
       "cat": "oci"
     },
     {
       "name": "Čupanje obrva pincetom",
-      "dur": 20,
+      "dur": 10,
       "price": 10,
       "cat": "oci"
     },
     {
       "name": "Čupanje obrva koncem",
-      "dur": 20,
+      "dur": 15,
       "price": 11,
       "cat": "oci"
     },
     {
       "name": "Bojanje obrva bojom",
-      "dur": 20,
-      "price": 8,
+      "dur": 15,
+      "price": 10,
       "cat": "oci"
     },
     {
       "name": "Bojanje obrva kanom",
-      "dur": 30,
-      "price": 20,
+      "dur": 60,
+      "price": 30,
       "cat": "oci"
     },
     {
       "name": "Bojanje trepavica bojom",
-      "dur": 20,
-      "price": 8,
+      "dur": 15,
+      "price": 10,
       "cat": "oci"
     },
     {
-      "name": "Iscrtavanje obrva: puder obrve",
-      "dur": 120,
-      "price": 200,
-      "cat": "oci"
-    },
-    {
-      "name": "Korekcija obrva (unutar mjesec dana)",
+      "name": "Korejski lash lift",
       "dur": 60,
-      "price": 80,
+      "price": 40,
       "cat": "oci"
     },
     {
-      "name": "Korekcija obrva (na godišnjoj bazi)",
+      "name": "Korejski brow lift",
       "dur": 60,
+      "price": 40,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica klasične 1 na 1 led lampom",
+      "dur": 90,
+      "price": 55,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 14 dana 1 na 1 LED lampom",
+      "dur": 45,
+      "price": 30,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 21 dan 1 na 1 LED lampom",
+      "dur": 60,
+      "price": 38,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna preko 21 dan 1 na 1 LED lampa",
+      "dur": 60,
+      "price": 45,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica volumen 3D led lampom",
+      "dur": 90,
+      "price": 60,
+      "cat": "oci"
+    },
+    {
+      "name": "Ugradnja trepavica volumen 6D led lampom",
+      "dur": 105,
+      "price": 70,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 14 dana 3d/6d LED lampom",
+      "dur": 60,
+      "price": 33,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna do 21 dan 3d/6d LED lampom",
+      "dur": 60,
+      "price": 41,
+      "cat": "oci"
+    },
+    {
+      "name": "Nadopuna preko 21 dan 3d/6d LED lampom",
+      "dur": 60,
+      "price": 48,
+      "cat": "oci"
+    },
+    {
+      "name": "Puder obrve",
+      "dur": 90,
+      "price": 130,
+      "cat": "oci"
+    },
+    {
+      "name": "Puder obrve godišnja korekcija",
+      "dur": 80,
       "price": 120,
       "cat": "oci"
     },
     {
-      "name": "IPL: brada",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: nadusnica",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: lice",
-      "dur": 30,
-      "price": 50,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: pazuh",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: nadlaktica",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: podlaktica",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: bikini",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: brazilka",
-      "dur": 30,
-      "price": 40,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: potkoljenica",
-      "dur": 30,
-      "price": 40,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: natkoljenica",
-      "dur": 30,
-      "price": 40,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: cijele noge + bikini",
-      "dur": 30,
-      "price": 81,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: cijele noge + brazilka",
-      "dur": 30,
-      "price": 90,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: prsa",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: trbuh",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: donji dio leđa",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: gornji dio leđa",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: cijela leđa",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: stražnjica",
-      "dur": 30,
-      "price": 30,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: kapilare",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: akne (lice, vrat, leđa)",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: mrlje (lice, vrat, leđa)",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "IPL: fotopomlađivanje lica",
-      "dur": 30,
-      "price": 40.5,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: brada",
-      "dur": 30,
-      "price": 42,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: nadusnica",
-      "dur": 30,
-      "price": 42,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: lice",
-      "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: pazuh",
-      "dur": 30,
-      "price": 42,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: nadlaktica",
-      "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: podlaktica",
-      "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: bikini",
-      "dur": 30,
-      "price": 50,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: brazilka",
-      "dur": 30,
+      "name": "Puder korekcija unutar mj dana od iscrtavanja",
+      "dur": 60,
       "price": 80,
-      "cat": "depilacija"
+      "cat": "oci"
     },
     {
-      "name": "Diodni laser: potkoljenica",
+      "name": "Depilacija: lycon bikini depilacija",
       "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: natkoljenica",
-      "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: cijele noge + bikini",
-      "dur": 30,
-      "price": 180,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: cijele noge + brazilka",
-      "dur": 30,
-      "price": 200,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: prsa",
-      "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: trbuh",
-      "dur": 30,
-      "price": 60,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: donji dio leđa",
-      "dur": 30,
-      "price": 60,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: gornji dio leđa",
-      "dur": 30,
-      "price": 60,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: cijela leđa",
-      "dur": 30,
-      "price": 91,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Diodni laser: stražnjica",
-      "dur": 30,
-      "price": 50,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: brada",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: nadusnica",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: lice",
-      "dur": 30,
-      "price": 40,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: pazuh",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: nadlaktica",
-      "dur": 30,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: podlaktica",
-      "dur": 30,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: bikini",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: brazilka",
-      "dur": 30,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: potkoljenica",
-      "dur": 30,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: natkoljenica",
-      "dur": 30,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: cijele noge + bikini",
-      "dur": 30,
-      "price": 54,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: cijele noge + brazilka",
-      "dur": 30,
-      "price": 60,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: prsa",
-      "dur": 30,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: trbuh",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: donji dio leđa",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: gornji dio leđa",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: cijela leđa",
-      "dur": 30,
-      "price": 40,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: stražnjica",
-      "dur": 30,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: kapilare",
-      "dur": 30,
-      "price": 40,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: akne (lice, vrat, leđa)",
-      "dur": 30,
-      "price": 27,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: mrlje (lice, vrat, leđa)",
-      "dur": 30,
-      "price": 27,
-      "cat": "depilacija"
-    },
-    {
-      "name": "SHR: fotopomlađivanje lica",
-      "dur": 30,
-      "price": 27,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Depilacija: Lycon bikini",
-      "dur": 20,
       "price": 25,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Lycon brazilka",
-      "dur": 20,
+      "name": "Depilacija: lycon brazilka depilacija",
+      "dur": 30,
       "price": 30,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Lycon nadusnica",
-      "dur": 20,
-      "price": 10,
+      "name": "Depilacija: cijele noge vosak",
+      "dur": 30,
+      "price": 30,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Lycon brada",
-      "dur": 20,
-      "price": 10,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Depilacija: Cijele noge, vosak",
-      "dur": 20,
-      "price": 35,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Depilacija: Cijele noge, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: cijele noge šećerna pasta",
+      "dur": 60,
       "price": 40,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Pola noge, vosak",
+      "name": "Depilacija: pola noge vosak",
       "dur": 20,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Pola noge, šećerna pasta",
-      "dur": 20,
-      "price": 40,
+      "name": "Depilacija: pola noge šećerna pasta",
+      "dur": 40,
+      "price": 25,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Bikini, vosak",
-      "dur": 20,
+      "name": "Depilacija: bikini vosak",
+      "dur": 15,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Bikini, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: bikini šećerna pasta",
+      "dur": 15,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Brazilka, vosak",
+      "name": "Depilacija: brazilka vosak",
+      "dur": 30,
+      "price": 25,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Depilacija: brazilka šećerna pasta",
+      "dur": 30,
+      "price": 25,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Depilacija: ruke vosak",
+      "dur": 15,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Depilacija: ruke šećerna pasta",
       "dur": 20,
       "price": 25,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Brazilka, šećerna pasta",
-      "dur": 20,
-      "price": 25,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Depilacija: Ruke, vosak",
-      "dur": 20,
-      "price": 20,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Depilacija: Ruke, šećerna pasta",
-      "dur": 20,
-      "price": 25,
-      "cat": "depilacija"
-    },
-    {
-      "name": "Depilacija: Pazuh, vosak",
-      "dur": 20,
+      "name": "Depilacija: pazuh vosak",
+      "dur": 10,
       "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Pazuh, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: pazuh šećerna pasta",
+      "dur": 15,
       "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Lice, vosak",
-      "dur": 20,
+      "name": "Depilacija: lice vosak",
+      "dur": 15,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Lice, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: lice šećerna pasta",
+      "dur": 15,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Leđa gornji dio, vosak",
-      "dur": 20,
+      "name": "Depilacija: leđa gornji dio vosak",
+      "dur": 30,
       "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Leđa gornji dio, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: leđa gornji dio šećerna pasta",
+      "dur": 30,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Leđa donji dio, vosak",
-      "dur": 20,
+      "name": "Depilacija: leđa donji dio vosak",
+      "dur": 30,
       "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Leđa donji dio, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: leđa donji dio šećerna pasta",
+      "dur": 30,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Prsa, vosak",
-      "dur": 20,
+      "name": "Depilacija: prsa vosak",
+      "dur": 30,
       "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Prsa, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: prsa šećerna pasta",
+      "dur": 30,
       "price": 20,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Trbuh, vosak",
-      "dur": 20,
-      "price": 5,
+      "name": "Depilacija: trbuh vosak",
+      "dur": 10,
+      "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Trbuh, šećerna pasta",
-      "dur": 20,
-      "price": 20,
+      "name": "Depilacija: trbuh šećerna pasta",
+      "dur": 10,
+      "price": 16,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Guza, vosak",
-      "dur": 20,
+      "name": "Depilacija: guza vosak",
+      "dur": 15,
       "price": 11,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Guza, šećerna pasta",
-      "dur": 20,
+      "name": "Depilacija: guza šećerna pasta",
+      "dur": 15,
       "price": 15,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Čupanje koncem: nadusnica",
-      "dur": 20,
+      "name": "Depilacija: čupanje koncem nadusnica",
+      "dur": 10,
       "price": 10,
       "cat": "depilacija"
     },
     {
-      "name": "Depilacija: Čupanje koncem: brada",
-      "dur": 20,
+      "name": "Depilacija: čupanje koncem brada",
+      "dur": 10,
       "price": 10,
       "cat": "depilacija"
     },
     {
-      "name": "Kavitacija, 30 min",
-      "dur": 30,
-      "price": 35,
-      "cat": "tijelo"
-    },
-    {
-      "name": "RF tijela, 30 min",
-      "dur": 30,
-      "price": 35,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Vakum s RF-om, 30 min",
-      "dur": 30,
-      "price": 35,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Lipolaser",
-      "dur": 30,
-      "price": 35,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Termo deka, 30 min",
-      "dur": 30,
-      "price": 35,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Body wrapping",
-      "dur": 45,
+      "name": "Depilacija: lycon pazuh",
+      "dur": 15,
       "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Depilacija: lycon nadusnica ili brada",
+      "dur": 10,
+      "price": 10,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Kavitacija 30 min",
+      "dur": 30,
+      "price": 27,
+      "cat": "tijelo"
+    },
+    {
+      "name": "RF tijela 30 min",
+      "dur": 30,
+      "price": 27,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Vakum sa RF 30 min",
+      "dur": 30,
+      "price": 27,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Termo deka 30 min",
+      "dur": 30,
+      "price": 27,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Body wraping",
+      "dur": 30,
+      "price": 14,
       "cat": "tijelo"
     },
     {
       "name": "Vela",
-      "dur": 45,
+      "dur": 30,
       "price": 47,
       "cat": "tijelo"
     },
     {
-      "name": "Maderoterapija, 30 min",
+      "name": "Maderoterapija 30 min",
       "dur": 30,
+      "price": 34,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Maderoterapija 45 min",
+      "dur": 45,
       "price": 40,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Maderoterapija, 45 min",
-      "dur": 45,
-      "price": 50,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Brazilska maderoterapija, 30 min",
-      "dur": 30,
-      "price": 47,
       "cat": "tijelo"
     },
     {
       "name": "Vacuslim 48",
-      "dur": 45,
+      "dur": 30,
       "price": 40,
       "cat": "tijelo"
     },
     {
-      "name": "Maderoterapija + skockica, 30 min",
+      "name": "Maderoterapija + skockica 30 min",
       "dur": 30,
       "price": 47,
       "cat": "tijelo"
     },
     {
-      "name": "Maderoterapija + skockica, 45 min",
+      "name": "Maderoterapija + skockica 45 min",
       "dur": 45,
       "price": 54,
       "cat": "tijelo"
     },
     {
       "name": "Limfna drenaža",
-      "dur": 45,
-      "price": 35,
+      "dur": 30,
+      "price": 27,
       "cat": "tijelo"
     },
     {
       "name": "Preso terapija Manuela",
-      "dur": 45,
-      "price": 35,
-      "cat": "tijelo"
-    },
-    {
-      "name": "Tesla Sculptor, 30 min, 1 sonda",
       "dur": 30,
-      "price": 50,
+      "price": 34,
       "cat": "tijelo"
     },
     {
-      "name": "Kriolipoliza 4D, 1 zona",
-      "dur": 60,
+      "name": "Tesla Sculptor 30 min 1 sonda",
+      "dur": 30,
+      "price": 20,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Kriolipoliza 4D 1 zona",
+      "dur": 45,
       "price": 100,
       "cat": "tijelo"
+    },
+    {
+      "name": "IPL: Brada",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Nadusnica",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Lice",
+      "dur": 20,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Pazuh",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Nadlaktica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Podlaktica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Bikini",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Brazilka",
+      "dur": 10,
+      "price": 25,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Potkoljenica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Natkoljenica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Cijele noge + bikini",
+      "dur": 40,
+      "price": 70,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Cijele noge + brazilka",
+      "dur": 45,
+      "price": 75,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Prsa",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Trbuh",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Donji dio leđa",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Gornji dio leđa",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Cijela leđa",
+      "dur": 20,
+      "price": 40,
+      "cat": "depilacija"
+    },
+    {
+      "name": "IPL: Stražnica",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Brada",
+      "dur": 10,
+      "price": 14,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Nadusnica",
+      "dur": 10,
+      "price": 14,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Lice",
+      "dur": 20,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Pazuh",
+      "dur": 10,
+      "price": 14,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Nadlaktica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Podlaktica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Bikini",
+      "dur": 10,
+      "price": 14,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Brazilka",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Potkoljenica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Natkoljenica",
+      "dur": 15,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Cijele noge + bikini",
+      "dur": 30,
+      "price": 54,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Cijele noge + brazilka",
+      "dur": 30,
+      "price": 60,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Prsa",
+      "dur": 30,
+      "price": 15,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Trbuh",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Donji dio leđa",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Gornji dio leđa",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Cijela leđa",
+      "dur": 20,
+      "price": 27,
+      "cat": "depilacija"
+    },
+    {
+      "name": "SHR: Stražnica",
+      "dur": 10,
+      "price": 20,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Brada",
+      "dur": 15,
+      "price": 29,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Nadusnica",
+      "dur": 15,
+      "price": 29,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Lice",
+      "dur": 45,
+      "price": 60,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Pazuh",
+      "dur": 20,
+      "price": 29,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Nadlaktica",
+      "dur": 40,
+      "price": 91,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Podlaktica",
+      "dur": 40,
+      "price": 91,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Bikini",
+      "dur": 20,
+      "price": 35,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Brazilka",
+      "dur": 30,
+      "price": 56,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Potkoljenica",
+      "dur": 40,
+      "price": 63,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Natkoljenica",
+      "dur": 40,
+      "price": 63,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Cijele noge + bikini",
+      "dur": 90,
+      "price": 161,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Diodni laser: Cijele noge + brazilka",
+      "dur": 120,
+      "price": 176,
+      "cat": "depilacija"
+    },
+    {
+      "name": "Lip blush",
+      "dur": 120,
+      "price": 160,
+      "cat": "lice"
+    },
+    {
+      "name": "Korekcija lip blush unutar mjesec dana",
+      "dur": 60,
+      "price": 80,
+      "cat": "lice"
+    },
+    {
+      "name": "Korekcija lip blush na godišnjoj bazi",
+      "dur": 90,
+      "price": 150,
+      "cat": "lice"
     }
   ]
 }
