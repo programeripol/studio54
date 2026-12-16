@@ -2972,7 +2972,7 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
   .kz-top{right:20px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" href="data/services.json" as="fetch" crossorigin><link rel="preload" href="data/staff.json" as="fetch" crossorigin><link rel="preload" href="data/categories.json" as="fetch" crossorigin><link rel="preload" href="data/info.json" as="fetch" crossorigin><link rel="preload" href="data/hours.json" as="fetch" crossorigin><style id="mn-style">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-serif-text-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-400-normal.woff2" crossorigin><link rel="preload" href="data/services.json" as="fetch" crossorigin><link rel="preload" href="data/staff.json" as="fetch" crossorigin><link rel="preload" href="data/categories.json" as="fetch" crossorigin><link rel="preload" href="data/info.json" as="fetch" crossorigin><link rel="preload" href="data/hours.json" as="fetch" crossorigin><style id="mn-style">
 /* Manuela: identitet (zlatna, crvena, tamno smeđa, krem), baza Studio 54 */
 img[src^="data:image/gif"]{display:none}
 .mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#2e2e2e 0%,rgba(46,46,46,0) 60%),linear-gradient(165deg,#0d0d0d 0%,#111111 55%,#0d0d0d 100%)}
@@ -3020,6 +3020,18 @@ body{background:#F6F4F0}
 .band img,.band .mn-ph{display:block!important;opacity:.5!important;filter:grayscale(.15)}
 .band::after{background:rgba(31,29,27,.6)!important}
 .marq{border-top:1px solid rgba(179,142,74,.45)}
+/* apstraktna pozadina */
+#usluge,#cjenik,#tim,#recenzije,#kontakt,#pitanja{overflow:hidden}
+#usluge>*,#cjenik>*,#tim>*,#recenzije>*,#kontakt>*,#pitanja>*{position:relative;z-index:1}
+#usluge::before,#tim::before,#cjenik::before,#cjenik::after,#recenzije::before,#kontakt::before,#pitanja::before{content:"";position:absolute;pointer-events:none;z-index:0;background-repeat:no-repeat;background-position:center;background-size:contain}
+#usluge::before{background-image:url(img/enso.svg);width:min(95vw,560px);aspect-ratio:1;right:-30%;top:-6%;opacity:.11}
+#tim::before{background-image:url(img/enso2.svg);width:min(95vw,520px);aspect-ratio:1;left:-34%;bottom:-4%;opacity:.09;transform:rotate(40deg)}
+#cjenik::before{inset:0;background-image:url(img/tapeta.webp);background-size:cover;opacity:.07;mix-blend-mode:multiply}
+#cjenik::after{background-image:url(img/potezi.svg);width:min(92vw,560px);aspect-ratio:5/1;right:-8%;top:1.5%;opacity:.9}
+#recenzije::before{background-image:url(img/tockice.svg);width:min(80vw,380px);aspect-ratio:310/210;left:-6%;top:3%;opacity:.9}
+#kontakt::before{background-image:url(img/potezi.svg);width:min(92vw,520px);aspect-ratio:5/1;left:-12%;bottom:2%;opacity:.8;transform:scaleX(-1)}
+#pitanja::before{background-image:url(img/enso.svg);width:min(80vw,420px);aspect-ratio:1;right:-28%;bottom:-18%;opacity:.07;transform:rotate(-70deg)}
+@media(min-width:900px){#usluge::before{right:-4%;width:520px}#tim::before{left:-6%}#cjenik::after{right:2%;width:520px}#recenzije::before{left:3%}}
 </style>
 </head>
 <body>
@@ -3082,7 +3094,7 @@ body{background:#F6F4F0}
 
 <!-- MARQUEE -->
 <div class="marq" aria-hidden="true">
-  <div class="marq-t" id="marq"></div>
+  <div class="marq-t" id="marq"><span>Frizura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Trepavice<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Obrve<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Nokti<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Pedikura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Njega lica<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Depilacija<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Masaže<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Frizura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Trepavice<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Obrve<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Nokti<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Pedikura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Njega lica<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Depilacija<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Masaže<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Frizura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Trepavice<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Obrve<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Nokti<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Pedikura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Njega lica<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Depilacija<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Masaže<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Frizura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Trepavice<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Obrve<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Nokti<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span><span>Pedikura<img class="mq-i" src="img/ic/mn-usne-2.webp" alt="" width="26" height="26"></span><span>Njega lica<img class="mq-i" src="img/ic/mn-oko-2.webp" alt="" width="26" height="26"></span><span>Depilacija<img class="mq-i" src="img/ic/mn-lak-2.webp" alt="" width="26" height="26"></span><span>Masaže<img class="mq-i" src="img/ic/mn-list-2.webp" alt="" width="26" height="26"></span></div>
 </div>
 
 <!-- ABOUT -->
@@ -3123,9 +3135,37 @@ body{background:#F6F4F0}
       <p class="lead rv" data-d="2" data-e="info.0.usl_p">Odaberite područje, a zatim točnu uslugu, stručnjakinju i termin.</p>
     </div>
   </div>
-  <div class="wrap"><div class="svc rv" data-d="1">
-    <!--SVC-->
-  </div></div>
+  <div class="wrap in"><div class="svc rv" data-d="1">
+  <article class="svc-c">
+    <img class="ico ico-img" src="img/ic/mn-usluga-kosa-2.webp" alt="" width="56" height="56">
+    <h3 data-e="info.0.svc0_t">Kosa</h3><p data-e="info.0.svc0_d" style="font-size: 16px;">Šišanje, frizure, pramenovi, bojanje, Cocochoco i muško šišanje.</p>
+    <div class="price"><span data-e="info.0.svc0_p">od 3 €</span><em data-e="info.0.svc0_m">15-150 min</em></div>
+  </article>
+  <article class="svc-c">
+    <img class="ico ico-img" src="img/ic/mn-usluga-oci-2.webp" alt="" width="56" height="56">
+    <h3 data-e="info.0.svc1_t">Trepavice i obrve</h3><p data-e="info.0.svc1_d" style="font-size: 16px;">Ugradnja trepavica, lash lift, brow lift, oblikovanje i kana.</p>
+    <div class="price"><span data-e="info.0.svc1_p">od 10 €</span><em data-e="info.0.svc1_m">10-120 min</em></div>
+  </article>
+  <article class="svc-c">
+    <img class="ico ico-img" src="img/ic/mn-usluga-nokti-2.webp" alt="" width="56" height="56">
+    <h3 data-e="info.0.svc2_t">Nokti i stopala</h3><p data-e="info.0.svc2_d" style="font-size: 16px;">Gel, trajni lak, manikura te estetska i medicinska pedikura.</p>
+    <div class="price"><span data-e="info.0.svc2_p">od 4 €</span><em data-e="info.0.svc2_m">10-105 min</em></div>
+  </article>
+  <article class="svc-c">
+    <img class="ico ico-img" src="img/ic/mn-usluga-lice-2.webp" alt="" width="56" height="56">
+    <h3 data-e="info.0.svc3_t">Njega lica</h3><p data-e="info.0.svc3_d" style="font-size: 16px;">Čišćenje lica, hydrafacial, dermapen, kolagen niti i trajna šminka usana.</p>
+    <div class="price"><span data-e="info.0.svc3_p">od 20 €</span><em data-e="info.0.svc3_m">15-120 min</em></div>
+  </article>
+  <article class="svc-c">
+    <img class="ico ico-img" src="img/ic/mn-usluga-depilacija-2.webp" alt="" width="56" height="56">
+    <h3 data-e="info.0.svc4_t">Depilacija i laser</h3><p data-e="info.0.svc4_d" style="font-size: 16px;">Depilacija voskom i šećernom pastom, IPL, SHR i diodni laser.</p>
+    <div class="price"><span data-e="info.0.svc4_p">od 10 €</span><em data-e="info.0.svc4_m">10-120 min</em></div>
+  </article>
+  <article class="svc-c">
+    <img class="ico ico-img" src="img/ic/mn-usluga-tijelo-2.webp" alt="" width="56" height="56">
+    <h3 data-e="info.0.svc5_t">Masaže i oblikovanje</h3><p data-e="info.0.svc5_d" style="font-size: 16px;">Masaže, refleksoterapija, maderoterapija, kavitacija i kriolipoliza.</p>
+    <div class="price"><span data-e="info.0.svc5_p">od 14 €</span><em data-e="info.0.svc5_m">30-90 min</em></div>
+  </article></div></div>
 </section>
 
 <!-- PRICING -->
@@ -3138,8 +3178,484 @@ body{background:#F6F4F0}
       </div>
       <p class="lead rv" data-d="2" data-e="info.0.cj_p">Točan iznos dogovaramo prije nego krenemo.</p>
     </div>
-    <div class="tabs rv" role="tablist" id="ptabs"><!--PTABS--></div>
-    <div id="ppanels" class="rv" data-d="1"><!--PPANELS--></div>
+    <div class="tabs rv in" role="tablist" id="ptabs"><button class="tab" role="tab" aria-selected="true" data-cat="frizerski" style="font-size: 13px; line-height: 1.45;">Kosa</button><button class="tab" role="tab" aria-selected="false" data-cat="oci" style="font-size: 13px; line-height: 1.45;">Trepavice i obrve</button><button class="tab" role="tab" aria-selected="false" data-cat="nokti" style="font-size: 13px; line-height: 1.45;">Nokti i stopala</button><button class="tab" role="tab" aria-selected="false" data-cat="lice" style="font-size: 13px; line-height: 1.45;">Njega lica</button><button class="tab" role="tab" aria-selected="false" data-cat="depilacija" style="font-size: 13px; line-height: 1.45;">Depilacija i laser</button><button class="tab" role="tab" aria-selected="false" data-cat="tijelo" style="font-size: 13px; line-height: 1.45;">Masaže i oblikovanje</button></div>
+    <div id="ppanels" class="rv in" data-d="1">
+  <div class="plist" data-cat="frizerski" style="display:grid">
+  
+    <div class="pr"><div><h4 data-e="services.0.name">Pranje kose</h4><small data-e="services.0.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.0.price" data-num="">3 €</b></div>
+    <div class="pr"><div><h4 data-e="services.1.name">Pranje i sušenje kose</h4><small data-e="services.1.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.1.price" data-num="">12 €</b></div>
+    <div class="pr"><div><h4 data-e="services.2.name">Šišanje</h4><small data-e="services.2.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.2.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.3.name">Šišanje vrućim škarama</h4><small data-e="services.3.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.3.price" data-num="">20 €</b></div><div class="sg sg-p">Frizura na ravno</div>
+    <div class="pr"><div><h4 data-e="services.4.name">Kratka kosa</h4><small data-e="services.4.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.4.price" data-num="">12 €</b></div>
+    <div class="pr"><div><h4 data-e="services.5.name">Srednja dužina</h4><small data-e="services.5.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.5.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.6.name">Duga kosa</h4><small data-e="services.6.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.6.price" data-num="">16 €</b></div>
+    <div class="pr"><div><h4 data-e="services.7.name">Extra duga kosa</h4><small data-e="services.7.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.7.price" data-num="">18 €</b></div><div class="sg sg-p">Svečana frizura</div>
+    <div class="pr"><div><h4 data-e="services.8.name">Srednja dužina</h4><small data-e="services.8.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.8.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.9.name">Duga kosa</h4><small data-e="services.9.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.9.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.10.name">Extra duga kosa</h4><small data-e="services.10.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.10.price" data-num="">34 €</b></div><div class="sg sg-p">Pramenovi klasični</div>
+    <div class="pr"><div><h4 data-e="services.11.name">Kratka kosa</h4><small data-e="services.11.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.11.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.12.name">Srednja dužina</h4><small data-e="services.12.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.12.price" data-num="">35 €</b></div>
+    <div class="pr"><div><h4 data-e="services.13.name">Duga kosa</h4><small data-e="services.13.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.13.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.14.name">Extra duga kosa</h4><small data-e="services.14.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.14.price" data-num="">45 €</b></div>
+    <div class="pr"><div><h4 data-e="services.15.name">Preljev na pramenove</h4><small data-e="services.15.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.15.price" data-num="">13 €</b></div>
+    <div class="pr"><div><h4 data-e="services.16.name">Balayage pramenovi (nadoplata)</h4><small data-e="services.16.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.16.price" data-num="">17 €</b></div>
+    <div class="pr"><div><h4 data-e="services.17.name">Bojanje izrasta</h4><small data-e="services.17.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.17.price" data-num="">30 €</b></div><div class="sg sg-p">Bojanje cijele dužine</div>
+    <div class="pr"><div><h4 data-e="services.18.name">Kratka kosa</h4><small data-e="services.18.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.18.price" data-num="">32 €</b></div>
+    <div class="pr"><div><h4 data-e="services.19.name">Srednja dužina</h4><small data-e="services.19.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.19.price" data-num="">34 €</b></div>
+    <div class="pr"><div><h4 data-e="services.20.name">Duga kosa</h4><small data-e="services.20.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.20.price" data-num="">36 €</b></div>
+    <div class="pr"><div><h4 data-e="services.21.name">Extra duga kosa</h4><small data-e="services.21.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.21.price" data-num="">38 €</b></div><div class="sg sg-p">Skidanje boje</div>
+    <div class="pr"><div><h4 data-e="services.22.name">Kratka kosa</h4><small data-e="services.22.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.22.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.23.name">Srednja dužina</h4><small data-e="services.23.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.23.price" data-num="">16 €</b></div>
+    <div class="pr"><div><h4 data-e="services.24.name">Duga kosa</h4><small data-e="services.24.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.24.price" data-num="">19 €</b></div>
+    <div class="pr"><div><h4 data-e="services.25.name">Extra duga kosa</h4><small data-e="services.25.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.25.price" data-num="">22 €</b></div><div class="sg sg-p">Cocochoco</div>
+    <div class="pr"><div><h4 data-e="services.26.name">Kratka kosa</h4><small data-e="services.26.dur" data-num="" style="font-size: 16px;">150 min</small></div>
+    <b data-e="services.26.price" data-num="">107 €</b></div>
+    <div class="pr"><div><h4 data-e="services.27.name">Srednja dužina</h4><small data-e="services.27.dur" data-num="" style="font-size: 16px;">150 min</small></div>
+    <b data-e="services.27.price" data-num="">133 €</b></div>
+    <div class="pr"><div><h4 data-e="services.28.name">Duga kosa</h4><small data-e="services.28.dur" data-num="" style="font-size: 16px;">150 min</small></div>
+    <b data-e="services.28.price" data-num="">160 €</b></div>
+    <div class="pr"><div><h4 data-e="services.29.name">Extra duga kosa</h4><small data-e="services.29.dur" data-num="" style="font-size: 16px;">150 min</small></div>
+    <b data-e="services.29.price" data-num="">186 €</b></div>
+    <div class="pr"><div><h4 data-e="services.30.name">Split Ender Pro</h4><small data-e="services.30.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.30.price" data-num="">34 €</b></div>
+    <div class="pr"><div><h4 data-e="services.31.name">Hellen Seward njega kose</h4><small data-e="services.31.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.31.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.32.name">Piling vlasišta</h4><small data-e="services.32.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.32.price" data-num="">7 €</b></div><div class="sg sg-p">Muškarci</div>
+    <div class="pr"><div><h4 data-e="services.33.name">Fazoniranje</h4><small data-e="services.33.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.33.price" data-num="">12 €</b></div>
+    <div class="pr"><div><h4 data-e="services.34.name">Šišanje bez pranja</h4><small data-e="services.34.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.34.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.35.name">Šišanje s pranjem</h4><small data-e="services.35.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.35.price" data-num="">16 €</b></div>
+    <div class="pr"><div><h4 data-e="services.36.name">Šišanje mašinicom</h4><small data-e="services.36.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.36.price" data-num="">10 €</b></div>
+  </div>
+  <div class="plist" data-cat="oci" style="display:none">
+  
+    <div class="pr"><div><h4 data-e="services.102.name">Prva ugradnja - 1 na 1</h4><small data-e="services.102.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.102.price" data-num="">45 €</b></div>
+    <div class="pr"><div><h4 data-e="services.103.name">Nadopuna do 14 dana 1 na 1</h4><small data-e="services.103.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.103.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.104.name">Nadopuna do 21 dan 1 na 1</h4><small data-e="services.104.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.104.price" data-num="">33 €</b></div>
+    <div class="pr"><div><h4 data-e="services.105.name">Nadopuna preko 21 dan 1 na 1</h4><small data-e="services.105.dur" data-num="" style="font-size: 16px;">75 min</small></div>
+    <b data-e="services.105.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.106.name">Prva ugradnja 3D</h4><small data-e="services.106.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.106.price" data-num="">50 €</b></div>
+    <div class="pr"><div><h4 data-e="services.107.name">Prva ugradnja 6D</h4><small data-e="services.107.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.107.price" data-num="">60 €</b></div>
+    <div class="pr"><div><h4 data-e="services.108.name">Nadopuna do 14 dana 3d/6d</h4><small data-e="services.108.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.108.price" data-num="">28 €</b></div>
+    <div class="pr"><div><h4 data-e="services.109.name">Nadopuna do 21 dan 3d/6d</h4><small data-e="services.109.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.109.price" data-num="">36 €</b></div>
+    <div class="pr"><div><h4 data-e="services.110.name">Nadopuna preko 21 dan 3d/6d</h4><small data-e="services.110.dur" data-num="" style="font-size: 16px;">75 min</small></div>
+    <b data-e="services.110.price" data-num="">43 €</b></div>
+    <div class="pr"><div><h4 data-e="services.111.name">Skidanje trepavica</h4><small data-e="services.111.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.111.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.112.name">Lash lift</h4><small data-e="services.112.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.112.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.113.name">Brow lift</h4><small data-e="services.113.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.113.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.114.name">Čupanje obrva pincetom</h4><small data-e="services.114.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.114.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.115.name">Čupanje obrva koncem</h4><small data-e="services.115.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.115.price" data-num="">11 €</b></div>
+    <div class="pr"><div><h4 data-e="services.116.name">Bojanje obrva bojom</h4><small data-e="services.116.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.116.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.117.name">Bojanje obrva kanom</h4><small data-e="services.117.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.117.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.118.name">Bojanje trepavica bojom</h4><small data-e="services.118.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.118.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.119.name">Korejski lash lift</h4><small data-e="services.119.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.119.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.120.name">Korejski brow lift</h4><small data-e="services.120.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.120.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.121.name">Ugradnja trepavica klasične 1 na 1 led lampom</h4><small data-e="services.121.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.121.price" data-num="">55 €</b></div>
+    <div class="pr"><div><h4 data-e="services.122.name">Nadopuna do 14 dana 1 na 1 LED lampom</h4><small data-e="services.122.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.122.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.123.name">Nadopuna do 21 dan 1 na 1 LED lampom</h4><small data-e="services.123.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.123.price" data-num="">38 €</b></div>
+    <div class="pr"><div><h4 data-e="services.124.name">Nadopuna preko 21 dan 1 na 1 LED lampa</h4><small data-e="services.124.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.124.price" data-num="">45 €</b></div>
+    <div class="pr"><div><h4 data-e="services.125.name">Ugradnja trepavica volumen 3D led lampom</h4><small data-e="services.125.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.125.price" data-num="">60 €</b></div>
+    <div class="pr"><div><h4 data-e="services.126.name">Ugradnja trepavica volumen 6D led lampom</h4><small data-e="services.126.dur" data-num="" style="font-size: 16px;">105 min</small></div>
+    <b data-e="services.126.price" data-num="">70 €</b></div>
+    <div class="pr"><div><h4 data-e="services.127.name">Nadopuna do 14 dana 3d/6d LED lampom</h4><small data-e="services.127.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.127.price" data-num="">33 €</b></div>
+    <div class="pr"><div><h4 data-e="services.128.name">Nadopuna do 21 dan 3d/6d LED lampom</h4><small data-e="services.128.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.128.price" data-num="">41 €</b></div>
+    <div class="pr"><div><h4 data-e="services.129.name">Nadopuna preko 21 dan 3d/6d LED lampom</h4><small data-e="services.129.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.129.price" data-num="">48 €</b></div>
+    <div class="pr"><div><h4 data-e="services.130.name">Puder obrve</h4><small data-e="services.130.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.130.price" data-num="">130 €</b></div>
+    <div class="pr"><div><h4 data-e="services.131.name">Puder obrve godišnja korekcija</h4><small data-e="services.131.dur" data-num="" style="font-size: 16px;">80 min</small></div>
+    <b data-e="services.131.price" data-num="">120 €</b></div>
+    <div class="pr"><div><h4 data-e="services.132.name">Puder korekcija unutar mj dana od iscrtavanja</h4><small data-e="services.132.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.132.price" data-num="">80 €</b></div>
+  </div>
+  <div class="plist" data-cat="nokti" style="display:none">
+  
+    <div class="pr"><div><h4 data-e="services.37.name">Geliranje prirodnog nokta S-M dužina</h4><small data-e="services.37.dur" data-num="" style="font-size: 16px;">75 min</small></div>
+    <b data-e="services.37.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.38.name">Geliranje prirodnog nokta L dužina</h4><small data-e="services.38.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.38.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.39.name">Geliranje prirodnog nokta XL dužina</h4><small data-e="services.39.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.39.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.40.name">Ugradnja noktiju na tipse ili šablone S-M dužina</h4><small data-e="services.40.dur" data-num="" style="font-size: 16px;">105 min</small></div>
+    <b data-e="services.40.price" data-num="">45 €</b></div>
+    <div class="pr"><div><h4 data-e="services.41.name">Ugradnja noktiju na tipse ili šablone L dužina</h4><small data-e="services.41.dur" data-num="" style="font-size: 16px;">105 min</small></div>
+    <b data-e="services.41.price" data-num="">50 €</b></div>
+    <div class="pr"><div><h4 data-e="services.42.name">Ugradnja noktiju na tipse ili šablone XL dužina</h4><small data-e="services.42.dur" data-num="" style="font-size: 16px;">105 min</small></div>
+    <b data-e="services.42.price" data-num="">50 €</b></div>
+    <div class="pr"><div><h4 data-e="services.43.name">Skidanje gela</h4><small data-e="services.43.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.43.price" data-num="">7 €</b></div>
+    <div class="pr"><div><h4 data-e="services.44.name">Trajni lak ruke</h4><small data-e="services.44.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.44.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.45.name">Trajni lak ruke + french</h4><small data-e="services.45.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.45.price" data-num="">35 €</b></div>
+    <div class="pr"><div><h4 data-e="services.46.name">Trajni lak ruke+noge</h4><small data-e="services.46.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.46.price" data-num="">54 €</b></div>
+    <div class="pr"><div><h4 data-e="services.47.name">Trajni lak noge</h4><small data-e="services.47.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.47.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.48.name">Skidanje trajnog laka</h4><small data-e="services.48.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.48.price" data-num="">5 €</b></div>
+    <div class="pr"><div><h4 data-e="services.49.name">Lakiranje noktiju</h4><small data-e="services.49.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.49.price" data-num="">5 €</b></div>
+    <div class="pr"><div><h4 data-e="services.50.name">Manikura obična</h4><small data-e="services.50.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.50.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.51.name">Manikura ruska</h4><small data-e="services.51.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.51.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.52.name">Medicinska pedikura</h4><small data-e="services.52.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.52.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.53.name">Medicinska pedikura+trajni lak noge</h4><small data-e="services.53.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.53.price" data-num="">57 €</b></div>
+    <div class="pr"><div><h4 data-e="services.54.name">Estetska pedikura</h4><small data-e="services.54.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.54.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.55.name">Estetska pedikura+trajni noge</h4><small data-e="services.55.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.55.price" data-num="">50 €</b></div>
+    <div class="pr"><div><h4 data-e="services.56.name">Ruska pedikura</h4><small data-e="services.56.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.56.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.57.name">Ozon (ruke ili noge) svi nokti</h4><small data-e="services.57.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.57.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.58.name">Uklanjanje bradavice ozonom</h4><small data-e="services.58.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.58.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.59.name">Uklanjanje bradavice elektrokoagulacijom</h4><small data-e="services.59.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.59.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.60.name">Tretman biolaserom</h4><small data-e="services.60.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.60.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.61.name">Parafin</h4><small data-e="services.61.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.61.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.62.name">Vađenje jednog kurjeg oka/natisak</h4><small data-e="services.62.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.62.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.63.name">Kontrola jednog palca</h4><small data-e="services.63.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.63.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.64.name">Popravak 1 nokta trajni lak</h4><small data-e="services.64.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.64.price" data-num="">4 €</b></div>
+    <div class="pr"><div><h4 data-e="services.65.name">Popravak 1 nokta gel</h4><small data-e="services.65.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.65.price" data-num="">5 €</b></div>
+    <div class="pr"><div><h4 data-e="services.66.name">Ozon 1 nokat</h4><small data-e="services.66.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.66.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.67.name">Ozon 2 nokta</h4><small data-e="services.67.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.67.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.68.name">Kontrola 2 palca</h4><small data-e="services.68.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.68.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.69.name">Rezanje svih noktiju na nogama</h4><small data-e="services.69.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.69.price" data-num="">15 €</b></div>
+  </div>
+  <div class="plist" data-cat="lice" style="display:none">
+  
+    <div class="pr"><div><h4 data-e="services.78.name">Klasično čišćenje lica</h4><small data-e="services.78.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.78.price" data-num="">50 €</b></div>
+    <div class="pr"><div><h4 data-e="services.79.name">Hydrafacial basic</h4><small data-e="services.79.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.79.price" data-num="">60 €</b></div>
+    <div class="pr"><div><h4 data-e="services.80.name">Hydrafacial deluxe</h4><small data-e="services.80.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.80.price" data-num="">80 €</b></div>
+    <div class="pr"><div><h4 data-e="services.81.name">Njega lica</h4><small data-e="services.81.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.81.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.82.name">Biolaser</h4><small data-e="services.82.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.82.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.83.name">Dijamantna mikrodermoabrazija</h4><small data-e="services.83.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.83.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.84.name">RF lica</h4><small data-e="services.84.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.84.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.85.name">10 kolagen niti mikra dermapenom RF lica</h4><small data-e="services.85.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.85.price" data-num="">90 €</b></div>
+    <div class="pr"><div><h4 data-e="services.86.name">Tretman lica kisikom (oxygen)</h4><small data-e="services.86.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.86.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.87.name">3D super lift(uzv)</h4><small data-e="services.87.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.87.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.88.name">Dermapen</h4><small data-e="services.88.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.88.price" data-num="">67 €</b></div>
+    <div class="pr"><div><h4 data-e="services.89.name">Mikrodermoabrazija dermapenom</h4><small data-e="services.89.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.89.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.90.name">Mezoterapija bez igle</h4><small data-e="services.90.dur" data-num="" style="font-size: 16px;">75 min</small></div>
+    <b data-e="services.90.price" data-num="">67 €</b></div>
+    <div class="pr"><div><h4 data-e="services.91.name">Zatezanje kože Plasma V Combo</h4><small data-e="services.91.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.91.price" data-num="">80 €</b></div>
+    <div class="pr"><div><h4 data-e="services.92.name">Podizanje kapaka plazmom</h4><small data-e="services.92.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.92.price" data-num="">80 €</b></div>
+    <div class="pr"><div><h4 data-e="services.93.name">Voćne kiseline</h4><small data-e="services.93.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.93.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.94.name">LED lampa</h4><small data-e="services.94.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.94.price" data-num="">34 €</b></div>
+    <div class="pr"><div><h4 data-e="services.95.name">Kemijski piling - uklanjanje mrlja</h4><small data-e="services.95.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.95.price" data-num="">93 €</b></div>
+    <div class="pr"><div><h4 data-e="services.96.name">Kemijski piling - problemi S aknama</h4><small data-e="services.96.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.96.price" data-num="">67 €</b></div>
+    <div class="pr"><div><h4 data-e="services.97.name">Kemijski piling - Hollywood</h4><small data-e="services.97.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.97.price" data-num="">67 €</b></div>
+    <div class="pr"><div><h4 data-e="services.98.name">Maderoterapija lica</h4><small data-e="services.98.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.98.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.99.name">Šminkanje</h4><small data-e="services.99.dur" data-num="" style="font-size: 16px;">75 min</small></div>
+    <b data-e="services.99.price" data-num="">50 €</b></div>
+    <div class="pr"><div><h4 data-e="services.100.name">Oxygen bubbles</h4><small data-e="services.100.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.100.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.101.name">GLASS SKIN tretman lica</h4><small data-e="services.101.dur" data-num="" style="font-size: 16px;">50 min</small></div>
+    <b data-e="services.101.price" data-num="">35 €</b></div>
+    <div class="pr"><div><h4 data-e="services.226.name">Lip blush</h4><small data-e="services.226.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.226.price" data-num="">160 €</b></div>
+    <div class="pr"><div><h4 data-e="services.227.name">Korekcija lip blush unutar mjesec dana</h4><small data-e="services.227.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.227.price" data-num="">80 €</b></div>
+    <div class="pr"><div><h4 data-e="services.228.name">Korekcija lip blush na godišnjoj bazi</h4><small data-e="services.228.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.228.price" data-num="">150 €</b></div>
+  </div>
+  <div class="plist" data-cat="depilacija" style="display:none">
+  <div class="sg sg-p">Depilacija</div>
+    <div class="pr"><div><h4 data-e="services.133.name">Lycon bikini depilacija</h4><small data-e="services.133.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.133.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.134.name">Lycon brazilka depilacija</h4><small data-e="services.134.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.134.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.135.name">Cijele noge vosak</h4><small data-e="services.135.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.135.price" data-num="">30 €</b></div>
+    <div class="pr"><div><h4 data-e="services.136.name">Cijele noge šećerna pasta</h4><small data-e="services.136.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.136.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.137.name">Pola noge vosak</h4><small data-e="services.137.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.137.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.138.name">Pola noge šećerna pasta</h4><small data-e="services.138.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.138.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.139.name">Bikini vosak</h4><small data-e="services.139.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.139.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.140.name">Bikini šećerna pasta</h4><small data-e="services.140.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.140.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.141.name">Brazilka vosak</h4><small data-e="services.141.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.141.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.142.name">Brazilka šećerna pasta</h4><small data-e="services.142.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.142.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.143.name">Ruke vosak</h4><small data-e="services.143.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.143.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.144.name">Ruke šećerna pasta</h4><small data-e="services.144.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.144.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.145.name">Pazuh vosak</h4><small data-e="services.145.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.145.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.146.name">Pazuh šećerna pasta</h4><small data-e="services.146.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.146.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.147.name">Lice vosak</h4><small data-e="services.147.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.147.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.148.name">Lice šećerna pasta</h4><small data-e="services.148.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.148.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.149.name">Leđa gornji dio vosak</h4><small data-e="services.149.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.149.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.150.name">Leđa gornji dio šećerna pasta</h4><small data-e="services.150.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.150.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.151.name">Leđa donji dio vosak</h4><small data-e="services.151.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.151.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.152.name">Leđa donji dio šećerna pasta</h4><small data-e="services.152.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.152.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.153.name">Prsa vosak</h4><small data-e="services.153.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.153.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.154.name">Prsa šećerna pasta</h4><small data-e="services.154.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.154.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.155.name">Trbuh vosak</h4><small data-e="services.155.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.155.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.156.name">Trbuh šećerna pasta</h4><small data-e="services.156.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.156.price" data-num="">16 €</b></div>
+    <div class="pr"><div><h4 data-e="services.157.name">Guza vosak</h4><small data-e="services.157.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.157.price" data-num="">11 €</b></div>
+    <div class="pr"><div><h4 data-e="services.158.name">Guza šećerna pasta</h4><small data-e="services.158.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.158.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.159.name">Čupanje koncem nadusnica</h4><small data-e="services.159.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.159.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.160.name">Čupanje koncem brada</h4><small data-e="services.160.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.160.price" data-num="">10 €</b></div>
+    <div class="pr"><div><h4 data-e="services.161.name">Lycon pazuh</h4><small data-e="services.161.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.161.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.162.name">Lycon nadusnica ili brada</h4><small data-e="services.162.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.162.price" data-num="">10 €</b></div><div class="sg sg-p">IPL</div>
+    <div class="pr"><div><h4 data-e="services.178.name">Brada</h4><small data-e="services.178.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.178.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.179.name">Nadusnica</h4><small data-e="services.179.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.179.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.180.name">Lice</h4><small data-e="services.180.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.180.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.181.name">Pazuh</h4><small data-e="services.181.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.181.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.182.name">Nadlaktica</h4><small data-e="services.182.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.182.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.183.name">Podlaktica</h4><small data-e="services.183.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.183.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.184.name">Bikini</h4><small data-e="services.184.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.184.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.185.name">Brazilka</h4><small data-e="services.185.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.185.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.186.name">Potkoljenica</h4><small data-e="services.186.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.186.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.187.name">Natkoljenica</h4><small data-e="services.187.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.187.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.188.name">Cijele noge + bikini</h4><small data-e="services.188.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.188.price" data-num="">70 €</b></div>
+    <div class="pr"><div><h4 data-e="services.189.name">Cijele noge + brazilka</h4><small data-e="services.189.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.189.price" data-num="">75 €</b></div>
+    <div class="pr"><div><h4 data-e="services.190.name">Prsa</h4><small data-e="services.190.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.190.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.191.name">Trbuh</h4><small data-e="services.191.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.191.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.192.name">Donji dio leđa</h4><small data-e="services.192.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.192.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.193.name">Gornji dio leđa</h4><small data-e="services.193.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.193.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.194.name">Cijela leđa</h4><small data-e="services.194.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.194.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.195.name">Stražnica</h4><small data-e="services.195.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.195.price" data-num="">20 €</b></div><div class="sg sg-p">SHR</div>
+    <div class="pr"><div><h4 data-e="services.196.name">Brada</h4><small data-e="services.196.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.196.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.197.name">Nadusnica</h4><small data-e="services.197.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.197.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.198.name">Lice</h4><small data-e="services.198.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.198.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.199.name">Pazuh</h4><small data-e="services.199.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.199.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.200.name">Nadlaktica</h4><small data-e="services.200.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.200.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.201.name">Podlaktica</h4><small data-e="services.201.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.201.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.202.name">Bikini</h4><small data-e="services.202.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.202.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.203.name">Brazilka</h4><small data-e="services.203.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.203.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.204.name">Potkoljenica</h4><small data-e="services.204.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.204.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.205.name">Natkoljenica</h4><small data-e="services.205.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.205.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.206.name">Cijele noge + bikini</h4><small data-e="services.206.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.206.price" data-num="">54 €</b></div>
+    <div class="pr"><div><h4 data-e="services.207.name">Cijele noge + brazilka</h4><small data-e="services.207.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.207.price" data-num="">60 €</b></div>
+    <div class="pr"><div><h4 data-e="services.208.name">Prsa</h4><small data-e="services.208.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.208.price" data-num="">15 €</b></div>
+    <div class="pr"><div><h4 data-e="services.209.name">Trbuh</h4><small data-e="services.209.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.209.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.210.name">Donji dio leđa</h4><small data-e="services.210.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.210.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.211.name">Gornji dio leđa</h4><small data-e="services.211.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.211.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.212.name">Cijela leđa</h4><small data-e="services.212.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.212.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.213.name">Stražnica</h4><small data-e="services.213.dur" data-num="" style="font-size: 16px;">10 min</small></div>
+    <b data-e="services.213.price" data-num="">20 €</b></div><div class="sg sg-p">Diodni laser</div>
+    <div class="pr"><div><h4 data-e="services.214.name">Brada</h4><small data-e="services.214.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.214.price" data-num="">29 €</b></div>
+    <div class="pr"><div><h4 data-e="services.215.name">Nadusnica</h4><small data-e="services.215.dur" data-num="" style="font-size: 16px;">15 min</small></div>
+    <b data-e="services.215.price" data-num="">29 €</b></div>
+    <div class="pr"><div><h4 data-e="services.216.name">Lice</h4><small data-e="services.216.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.216.price" data-num="">60 €</b></div>
+    <div class="pr"><div><h4 data-e="services.217.name">Pazuh</h4><small data-e="services.217.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.217.price" data-num="">29 €</b></div>
+    <div class="pr"><div><h4 data-e="services.218.name">Nadlaktica</h4><small data-e="services.218.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.218.price" data-num="">91 €</b></div>
+    <div class="pr"><div><h4 data-e="services.219.name">Podlaktica</h4><small data-e="services.219.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.219.price" data-num="">91 €</b></div>
+    <div class="pr"><div><h4 data-e="services.220.name">Bikini</h4><small data-e="services.220.dur" data-num="" style="font-size: 16px;">20 min</small></div>
+    <b data-e="services.220.price" data-num="">35 €</b></div>
+    <div class="pr"><div><h4 data-e="services.221.name">Brazilka</h4><small data-e="services.221.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.221.price" data-num="">56 €</b></div>
+    <div class="pr"><div><h4 data-e="services.222.name">Potkoljenica</h4><small data-e="services.222.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.222.price" data-num="">63 €</b></div>
+    <div class="pr"><div><h4 data-e="services.223.name">Natkoljenica</h4><small data-e="services.223.dur" data-num="" style="font-size: 16px;">40 min</small></div>
+    <b data-e="services.223.price" data-num="">63 €</b></div>
+    <div class="pr"><div><h4 data-e="services.224.name">Cijele noge + bikini</h4><small data-e="services.224.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.224.price" data-num="">161 €</b></div>
+    <div class="pr"><div><h4 data-e="services.225.name">Cijele noge + brazilka</h4><small data-e="services.225.dur" data-num="" style="font-size: 16px;">120 min</small></div>
+    <b data-e="services.225.price" data-num="">176 €</b></div>
+  </div>
+  <div class="plist" data-cat="tijelo" style="display:none">
+  
+    <div class="pr"><div><h4 data-e="services.70.name">Masaža cijelog tijela 60 minuta</h4><small data-e="services.70.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.70.price" data-num="">45 €</b></div>
+    <div class="pr"><div><h4 data-e="services.71.name">Masaža parcijalna 30 minuta</h4><small data-e="services.71.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.71.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.72.name">Anticelulitna masaža</h4><small data-e="services.72.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.72.price" data-num="">25 €</b></div>
+    <div class="pr"><div><h4 data-e="services.73.name">Refleksoterapija 60 minuta</h4><small data-e="services.73.dur" data-num="" style="font-size: 16px;">60 min</small></div>
+    <b data-e="services.73.price" data-num="">35 €</b></div>
+    <div class="pr"><div><h4 data-e="services.74.name">Refleksoterapija 90 minuta</h4><small data-e="services.74.dur" data-num="" style="font-size: 16px;">90 min</small></div>
+    <b data-e="services.74.price" data-num="">50 €</b></div><div class="sg sg-p">Masaža lica</div>
+    <div class="pr"><div><h4 data-e="services.75.name">Vrata i dekoltea</h4><small data-e="services.75.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.75.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.76.name">Vrata i dekoltea smiljem</h4><small data-e="services.76.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.76.price" data-num="">24 €</b></div>
+    <div class="pr"><div><h4 data-e="services.77.name">LOMI NUI masaža 45 min</h4><small data-e="services.77.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.77.price" data-num="">35 €</b></div>
+    <div class="pr"><div><h4 data-e="services.163.name">Kavitacija 30 min</h4><small data-e="services.163.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.163.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.164.name">RF tijela 30 min</h4><small data-e="services.164.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.164.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.165.name">Vakum sa RF 30 min</h4><small data-e="services.165.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.165.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.166.name">Termo deka 30 min</h4><small data-e="services.166.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.166.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.167.name">Body wraping</h4><small data-e="services.167.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.167.price" data-num="">14 €</b></div>
+    <div class="pr"><div><h4 data-e="services.168.name">Vela</h4><small data-e="services.168.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.168.price" data-num="">47 €</b></div>
+    <div class="pr"><div><h4 data-e="services.169.name">Maderoterapija 30 min</h4><small data-e="services.169.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.169.price" data-num="">34 €</b></div>
+    <div class="pr"><div><h4 data-e="services.170.name">Maderoterapija 45 min</h4><small data-e="services.170.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.170.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.171.name">Vacuslim 48</h4><small data-e="services.171.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.171.price" data-num="">40 €</b></div>
+    <div class="pr"><div><h4 data-e="services.172.name">Maderoterapija + skockica 30 min</h4><small data-e="services.172.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.172.price" data-num="">47 €</b></div>
+    <div class="pr"><div><h4 data-e="services.173.name">Maderoterapija + skockica 45 min</h4><small data-e="services.173.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.173.price" data-num="">54 €</b></div>
+    <div class="pr"><div><h4 data-e="services.174.name">Limfna drenaža</h4><small data-e="services.174.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.174.price" data-num="">27 €</b></div>
+    <div class="pr"><div><h4 data-e="services.175.name">Preso terapija Manuela</h4><small data-e="services.175.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.175.price" data-num="">34 €</b></div>
+    <div class="pr"><div><h4 data-e="services.176.name">Tesla Sculptor 30 min 1 sonda</h4><small data-e="services.176.dur" data-num="" style="font-size: 16px;">30 min</small></div>
+    <b data-e="services.176.price" data-num="">20 €</b></div>
+    <div class="pr"><div><h4 data-e="services.177.name">Kriolipoliza 4D 1 zona</h4><small data-e="services.177.dur" data-num="" style="font-size: 16px;">45 min</small></div>
+    <b data-e="services.177.price" data-num="">100 €</b></div>
+  </div></div>
     
   </div>
 </section>
@@ -3183,7 +3699,941 @@ body{background:#F6F4F0}
       <div class="pane on" data-p="0">
         <h3 style="margin-bottom:12px" data-e="info.0.opt_h">Koje usluge želite?</h3>
         <p class="opt-hint" data-e="info.0.opt_hint">Možete odabrati više usluga - vrijeme i cijena se zbrajaju.</p>
-        <div class="opts" id="svcOpts"></div>
+        <div class="opts" id="svcOpts">
+  <div class="cat open" data-c="frizerski">
+   <button type="button" class="cat-h" aria-expanded="true"><span>Kosa</span><span class="cn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <div class="cat-b">
+  <button type="button" class="opt opt-multi" data-id="pranje-kose" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pranje kose</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">3 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="pranje-i-susenje-kose" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pranje i sušenje kose</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">12 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="sisanje" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Šišanje</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="sisanje-vrucim-skarama" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Šišanje vrućim škarama</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">20 €</span></button><div class="sg">Frizura na ravno</div>
+  <button type="button" class="opt opt-multi" data-id="frizura-na-ravno-kratka-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kratka kosa</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">12 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="frizura-na-ravno-srednja-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Srednja dužina</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="frizura-na-ravno-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Duga kosa</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">16 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="frizura-na-ravno-extra-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Extra duga kosa</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">18 €</span></button><div class="sg">Svečana frizura</div>
+  <button type="button" class="opt opt-multi" data-id="svecana-frizura-srednja-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Srednja dužina</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="svecana-frizura-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Duga kosa</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="svecana-frizura-extra-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Extra duga kosa</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">34 €</span></button><div class="sg">Pramenovi klasični</div>
+  <button type="button" class="opt opt-multi" data-id="pramenovi-klasicni-kratka-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kratka kosa</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="pramenovi-klasicni-srednja-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Srednja dužina</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">35 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="pramenovi-klasicni-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Duga kosa</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="pramenovi-klasicni-extra-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Extra duga kosa</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">45 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="preljev-na-pramenove" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Preljev na pramenove</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">13 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="balayage-pramenovi-nadoplata" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Balayage pramenovi (nadoplata)</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">17 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-izrasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bojanje izrasta</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">30 €</span></button><div class="sg">Bojanje cijele dužine</div>
+  <button type="button" class="opt opt-multi" data-id="bojanje-cijele-duzine-kratka-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kratka kosa</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">32 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-cijele-duzine-srednja-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Srednja dužina</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">34 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-cijele-duzine-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Duga kosa</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">36 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-cijele-duzine-extra-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Extra duga kosa</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">38 €</span></button><div class="sg">Skidanje boje</div>
+  <button type="button" class="opt opt-multi" data-id="skidanje-boje-kratka-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kratka kosa</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="skidanje-boje-srednja-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Srednja dužina</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">16 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="skidanje-boje-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Duga kosa</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">19 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="skidanje-boje-extra-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Extra duga kosa</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">22 €</span></button><div class="sg">Cocochoco</div>
+  <button type="button" class="opt opt-multi" data-id="cocochoco-kratka-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kratka kosa</span><span class="m" style="font-size: 16px;">150 min</span></span>
+    <span class="p">107 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="cocochoco-srednja-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Srednja dužina</span><span class="m" style="font-size: 16px;">150 min</span></span>
+    <span class="p">133 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="cocochoco-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Duga kosa</span><span class="m" style="font-size: 16px;">150 min</span></span>
+    <span class="p">160 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="cocochoco-extra-duga-kosa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Extra duga kosa</span><span class="m" style="font-size: 16px;">150 min</span></span>
+    <span class="p">186 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="split-ender-pro" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Split Ender Pro</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">34 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="hellen-seward-njega-kose" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Hellen Seward njega kose</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="piling-vlasista" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Piling vlasišta</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">7 €</span></button><div class="sg">Muškarci</div>
+  <button type="button" class="opt opt-multi" data-id="muskarci-fazoniranje" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Fazoniranje</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">12 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="muskarci-sisanje-bez-pranja" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Šišanje bez pranja</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="muskarci-sisanje-s-pranjem" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Šišanje s pranjem</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">16 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="muskarci-sisanje-masinicom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Šišanje mašinicom</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">10 €</span></button></div></div>
+  <div class="cat" data-c="oci">
+   <button type="button" class="cat-h" aria-expanded="false"><span>Trepavice i obrve</span><span class="cn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <div class="cat-b">
+  <button type="button" class="opt opt-multi" data-id="prva-ugradnja-1-na-1" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prva ugradnja - 1 na 1</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">45 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-14-dana-1-na-1" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 14 dana 1 na 1</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-21-dan-1-na-1" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 21 dan 1 na 1</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">33 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-preko-21-dan-1-na-1" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna preko 21 dan 1 na 1</span><span class="m" style="font-size: 16px;">75 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="prva-ugradnja-3d" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prva ugradnja 3D</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">50 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="prva-ugradnja-6d" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prva ugradnja 6D</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">60 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-14-dana-3d-6d" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 14 dana 3d/6d</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">28 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-21-dan-3d-6d" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 21 dan 3d/6d</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">36 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-preko-21-dan-3d-6d" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna preko 21 dan 3d/6d</span><span class="m" style="font-size: 16px;">75 min</span></span>
+    <span class="p">43 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="skidanje-trepavica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Skidanje trepavica</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="lash-lift" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lash lift</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="brow-lift" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brow lift</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="cupanje-obrva-pincetom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Čupanje obrva pincetom</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="cupanje-obrva-koncem" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Čupanje obrva koncem</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">11 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-obrva-bojom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bojanje obrva bojom</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-obrva-kanom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bojanje obrva kanom</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="bojanje-trepavica-bojom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bojanje trepavica bojom</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="korejski-lash-lift" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Korejski lash lift</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="korejski-brow-lift" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Korejski brow lift</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ugradnja-trepavica-klasicne-1-na-1-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ugradnja trepavica klasične 1 na 1 led lampom</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">55 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-14-dana-1-na-1-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 14 dana 1 na 1 LED lampom</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-21-dan-1-na-1-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 21 dan 1 na 1 LED lampom</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">38 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-preko-21-dan-1-na-1-led-lampa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna preko 21 dan 1 na 1 LED lampa</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">45 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ugradnja-trepavica-volumen-3d-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ugradnja trepavica volumen 3D led lampom</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">60 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ugradnja-trepavica-volumen-6d-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ugradnja trepavica volumen 6D led lampom</span><span class="m" style="font-size: 16px;">105 min</span></span>
+    <span class="p">70 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-14-dana-3d-6d-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 14 dana 3d/6d LED lampom</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">33 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-do-21-dan-3d-6d-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna do 21 dan 3d/6d LED lampom</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">41 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="nadopuna-preko-21-dan-3d-6d-led-lampom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadopuna preko 21 dan 3d/6d LED lampom</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">48 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="puder-obrve" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Puder obrve</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">130 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="puder-obrve-godisnja-korekcija" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Puder obrve godišnja korekcija</span><span class="m" style="font-size: 16px;">80 min</span></span>
+    <span class="p">120 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="puder-korekcija-unutar-mj-dana-od-iscrtavanja" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Puder korekcija unutar mj dana od iscrtavanja</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">80 €</span></button></div></div>
+  <div class="cat" data-c="nokti">
+   <button type="button" class="cat-h" aria-expanded="false"><span>Nokti i stopala</span><span class="cn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <div class="cat-b">
+  <button type="button" class="opt opt-multi" data-id="geliranje-prirodnog-nokta-s-m-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Geliranje prirodnog nokta S-M dužina</span><span class="m" style="font-size: 16px;">75 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="geliranje-prirodnog-nokta-l-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Geliranje prirodnog nokta L dužina</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="geliranje-prirodnog-nokta-xl-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Geliranje prirodnog nokta XL dužina</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ugradnja-noktiju-na-tipse-ili-sablone-s-m-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ugradnja noktiju na tipse ili šablone S-M dužina</span><span class="m" style="font-size: 16px;">105 min</span></span>
+    <span class="p">45 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ugradnja-noktiju-na-tipse-ili-sablone-l-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ugradnja noktiju na tipse ili šablone L dužina</span><span class="m" style="font-size: 16px;">105 min</span></span>
+    <span class="p">50 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ugradnja-noktiju-na-tipse-ili-sablone-xl-duzina" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ugradnja noktiju na tipse ili šablone XL dužina</span><span class="m" style="font-size: 16px;">105 min</span></span>
+    <span class="p">50 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="skidanje-gela" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Skidanje gela</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">7 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="trajni-lak-ruke" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trajni lak ruke</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="trajni-lak-ruke-french" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trajni lak ruke + french</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">35 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="trajni-lak-ruke-noge" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trajni lak ruke+noge</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">54 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="trajni-lak-noge" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trajni lak noge</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="skidanje-trajnog-laka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Skidanje trajnog laka</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">5 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="lakiranje-noktiju" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lakiranje noktiju</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">5 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="manikura-obicna" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Manikura obična</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="manikura-ruska" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Manikura ruska</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="medicinska-pedikura" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Medicinska pedikura</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="medicinska-pedikura-trajni-lak-noge" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Medicinska pedikura+trajni lak noge</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">57 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="estetska-pedikura" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Estetska pedikura</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="estetska-pedikura-trajni-noge" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Estetska pedikura+trajni noge</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">50 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ruska-pedikura" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ruska pedikura</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ozon-ruke-ili-noge-svi-nokti" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ozon (ruke ili noge) svi nokti</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="uklanjanje-bradavice-ozonom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Uklanjanje bradavice ozonom</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="uklanjanje-bradavice-elektrokoagulacijom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Uklanjanje bradavice elektrokoagulacijom</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="tretman-biolaserom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Tretman biolaserom</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="parafin" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Parafin</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="va-enje-jednog-kurjeg-oka-natisak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Vađenje jednog kurjeg oka/natisak</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kontrola-jednog-palca" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kontrola jednog palca</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="popravak-1-nokta-trajni-lak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Popravak 1 nokta trajni lak</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">4 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="popravak-1-nokta-gel" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Popravak 1 nokta gel</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">5 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ozon-1-nokat" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ozon 1 nokat</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ozon-2-nokta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ozon 2 nokta</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kontrola-2-palca" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kontrola 2 palca</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="rezanje-svih-noktiju-na-nogama" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Rezanje svih noktiju na nogama</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">15 €</span></button></div></div>
+  <div class="cat" data-c="lice">
+   <button type="button" class="cat-h" aria-expanded="false"><span>Njega lica</span><span class="cn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <div class="cat-b">
+  <button type="button" class="opt opt-multi" data-id="klasicno-ciscenje-lica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Klasično čišćenje lica</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">50 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="hydrafacial-basic" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Hydrafacial basic</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">60 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="hydrafacial-deluxe" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Hydrafacial deluxe</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">80 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="njega-lica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Njega lica</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="biolaser" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Biolaser</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="dijamantna-mikrodermoabrazija" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Dijamantna mikrodermoabrazija</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="rf-lica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">RF lica</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="10-kolagen-niti-mikra-dermapenom-rf-lica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">10 kolagen niti mikra dermapenom RF lica</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">90 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="tretman-lica-kisikom-oxygen" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Tretman lica kisikom (oxygen)</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="3d-super-lift-uzv" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">3D super lift(uzv)</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="dermapen" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Dermapen</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">67 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="mikrodermoabrazija-dermapenom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Mikrodermoabrazija dermapenom</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="mezoterapija-bez-igle" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Mezoterapija bez igle</span><span class="m" style="font-size: 16px;">75 min</span></span>
+    <span class="p">67 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="zatezanje-koze-plasma-v-combo" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Zatezanje kože Plasma V Combo</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">80 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="podizanje-kapaka-plazmom" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Podizanje kapaka plazmom</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">80 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="vocne-kiseline" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Voćne kiseline</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="led-lampa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">LED lampa</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">34 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kemijski-piling-uklanjanje-mrlja" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kemijski piling - uklanjanje mrlja</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">93 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kemijski-piling-problemi-s-aknama" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kemijski piling - problemi S aknama</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">67 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kemijski-piling-hollywood" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kemijski piling - Hollywood</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">67 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="maderoterapija-lica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Maderoterapija lica</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="sminkanje" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Šminkanje</span><span class="m" style="font-size: 16px;">75 min</span></span>
+    <span class="p">50 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="oxygen-bubbles" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Oxygen bubbles</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="glass-skin-tretman-lica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">GLASS SKIN tretman lica</span><span class="m" style="font-size: 16px;">50 min</span></span>
+    <span class="p">35 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="lip-blush" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lip blush</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">160 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="korekcija-lip-blush-unutar-mjesec-dana" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Korekcija lip blush unutar mjesec dana</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">80 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="korekcija-lip-blush-na-godisnjoj-bazi" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Korekcija lip blush na godišnjoj bazi</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">150 €</span></button></div></div>
+  <div class="cat" data-c="depilacija">
+   <button type="button" class="cat-h" aria-expanded="false"><span>Depilacija i laser</span><span class="cn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <div class="cat-b"><div class="sg">Depilacija</div>
+  <button type="button" class="opt opt-multi" data-id="depilacija-lycon-bikini-depilacija" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lycon bikini depilacija</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-lycon-brazilka-depilacija" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lycon brazilka depilacija</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-cijele-noge-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge vosak</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">30 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-cijele-noge-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge šećerna pasta</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-pola-noge-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pola noge vosak</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-pola-noge-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pola noge šećerna pasta</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-bikini-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bikini vosak</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-bikini-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bikini šećerna pasta</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-brazilka-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brazilka vosak</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-brazilka-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brazilka šećerna pasta</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-ruke-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ruke vosak</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-ruke-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Ruke šećerna pasta</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-pazuh-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pazuh vosak</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-pazuh-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pazuh šećerna pasta</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-lice-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lice vosak</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-lice-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lice šećerna pasta</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-le-a-gornji-dio-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Leđa gornji dio vosak</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-le-a-gornji-dio-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Leđa gornji dio šećerna pasta</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-le-a-donji-dio-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Leđa donji dio vosak</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-le-a-donji-dio-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Leđa donji dio šećerna pasta</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-prsa-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prsa vosak</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-prsa-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prsa šećerna pasta</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-trbuh-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trbuh vosak</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-trbuh-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trbuh šećerna pasta</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">16 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-guza-vosak" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Guza vosak</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">11 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-guza-secerna-pasta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Guza šećerna pasta</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-cupanje-koncem-nadusnica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Čupanje koncem nadusnica</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-cupanje-koncem-brada" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Čupanje koncem brada</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">10 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-lycon-pazuh" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lycon pazuh</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="depilacija-lycon-nadusnica-ili-brada" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lycon nadusnica ili brada</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">10 €</span></button><div class="sg">IPL</div>
+  <button type="button" class="opt opt-multi" data-id="ipl-brada" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brada</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-nadusnica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadusnica</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-lice" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lice</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-pazuh" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pazuh</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-nadlaktica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadlaktica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-podlaktica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Podlaktica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-bikini" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bikini</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-brazilka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brazilka</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-potkoljenica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Potkoljenica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-natkoljenica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Natkoljenica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-cijele-noge-bikini" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge + bikini</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">70 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-cijele-noge-brazilka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge + brazilka</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">75 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-prsa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prsa</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-trbuh" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trbuh</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-donji-dio-le-a" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Donji dio leđa</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-gornji-dio-le-a" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Gornji dio leđa</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-cijela-le-a" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijela leđa</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="ipl-straznica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Stražnica</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button><div class="sg">SHR</div>
+  <button type="button" class="opt opt-multi" data-id="shr-brada" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brada</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-nadusnica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadusnica</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-lice" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lice</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-pazuh" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pazuh</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-nadlaktica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadlaktica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-podlaktica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Podlaktica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-bikini" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bikini</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-brazilka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brazilka</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-potkoljenica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Potkoljenica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-natkoljenica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Natkoljenica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-cijele-noge-bikini" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge + bikini</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">54 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-cijele-noge-brazilka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge + brazilka</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">60 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-prsa" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Prsa</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">15 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-trbuh" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Trbuh</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-donji-dio-le-a" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Donji dio leđa</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-gornji-dio-le-a" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Gornji dio leđa</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-cijela-le-a" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijela leđa</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="shr-straznica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Stražnica</span><span class="m" style="font-size: 16px;">10 min</span></span>
+    <span class="p">20 €</span></button><div class="sg">Diodni laser</div>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-brada" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brada</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">29 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-nadusnica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadusnica</span><span class="m" style="font-size: 16px;">15 min</span></span>
+    <span class="p">29 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-lice" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Lice</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">60 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-pazuh" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Pazuh</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">29 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-nadlaktica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Nadlaktica</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">91 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-podlaktica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Podlaktica</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">91 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-bikini" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Bikini</span><span class="m" style="font-size: 16px;">20 min</span></span>
+    <span class="p">35 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-brazilka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Brazilka</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">56 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-potkoljenica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Potkoljenica</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">63 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-natkoljenica" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Natkoljenica</span><span class="m" style="font-size: 16px;">40 min</span></span>
+    <span class="p">63 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-cijele-noge-bikini" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge + bikini</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">161 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="diodni-laser-cijele-noge-brazilka" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Cijele noge + brazilka</span><span class="m" style="font-size: 16px;">120 min</span></span>
+    <span class="p">176 €</span></button></div></div>
+  <div class="cat" data-c="tijelo">
+   <button type="button" class="cat-h" aria-expanded="false"><span>Masaže i oblikovanje</span><span class="cn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <div class="cat-b">
+  <button type="button" class="opt opt-multi" data-id="masaza-cijelog-tijela-60-minuta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Masaža cijelog tijela 60 minuta</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">45 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="masaza-parcijalna-30-minuta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Masaža parcijalna 30 minuta</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="anticelulitna-masaza" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Anticelulitna masaža</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">25 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="refleksoterapija-60-minuta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Refleksoterapija 60 minuta</span><span class="m" style="font-size: 16px;">60 min</span></span>
+    <span class="p">35 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="refleksoterapija-90-minuta" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Refleksoterapija 90 minuta</span><span class="m" style="font-size: 16px;">90 min</span></span>
+    <span class="p">50 €</span></button><div class="sg">Masaža lica</div>
+  <button type="button" class="opt opt-multi" data-id="masaza-lica-vrata-i-dekoltea" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Vrata i dekoltea</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="masaza-lica-vrata-i-dekoltea-smiljem" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Vrata i dekoltea smiljem</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">24 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="lomi-nui-masaza-45-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">LOMI NUI masaža 45 min</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">35 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kavitacija-30-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kavitacija 30 min</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="rf-tijela-30-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">RF tijela 30 min</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="vakum-sa-rf-30-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Vakum sa RF 30 min</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="termo-deka-30-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Termo deka 30 min</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="body-wraping" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Body wraping</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">14 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="vela" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Vela</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">47 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="maderoterapija-30-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Maderoterapija 30 min</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">34 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="maderoterapija-45-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Maderoterapija 45 min</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="vacuslim-48" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Vacuslim 48</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">40 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="maderoterapija-skockica-30-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Maderoterapija + skockica 30 min</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">47 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="maderoterapija-skockica-45-min" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Maderoterapija + skockica 45 min</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">54 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="limfna-drenaza" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Limfna drenaža</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">27 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="preso-terapija-manuela" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Preso terapija Manuela</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">34 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="tesla-sculptor-30-min-1-sonda" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Tesla Sculptor 30 min 1 sonda</span><span class="m" style="font-size: 16px;">30 min</span></span>
+    <span class="p">20 €</span></button>
+  <button type="button" class="opt opt-multi" data-id="kriolipoliza-4d-1-zona" aria-pressed="false">
+    <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"></path></svg></span>
+    <span class="lbl"><span class="t">Kriolipoliza 4D 1 zona</span><span class="m" style="font-size: 16px;">45 min</span></span>
+    <span class="p">100 €</span></button></div></div></div>
         <div class="svc-total" id="svcTotal">
           <span class="meta"><b id="svcCount"></b>, <span id="svcDur"></span></span>
           <span class="sum" id="svcPrice"></span>
@@ -3193,7 +4643,37 @@ body{background:#F6F4F0}
       <!-- 2 -->
       <div class="pane" data-p="1">
         <h3 style="margin-bottom:20px">Kod koga?</h3>
-        <div class="opts" id="staffOpts"></div>
+        <div class="opts" id="staffOpts">
+  <button type="button" class="opt" data-id="bilo" aria-pressed="true">
+    <span class="lbl"><span class="t">Bilo tko slobodan</span><span class="m" style="font-size: 16px;">Najbrži termin</span></span>
+  </button>
+  <button type="button" class="opt" data-id="ines" aria-pressed="false">
+    <span class="lbl"><span class="t">Ines</span><span class="m" style="font-size: 16px;">Pedikura i tretmani stopala</span></span>
+  </button>
+  <button type="button" class="opt" data-id="martina" aria-pressed="false">
+    <span class="lbl"><span class="t">Martina</span><span class="m" style="font-size: 16px;">Pedikura i depilacija</span></span>
+  </button>
+  <button type="button" class="opt" data-id="paula" aria-pressed="false">
+    <span class="lbl"><span class="t">Paula</span><span class="m" style="font-size: 16px;">Nokti i pedikura</span></span>
+  </button>
+  <button type="button" class="opt" data-id="viktorija" aria-pressed="false">
+    <span class="lbl"><span class="t">Viktorija</span><span class="m" style="font-size: 16px;">Njega lica i tijela</span></span>
+  </button>
+  <button type="button" class="opt" data-id="ivana" aria-pressed="false">
+    <span class="lbl"><span class="t">Ivana</span><span class="m" style="font-size: 16px;">Njega lica i tijela</span></span>
+  </button>
+  <button type="button" class="opt" data-id="ksenija" aria-pressed="false">
+    <span class="lbl"><span class="t">Ksenija</span><span class="m" style="font-size: 16px;">Tretmani lica i tijela</span></span>
+  </button>
+  <button type="button" class="opt" data-id="andrela" aria-pressed="false">
+    <span class="lbl"><span class="t">Andrela</span><span class="m" style="font-size: 16px;">Trepavice i obrve</span></span>
+  </button>
+  <button type="button" class="opt" data-id="tea" aria-pressed="false">
+    <span class="lbl"><span class="t">Tea</span><span class="m" style="font-size: 16px;">Ugradnja trepavica</span></span>
+  </button>
+  <button type="button" class="opt" data-id="sanja" aria-pressed="false">
+    <span class="lbl"><span class="t">Sanja</span><span class="m" style="font-size: 16px;">Frizerka</span></span>
+  </button></div>
       </div>
 
       <!-- 3 -->
