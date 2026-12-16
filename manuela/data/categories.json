@@ -10,7 +10,11 @@
     },
     {
       "id": "tijelo",
-      "label": "Masaže i tijelo"
+      "label": "Masaže i oblikovanje"
+    },
+    {
+      "id": "depilacija",
+      "label": "Depilacija i laser"
     },
     {
       "id": "nokti",
