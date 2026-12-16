@@ -3734,10 +3734,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // marquee
 const mWords = ['Frizura','Trepavice','Obrve','Nokti','Pedikura','Njega lica','Depilacija','Masaže'];
 document.getElementById('marq').innerHTML = [...mWords,...mWords,...mWords,...mWords]
-  .map((w,i)=>`<span>${w}<img class="mq-i" src="img/ic/mn-${['usne','oko','lak','list'][i%4]}.webp" alt="" width="26" height="26"></span>`).join('');
+  .map((w,i)=>`<span>${w}<img class="mq-i" src="img/ic/mn-${['usne','oko','lak','list'][i%4]}-2.webp" alt="" width="26" height="26"></span>`).join('');
 
 // services cards
-const SVC_IMG=['mn-usluga-kosa','mn-usluga-oci','mn-usluga-nokti','mn-usluga-lice','mn-usluga-depilacija','mn-usluga-tijelo'];
+const SVC_IMG=['mn-usluga-kosa-2','mn-usluga-oci-2','mn-usluga-nokti-2','mn-usluga-lice-2','mn-usluga-depilacija-2','mn-usluga-tijelo-2'];
 document.querySelector('.svc').innerHTML = SVC_CARDS.map((s,i)=>`
   <article class="svc-c">
     ${SVC_IMG[i]?`<img class="ico ico-img" src="img/ic/${SVC_IMG[i]}.webp" alt="" width="56" height="56">`:`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">${s.i}</svg>`}
