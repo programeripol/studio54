@@ -2972,7 +2972,7 @@ body.menu-open .burger i:last-child{transform:translateY(-7px) rotate(-45deg)!im
   .kz-top{right:20px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
-<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-serif-text-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-400-normal.woff2" crossorigin><link rel="preload" href="data/services.json" as="fetch" crossorigin><link rel="preload" href="data/staff.json" as="fetch" crossorigin><link rel="preload" href="data/categories.json" as="fetch" crossorigin><link rel="preload" href="data/info.json" as="fetch" crossorigin><link rel="preload" href="data/hours.json" as="fetch" crossorigin><style id="mn-style">
+<link rel="preload" as="image" href="img/hero-art.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="fonts/dm-serif-text-latin-400-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="fonts/dm-sans-latin-400-normal.woff2" crossorigin><link rel="preload" href="data/services.json" as="fetch" crossorigin><link rel="preload" href="data/staff.json" as="fetch" crossorigin><link rel="preload" href="data/categories.json" as="fetch" crossorigin><link rel="preload" href="data/info.json" as="fetch" crossorigin><link rel="preload" href="data/hours.json" as="fetch" crossorigin><style id="mn-style">
 /* Manuela: identitet (zlatna, crvena, tamno smeđa, krem), baza Studio 54 */
 img[src^="data:image/gif"]{display:none}
 .mn-hero-bg{background:radial-gradient(90% 70% at 85% 10%,#2e2e2e 0%,rgba(46,46,46,0) 60%),linear-gradient(165deg,#0d0d0d 0%,#2B241D 55%,#0d0d0d 100%)}
@@ -3053,6 +3053,16 @@ body.menu-open .hdr{background:var(--cream)!important;border-bottom-color:transp
 .hdr:not(.stuck) .hdr-cta{background:transparent!important;border-color:rgba(43,36,29,.5)!important;color:var(--ink)!important;backdrop-filter:none}
 .hdr:not(.stuck) .burger{border-color:rgba(43,36,29,.35)!important}
 .hdr:not(.stuck) .burger i{background:var(--ink)!important}
+@media(max-width:899px){
+.hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding-bottom:28px!important}
+.hero-in{display:contents!important}
+.hero h1,.hero-sub,.hero-act,.hero-meta{margin-left:var(--pad)!important;margin-right:var(--pad)!important}
+.hero h1{order:1;margin-top:104px!important}
+.hero-sub{order:2}
+.hero-act{order:3}
+.hero-bg{order:4;position:relative!important;inset:auto!important;width:100%!important;height:84vw!important;margin-top:4px}
+.hero-meta{order:5;margin-top:0!important}
+}
 @media(min-width:900px){
 .hero{min-height:100svh!important;align-items:center!important;padding-bottom:0!important}
 .hero-bg{inset:auto -6vw 0 auto!important;width:66vw!important;height:37.1vw!important}
@@ -3135,7 +3145,7 @@ body.menu-open .hdr{background:var(--cream)!important;border-bottom-color:transp
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg mn-hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Tim salona Manuela u studiju, Zagreb" width="1600" height="900" fetchpriority="high"><span class="mn-M" aria-hidden="true">M</span></div>
+  <div class="hero-bg mn-hero-bg"><img data-eimg="info.0.hero_img" src="img/hero-art.webp" alt="Tim salona Manuela u studiju, Zagreb" width="1600" height="900" fetchpriority="high"><span class="mn-M" aria-hidden="true">M</span></div>
   <div class="hero-in">
     <h1><span data-e="info.0.hero_h1a">Manuela</span><br><em data-e="info.0.hero_h1b">studio ljepote.</em></h1>
     <p class="hero-sub" data-e="info.0.hero_sub">Frizerske i kozmetičke usluge na jednom mjestu, od kose do noktiju i trepavica.</p>
