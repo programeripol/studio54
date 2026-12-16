@@ -3035,6 +3035,36 @@ body.menu-open .hdr{background:var(--cream)!important;border-bottom-color:transp
 .hero{position:relative}
 .mn-fade{position:absolute;left:0;right:0;bottom:-1px;height:min(30vh,240px);background:linear-gradient(180deg,rgba(242,231,216,0) 0%,rgba(242,231,216,.18) 30%,rgba(242,231,216,.55) 62%,rgba(242,231,216,.88) 85%,#F2E7D8 100%);z-index:3;pointer-events:none}
 .hero-in{padding-bottom:max(96px,13vh)!important}
+/* HERO svijetli: art fotka tima na papiru */
+.hero{background:#F2E7D8!important;min-height:0!important;align-items:flex-start!important;padding-bottom:80vw!important}
+.hero::before,.hero::after,.mn-fade{display:none!important}
+.hero-bg{inset:auto 0 0 0!important;height:80vw!important;z-index:-1!important;background:none!important}
+.hero-bg img{opacity:1!important;transform:none!important;top:0!important;height:100%!important;object-fit:cover!important;object-position:50% 45%!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%)}
+.hero-in{color:var(--ink)!important;padding-top:104px!important;padding-bottom:10px!important}
+.hero h1{color:var(--ink)!important}
+.hero h1 em{color:var(--gold)!important}
+.hero-sub{color:var(--ink-2)!important}
+.hero-act .btn:not(.lt){background:var(--ink)!important;border-color:var(--ink)!important;color:var(--cream)!important}
+.hero-act .btn.lt{background:transparent!important;border-color:rgba(43,36,29,.55)!important;color:var(--ink)!important}
+.hero-meta{border-color:rgba(43,36,29,.18)!important}
+.hero-meta div{color:var(--ink-3)!important}
+.hero-meta strong{color:var(--ink)!important}
+.hdr:not(.stuck) .brand,.hdr:not(.stuck) .nav a{color:var(--ink)!important}
+.hdr:not(.stuck) .hdr-cta{background:transparent!important;border-color:rgba(43,36,29,.5)!important;color:var(--ink)!important;backdrop-filter:none}
+.hdr:not(.stuck) .burger{border-color:rgba(43,36,29,.35)!important}
+.hdr:not(.stuck) .burger i{background:var(--ink)!important}
+@media(min-width:900px){
+.hero{min-height:100svh!important;align-items:center!important;padding-bottom:0!important}
+.hero-bg{inset:auto -6vw 0 auto!important;width:66vw!important;height:37.1vw!important}
+.hero-meta strong{white-space:nowrap}
+.hero-bg img{object-position:50% 50%!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%),linear-gradient(180deg,transparent 0,#000 22%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 20%),linear-gradient(180deg,transparent 0,#000 22%,#000 84%,transparent 100%);mask-composite:intersect}
+.hero-in{text-align:left!important;padding-top:120px!important;padding-bottom:60px!important}
+.hero-in>*{max-width:min(42vw,560px)}
+.hero h1{font-size:clamp(44px,5.2vw,84px)!important}
+.hero .eyebrow,.hero-act{justify-content:flex-start!important}
+.hero-sub{margin-inline:0!important;max-width:36ch!important}
+}
+
 .stats b{color:var(--ink)!important}
 .stats span{color:var(--gold)!important}
 .stats{border-top:0!important;position:relative;padding-top:50px!important;padding-bottom:18px}
@@ -3105,7 +3135,7 @@ body.menu-open .hdr{background:var(--cream)!important;border-bottom-color:transp
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg mn-hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Tim salona Manuela u studiju, Zagreb" width="1206" height="896" fetchpriority="high"><span class="mn-M" aria-hidden="true">M</span></div>
+  <div class="hero-bg mn-hero-bg"><img data-eimg="info.0.hero_img" src="img/hero.webp" alt="Tim salona Manuela u studiju, Zagreb" width="1600" height="900" fetchpriority="high"><span class="mn-M" aria-hidden="true">M</span></div>
   <div class="hero-in">
     <h1><span data-e="info.0.hero_h1a">Manuela</span><br><em data-e="info.0.hero_h1b">studio ljepote.</em></h1>
     <p class="hero-sub" data-e="info.0.hero_sub">Frizerske i kozmetičke usluge na jednom mjestu, od kose do noktiju i trepavica.</p>
