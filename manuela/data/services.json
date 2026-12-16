@@ -1,0 +1,160 @@
+{
+  "items": [
+    {
+      "name": "Šišanje",
+      "dur": 45,
+      "price": 20,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Pramenovi",
+      "dur": 150,
+      "price": 70,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Balayage",
+      "dur": 180,
+      "price": 110,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Bojanje",
+      "dur": 120,
+      "price": 45,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Frizura",
+      "dur": 40,
+      "price": 25,
+      "cat": "frizerski"
+    },
+    {
+      "name": "Čišćenje lica",
+      "dur": 60,
+      "price": 45,
+      "cat": "lice"
+    },
+    {
+      "name": "Masaža lica",
+      "dur": 30,
+      "price": 30,
+      "cat": "lice"
+    },
+    {
+      "name": "Mikrodermoabrazija",
+      "dur": 45,
+      "price": 45,
+      "cat": "lice"
+    },
+    {
+      "name": "Hydrafacial",
+      "dur": 60,
+      "price": 70,
+      "cat": "lice"
+    },
+    {
+      "name": "Dermapen",
+      "dur": 60,
+      "price": 80,
+      "cat": "lice"
+    },
+    {
+      "name": "Masaža tijela",
+      "dur": 60,
+      "price": 45,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Limfna drenaža",
+      "dur": 60,
+      "price": 50,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Kriopoliza",
+      "dur": 60,
+      "price": 90,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Depilacija voskom",
+      "dur": 30,
+      "price": 20,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Depilacija šećernom pastom",
+      "dur": 30,
+      "price": 25,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Diodni laser - mala zona",
+      "dur": 30,
+      "price": 25,
+      "cat": "tijelo"
+    },
+    {
+      "name": "Gel nokti",
+      "dur": 90,
+      "price": 35,
+      "cat": "nokti"
+    },
+    {
+      "name": "Trajni lak",
+      "dur": 60,
+      "price": 25,
+      "cat": "nokti"
+    },
+    {
+      "name": "Estetska pedikura",
+      "dur": 60,
+      "price": 30,
+      "cat": "nokti"
+    },
+    {
+      "name": "Medicinska pedikura",
+      "dur": 60,
+      "price": 35,
+      "cat": "nokti"
+    },
+    {
+      "name": "Trepavice 1na1",
+      "dur": 120,
+      "price": 50,
+      "cat": "oci"
+    },
+    {
+      "name": "Trepavice 3D",
+      "dur": 150,
+      "price": 60,
+      "cat": "oci"
+    },
+    {
+      "name": "Lash lift",
+      "dur": 60,
+      "price": 40,
+      "cat": "oci"
+    },
+    {
+      "name": "Brow lift",
+      "dur": 45,
+      "price": 35,
+      "cat": "oci"
+    },
+    {
+      "name": "Obrve - pinceta ili vosak",
+      "dur": 20,
+      "price": 10,
+      "cat": "oci"
+    },
+    {
+      "name": "Kana za obrve",
+      "dur": 30,
+      "price": 15,
+      "cat": "oci"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "id": "frizerski",
+      "label": "Frizerski dio"
+    },
+    {
+      "id": "lice",
+      "label": "Njega lica"
+    },
+    {
+      "id": "tijelo",
+      "label": "Tijelo i depilacija"
+    },
+    {
+      "id": "nokti",
+      "label": "Nokti i stopala"
+    },
+    {
+      "id": "oci",
+      "label": "Trepavice i obrve"
+    }
+  ]
+}
