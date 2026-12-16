@@ -3016,7 +3016,7 @@ body{background:#F2E7D8}
 .sec{position:relative}
 #o-nama{overflow:hidden}
 #o-nama::before,#usluge::before,#tim::before{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:0;aspect-ratio:16/9;background-repeat:no-repeat;background-size:100% auto}
-#o-nama::before{transform:scaleX(-1);top:0;background-image:url(img/poz-o-nama.webp);background-position:top;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#o-nama::before{transform:scaleX(-1);top:0;background-image:url(img/poz-o-nama.webp);background-position:top;-webkit-mask-image:linear-gradient(transparent 0,#000 22%,#000 60%,transparent);mask-image:linear-gradient(transparent 0,#000 22%,#000 60%,transparent)}
 #tim::before{top:0;background-image:url(img/poz-hero.webp);background-position:top;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 #usluge::before{bottom:0;background-image:url(img/poz-usluge.webp);background-position:bottom;-webkit-mask-image:linear-gradient(0deg,#000 60%,transparent);mask-image:linear-gradient(0deg,#000 60%,transparent)}
 #usluge{padding-bottom:calc(34vw + 40px)!important}
@@ -3029,6 +3029,15 @@ body.menu-open .hdr{background:var(--cream)!important}
 .mobmenu a{font-size:clamp(24px,6.6vw,31px)!important;padding:4px 0!important}
 .mobmenu .mm-foot{margin-top:20px!important}
 .mobmenu .mm-foot::before{content:"";height:12px;background:url(img/kist.svg) center/140px 100% no-repeat;margin-bottom:8px}
+.marq{display:none!important}
+.hero{position:relative}
+.mn-fade{position:absolute;left:0;right:0;bottom:-1px;height:min(36vh,280px);background:linear-gradient(180deg,rgba(242,231,216,0) 0%,rgba(242,231,216,.5) 50%,#F2E7D8 100%);z-index:3;pointer-events:none}
+.hero-in{padding-bottom:max(96px,13vh)!important}
+.stats b{color:var(--gold)}
+.stats{border-top:0!important;position:relative;padding-top:50px!important;padding-bottom:18px}
+.stats::before{content:"";position:absolute;top:8px;left:0;right:0;height:16px;background:url(img/kist.svg) center/62% 100% no-repeat}
+.stats::after{content:"";position:absolute;inset:6px -22px -10px;z-index:-1;background:url(img/poz-usluge.webp) 50% 85%/cover no-repeat;opacity:.85;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 55%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 50% 55%,#000 35%,transparent 100%);pointer-events:none}
+.stats span{text-shadow:0 0 8px #F2E7D8,0 0 3px #F2E7D8}
 .band{background:#201E1C!important}
 .band img{opacity:1!important;filter:none!important;object-position:0% 50%}
 .band::after{background:transparent!important}
@@ -3107,7 +3116,7 @@ body.menu-open .hdr{background:var(--cream)!important}
       <div>Radno vrijeme<strong data-e="info.0.hours">Pon-Pet 8-20, Sub 9-14</strong></div>
     </div>
   </div>
-</section>
+<div class="mn-fade"></div></section>
 
 <!-- MARQUEE -->
 <div class="marq" aria-hidden="true">
