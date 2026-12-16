@@ -3020,6 +3020,8 @@ body{background:#F2E7D8}
 #tim::before{top:0;background-image:url(img/poz-hero.webp);background-position:top;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 #usluge::before{bottom:0;background-image:url(img/poz-usluge.webp);background-position:bottom;-webkit-mask-image:linear-gradient(0deg,#000 60%,transparent);mask-image:linear-gradient(0deg,#000 60%,transparent)}
 #usluge{padding-bottom:calc(34vw + 40px)!important}
+#usluge::after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;pointer-events:none;z-index:0;background:url(img/poz-usluge.webp) bottom/100% auto no-repeat;transform:scale(-1,-1);opacity:.9;-webkit-mask-image:linear-gradient(0deg,#000 60%,transparent);mask-image:linear-gradient(0deg,#000 60%,transparent)}
+@media(min-width:900px){#usluge::after{aspect-ratio:auto;height:600px;background-size:cover;background-position:50% 75%}}
 @media(min-width:900px){#o-nama::before,#usluge::before,#tim::before{aspect-ratio:auto;height:600px;background-size:cover}#o-nama::before{background-position:50% 30%}#tim::before{background-position:50% 25%}#usluge::before{background-position:50% 75%}#usluge{padding-bottom:clamp(120px,14vw,220px)!important}}
 #o-nama .lead,#o-nama p,#tim .lead{text-shadow:0 0 10px #F2E7D8,0 0 4px #F2E7D8,0 0 2px #F2E7D8}
 @media(min-width:900px){#tim::before{opacity:.6}}
@@ -3053,11 +3055,11 @@ body.menu-open .hdr{background:var(--cream)!important}
 
 
 #cjenik::before{inset:0;background-image:url(img/tapeta.webp);background-size:cover;opacity:.07;mix-blend-mode:multiply}
-#cjenik::after{background-image:url(img/potezi.svg);width:min(92vw,560px);aspect-ratio:5/1;right:-8%;top:1.5%;opacity:.9}
+#cjenik::after{background-image:url(img/kist.svg);width:min(60vw,360px);aspect-ratio:8/1;right:-4%;top:28px;opacity:.8}
 #recenzije::before{background-image:url(img/tockice.svg);width:min(80vw,380px);aspect-ratio:310/210;left:-6%;top:3%;opacity:.9}
 #kontakt::before{background-image:url(img/potezi.svg);width:min(92vw,520px);aspect-ratio:5/1;left:-12%;bottom:2%;opacity:.8;transform:scaleX(-1)}
 #pitanja::before{background-image:url(img/enso.svg);width:min(80vw,420px);aspect-ratio:1;right:-28%;bottom:-18%;opacity:.07;transform:rotate(-70deg)}
-@media(min-width:900px){#cjenik::after{right:2%;width:520px}#recenzije::before{left:3%}}
+@media(min-width:900px){#cjenik::after{right:3%;width:420px;top:44px}#recenzije::before{left:3%}}
 </style>
 </head>
 <body>
@@ -3157,7 +3159,6 @@ body.menu-open .hdr{background:var(--cream)!important}
         <p class="num rv" data-e="info.0.sec_u">Usluge</p>
         <h2 class="rv" data-d="1" style="margin-top:18px"><span data-e="info.0.usl_h1">Što sve</span> <span class="serif-i" data-e="info.0.usl_h2">radimo</span> <span data-e="info.0.usl_h3">u studiju.</span></h2>
       </div>
-      <p class="lead rv" data-d="2" data-e="info.0.usl_p">Odaberite područje, a zatim točnu uslugu, stručnjakinju i termin.</p>
     </div>
   </div>
   <div class="wrap in"><div class="svc rv" data-d="1">
