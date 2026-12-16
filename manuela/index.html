@@ -3038,6 +3038,8 @@ body.menu-open .hdr{background:var(--cream)!important;border-bottom-color:transp
 .mn-fade{position:absolute;left:0;right:0;bottom:-1px;height:min(30vh,240px);background:linear-gradient(180deg,rgba(242,231,216,0) 0%,rgba(242,231,216,.18) 30%,rgba(242,231,216,.55) 62%,rgba(242,231,216,.88) 85%,#F2E7D8 100%);z-index:3;pointer-events:none}
 .hero-in{padding-bottom:max(96px,13vh)!important}
 .bk.rv,.bk.rv:not(.in){opacity:1!important;transform:none!important}
+#usluge,#cjenik,#tim,#recenzije,#kontakt,#pitanja,#o-nama{position:relative!important;overflow-x:clip!important}
+html{overflow-x:hidden!important;overscroll-behavior-x:none}
 /* HERO svijetli: art fotka tima na papiru */
 .hero{background:#F2E7D8!important;min-height:0!important;align-items:flex-start!important;padding-bottom:80vw!important}
 .hero::before,.hero::after,.mn-fade{display:none!important}
@@ -3098,7 +3100,7 @@ body.menu-open .hdr{background:var(--cream)!important;border-bottom-color:transp
 
 
 #cjenik::before{inset:0;background-image:url(img/tapeta.webp);background-size:cover;opacity:.07;mix-blend-mode:multiply}
-#cjenik::after{background-image:url(img/kist.svg);width:min(60vw,360px);aspect-ratio:8/1;right:-4%;top:28px;opacity:.8}
+#cjenik::after{background-image:url(img/kist.svg);width:min(60vw,360px);aspect-ratio:8/1;right:0;top:28px;opacity:.8}
 #recenzije::before{background-image:url(img/tockice.svg);width:min(80vw,380px);aspect-ratio:310/210;left:-6%;top:3%;opacity:.9}
 #kontakt::before{background-image:url(img/potezi.svg);width:min(92vw,520px);aspect-ratio:5/1;left:-12%;bottom:2%;opacity:.8;transform:scaleX(-1)}
 #pitanja::before{background-image:url(img/enso.svg);width:min(80vw,420px);aspect-ratio:1;right:-28%;bottom:-18%;opacity:.07;transform:rotate(-70deg)}
