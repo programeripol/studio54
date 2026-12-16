@@ -3009,13 +3009,22 @@ img[src^="data:image/gif"]{display:none}
 @media(min-width:760px){.hero::before{background:radial-gradient(125% 88% at 0% 100%,rgba(31,29,27,.93) 0%,rgba(31,29,27,.7) 30%,rgba(31,29,27,.28) 55%,rgba(31,29,27,0) 76%)!important}}
 
 /* tapeta: topla kamena bijela, crna tinta, zlatni potez kista */
-:root{--cream:#F6F4F0;--sand:#EBE8E2;--sand-2:#DDD9D1;--gold:#B38E4A;--gold-lt:#D2B574;--gold-glow:rgba(179,142,74,.14);--line:rgba(17,17,17,.15)}
-body{background:#F6F4F0}
+:root{--cream:#F5EEE3;--sand:#EBE3D6;--sand-2:#DED5C5;--gold:#B38E4A;--gold-lt:#D2B574;--gold-glow:rgba(179,142,74,.14);--line:rgba(17,17,17,.15)}
+body{background:#F5EEE3}
 .serif-i{background:url(img/kist.svg) no-repeat 0 94%/100% .42em;padding:0 .1em .12em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero h1 em{background-size:100% .36em}
 .sec{position:relative}
 #o-nama{overflow:hidden}
-#o-nama::after{content:"";position:absolute;right:-22%;top:auto;bottom:-3%;width:min(110vw,720px);aspect-ratio:900/320;background:url(img/skrib.svg) no-repeat center/contain;opacity:.055;pointer-events:none;z-index:0;transform:rotate(-8deg)}
+#o-nama::before,#usluge::before,#tim::before{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:0;aspect-ratio:16/9;background-repeat:no-repeat;background-size:100% auto}
+#o-nama::before{transform:scaleX(-1);top:0;background-image:url(img/poz-o-nama.webp);background-position:top;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+#tim::before{top:0;background-image:url(img/poz-hero.webp);background-position:top;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+#usluge::before{bottom:0;background-image:url(img/poz-usluge.webp);background-position:bottom;-webkit-mask-image:linear-gradient(0deg,#000 60%,transparent);mask-image:linear-gradient(0deg,#000 60%,transparent)}
+#usluge{padding-bottom:calc(34vw + 40px)!important}
+@media(min-width:900px){#o-nama::before,#usluge::before,#tim::before{aspect-ratio:auto;height:600px;background-size:cover}#o-nama::before{background-position:50% 30%}#tim::before{background-position:50% 25%}#usluge::before{background-position:50% 75%}#usluge{padding-bottom:clamp(120px,14vw,220px)!important}}
+.band{background:#111!important}
+.band img{opacity:1!important;filter:none!important;object-position:0% 50%}
+.band::after{background:transparent!important}
+@media(min-width:900px){.band img{object-position:50% 50%}}
 #o-nama>*{position:relative;z-index:1}
 .band img,.band .mn-ph{display:block!important;opacity:.5!important;filter:grayscale(.15)}
 .band::after{background:rgba(31,29,27,.6)!important}
@@ -3023,15 +3032,15 @@ body{background:#F6F4F0}
 /* apstraktna pozadina */
 #usluge,#cjenik,#tim,#recenzije,#kontakt,#pitanja{overflow:hidden}
 #usluge>*,#cjenik>*,#tim>*,#recenzije>*,#kontakt>*,#pitanja>*{position:relative;z-index:1}
-#usluge::before,#tim::before,#cjenik::before,#cjenik::after,#recenzije::before,#kontakt::before,#pitanja::before{content:"";position:absolute;pointer-events:none;z-index:0;background-repeat:no-repeat;background-position:center;background-size:contain}
-#usluge::before{background-image:url(img/enso.svg);width:min(95vw,560px);aspect-ratio:1;right:-30%;top:-6%;opacity:.11}
-#tim::before{background-image:url(img/enso2.svg);width:min(95vw,520px);aspect-ratio:1;left:-34%;bottom:-4%;opacity:.09;transform:rotate(40deg)}
+#cjenik::before,#cjenik::after,#recenzije::before,#kontakt::before,#pitanja::before{content:"";position:absolute;pointer-events:none;z-index:0;background-repeat:no-repeat;background-position:center;background-size:contain}
+
+
 #cjenik::before{inset:0;background-image:url(img/tapeta.webp);background-size:cover;opacity:.07;mix-blend-mode:multiply}
 #cjenik::after{background-image:url(img/potezi.svg);width:min(92vw,560px);aspect-ratio:5/1;right:-8%;top:1.5%;opacity:.9}
 #recenzije::before{background-image:url(img/tockice.svg);width:min(80vw,380px);aspect-ratio:310/210;left:-6%;top:3%;opacity:.9}
 #kontakt::before{background-image:url(img/potezi.svg);width:min(92vw,520px);aspect-ratio:5/1;left:-12%;bottom:2%;opacity:.8;transform:scaleX(-1)}
 #pitanja::before{background-image:url(img/enso.svg);width:min(80vw,420px);aspect-ratio:1;right:-28%;bottom:-18%;opacity:.07;transform:rotate(-70deg)}
-@media(min-width:900px){#usluge::before{right:-4%;width:520px}#tim::before{left:-6%}#cjenik::after{right:2%;width:520px}#recenzije::before{left:3%}}
+@media(min-width:900px){#cjenik::after{right:2%;width:520px}#recenzije::before{left:3%}}
 </style>
 </head>
 <body>
@@ -4799,7 +4808,7 @@ body{background:#F6F4F0}
 
 <!-- CTA BAND -->
 <section class="sec band">
-  <img src="img/tapeta.webp" alt="" width="1206" height="990" loading="lazy">
+  <img src="img/poz-termin.webp" alt="" width="1440" height="810" loading="lazy">
   <div class="wrap">
     <p class="eyebrow center" style="color:var(--gold-lt)" data-e="info.0.band_e">Provjerite prvi slobodan termin</p>
     <h2><span data-e="info.0.band_h1">Vidimo se</span> <span class="serif-i" data-e="info.0.band_h2">u salonu.</span></h2>
